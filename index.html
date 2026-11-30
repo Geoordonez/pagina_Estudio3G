@@ -592,6 +592,80 @@
     .pag { padding-top: 22px; }
   }
   .sin3d .vista[data-vista="llaveros"] .llav-juego { display: none; }
+
+  /* ===== Catálogo (inicio) ===== */
+  .hero { padding-bottom: 30px; }
+  .hero .bajar { display: none; }
+  .tres { padding: 22px 0 8px; }
+  .tres h2 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+  .tres-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 18px; }
+  .tres-op { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; min-height: 250px; padding: 22px; background: var(--c); color: var(--t); border: 3px solid #000; border-radius: 22px; box-shadow: 7px 7px 0 #000; transition: transform .15s, box-shadow .15s; }
+  .tres-op:hover { transform: translate(-3px, -3px); box-shadow: 10px 10px 0 #000; }
+  .tres-op svg { width: 58px; height: 58px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .tres-op b { display: block; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.02; text-transform: uppercase; letter-spacing: -.02em; }
+  .tres-op small { display: block; margin-top: 6px; font-size: 1rem; opacity: .92; }
+  .tres-op i { position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 1.5rem; background: #161616; color: #F1EFEA; border-radius: 12px; }
+  .catalogo { padding: 6px 0 50px; }
+  .catalogo h2 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+  .buscador { position: relative; margin-top: 18px; }
+  .buscador svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; fill: none; stroke: var(--suave); stroke-width: 2.6; stroke-linecap: round; pointer-events: none; }
+  .buscador input { width: 100%; min-height: 56px; padding: 14px 48px 14px 50px; font-size: 1.05rem; border-radius: 16px; }
+  .buscador button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; background: var(--borde); color: var(--texto); border-radius: 10px; cursor: pointer; font-size: 1rem; }
+  .atajos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .atajo { position: relative; display: block; padding: 16px 52px 16px 16px; background: var(--c); color: #161616; border: 3px solid #000; border-radius: 16px; box-shadow: 4px 4px 0 #000; transition: transform .15s, box-shadow .15s; }
+  .atajo:nth-child(1) { color: #F1EFEA; }
+  .atajo:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #000; }
+  .atajo b { display: block; font-size: 1.05rem; line-height: 1.15; text-transform: uppercase; }
+  .atajo small { display: block; margin-top: 4px; font-size: .88rem; opacity: .9; }
+  .atajo i { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-style: normal; font-weight: 800; font-size: 1.5rem; }
+  .cats { display: flex; gap: 10px; overflow-x: auto; margin: 22px -4px 0; padding: 4px 4px 10px; scrollbar-width: none; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cats button { flex: none; scroll-snap-align: start; font: 800 .98rem "Outfit", sans-serif; text-transform: uppercase; color: var(--texto); background: var(--sup); border: 3px solid var(--borde); border-radius: 999px; padding: 10px 16px; box-shadow: 3px 3px 0 var(--borde); cursor: pointer; white-space: nowrap; }
+  .cats button small { font-size: .78rem; margin-left: 4px; opacity: .7; }
+  .cats button.activo { background: var(--dorado); color: #161616; border-color: #000; box-shadow: 4px 4px 0 #000; }
+  .cuenta { margin: 6px 2px 16px; color: var(--suave); font-size: .92rem; min-height: 1.2em; }
+  .prods { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 22px 18px; }
+  .prod { display: block; text-align: left; background: none; border: 0; padding: 0; color: var(--texto); cursor: pointer; font: inherit; }
+  .prod-foto { display: block; aspect-ratio: 4 / 5; overflow: hidden; border: 3px solid var(--borde); border-radius: 18px; background: #000; box-shadow: 5px 5px 0 var(--borde); transition: transform .2s, box-shadow .2s; }
+  .prod:hover .prod-foto, .prod:focus-visible .prod-foto { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--dorado); }
+  .prod-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+  .prod:hover img { transform: scale(1.06); }
+  .prod-c { display: block; margin-top: 12px; font-size: .78rem; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+  .prod b { display: block; margin-top: 3px; font-size: 1.08rem; line-height: 1.2; }
+  .vacio-cat { text-align: center; padding: 30px 10px; } .vacio-cat b { font-size: 1.3rem; } .vacio-cat p { color: var(--suave); margin: 6px 0 16px; }
+  .prod-modal { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.62); padding: 0; }
+  .prod-modal[hidden] { display: none; }
+  .prod-caja { position: relative; width: min(760px, 100%); max-height: 92vh; overflow: auto; background: var(--fondo); border: 3px solid var(--borde); border-radius: 24px 24px 0 0; display: grid; grid-template-columns: 1fr; animation: sube .25s ease; }
+  @keyframes sube { from { transform: translateY(40px); opacity: .4; } }
+  .prod-caja img { width: 100%; height: 300px; object-fit: cover; background: #000; }
+  .prod-txt { padding: 20px 22px 26px; display: grid; gap: 10px; }
+  .prod-cat { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--suave); font-weight: 600; }
+  .prod-txt h3 { font-size: 1.7rem; line-height: 1.1; margin: 0; } .prod-txt p { margin: 0; color: var(--suave); line-height: 1.5; }
+  .prod-txt .btn { margin-top: 6px; } .prod-txt small { color: var(--suave); text-align: center; }
+  .prod-x { position: absolute; z-index: 2; top: 12px; right: 12px; width: 42px; height: 42px; border-radius: 12px; border: 3px solid #000; background: var(--dorado); color: #161616; font-weight: 800; cursor: pointer; box-shadow: 3px 3px 0 #000; }
+  .modal-abierto, .modal-abierto body { overflow: hidden; }
+  @media (min-width: 760px) {
+    .prod-modal { align-items: center; padding: 20px; }
+    .prod-caja { border-radius: 24px; grid-template-columns: 1fr 1fr; box-shadow: 10px 10px 0 #000; }
+    .prod-caja img { height: 100%; min-height: 360px; }
+  }
+  @media (max-width: 900px) {
+    .tres { padding: 14px 0 4px; }
+    .tres h2 { font-size: 2rem; }
+    .tres-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 12px; }
+    .tres-op { flex-direction: row; align-items: center; justify-content: flex-start; min-height: 0; padding: 16px 64px 16px 16px; gap: 14px; box-shadow: 5px 5px 0 #000; }
+    .tres-op svg { width: 46px; height: 46px; flex: none; }
+    .tres-op b { font-size: 1.35rem; } .tres-op small { font-size: .88rem; margin-top: 3px; }
+    .tres-op i { top: 50%; transform: translateY(-50%); right: 14px; }
+    .hero { padding: 14px 0 6px; }
+    .hero .texto .sub, .hero .chapa { display: none; }
+    .hero h1 { font-size: clamp(2.3rem, 11vw, 3.2rem); }
+    #a1 { height: 230px; }
+    .hero .cont { gap: 6px; }
+    .prods { grid-template-columns: 1fr 1fr; gap: 20px 14px; }
+    .prod b { font-size: .98rem; }
+    .atajo { padding: 13px 40px 13px 13px; } .atajo b { font-size: .9rem; } .atajo small { font-size: .78rem; } .atajo i { right: 9px; font-size: 1.3rem; }
+  }
 </style>
 </head>
 <body>
@@ -615,7 +689,14 @@
 <main>
   <div id="filamento" aria-hidden="true"><svg viewBox="0 0 100 1000" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M4 0 C4 70 96 60 96 140 S4 210 4 290 S96 360 96 440 S4 510 4 590 S96 660 96 740 S4 810 4 880 S50 950 50 1000"/></svg></div>
 
-  <div class="vista" data-vista="inicio">
+  <div class="vista" data-vista="inicio"><section class="tres" id="tres"><div class="cont">
+      <h2>¿Qué <span class="acento" style="--c:var(--dorado)">necesitas</span>?</h2>
+      <div class="tres-grid">
+        <a class="tres-op" href="#/llaveros" style="--c:#2BD96B;--t:#161616"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><path d="M11.2 11.2 20 20M16 16l2.5-2.5M18.5 18.5 21 16"/></svg><span><b>Llaveros</b><small>Con tu logo, nombre o idea · desde Q6</small></span><i>→</i></a>
+        <a class="tres-op" href="#/archivos" style="--c:#2F6BFF;--t:#F1EFEA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span><b>Imprimir mi archivo</b><small>STL, OBJ o 3MF</small></span><i>→</i></a>
+        <a class="tres-op" href="#/ideas" style="--c:#FF7A1A;--t:#161616"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span><b>Tengo una idea o foto</b><small>Cuéntanos y lo armamos</small></span><i>→</i></a>
+      </div>
+    </div></section>
   <!-- PORTADA -->
   <section class="hero" id="cotizar">
     <div class="cont">
@@ -643,17 +724,27 @@
   </section>
 
 
-  <section class="opciones" id="opciones">
+  <section class="catalogo" id="catalogo">
     <div class="cont">
-      <h2>¿Qué quieres <span class="acento" style="--c:var(--verde)">hacer</span>?</h2>
-      <div class="op-grid">
-        <a class="op" href="#/llaveros" style="--c:#2BD96B"><img src="img/t/f01.jpg" alt=""><span class="op-txt"><b>Llaveros</b><small>Con tu logo, tu nombre o tu idea · desde Q6</small></span><i>→</i></a>
-        <a class="op" href="#/archivos" style="--c:#2F6BFF"><img src="img/t/f04.jpg" alt=""><span class="op-txt"><b>Imprimir mi archivo</b><small>STL, OBJ o 3MF</small></span><i>→</i></a>
-        <a class="op" href="#/ideas" style="--c:#FF7A1A"><img src="img/t/f10.jpg" alt=""><span class="op-txt"><b>Tengo una idea o una foto</b><small>Cuéntanos y lo armamos</small></span><i>→</i></a>
-      </div>
-      <a class="op-chica" href="#/trabajos">Ver trabajos reales →</a>
+      <h2>O mira lo que <span class="acento" style="--c:var(--verde)">hacemos</span></h2>
+      <div class="buscador"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="buscar" type="search" placeholder="Ej. llavero, nombre, engranaje…" autocomplete="off" aria-label="Buscar productos"><button type="button" id="limpiar" aria-label="Borrar búsqueda" hidden>✕</button></div>
+      <div class="cats" id="cats" role="tablist" aria-label="Categorías"></div>
+      <p class="cuenta" id="cuenta"></p>
+      <div class="prods" id="prods"></div>
+      <div class="vacio-cat" id="vacio" hidden><b>No encontramos eso.</b><p>Cuéntanos tu idea y lo armamos.</p><a class="btn oro" href="#/ideas">Tengo una idea →</a></div>
+      <a class="op-chica" href="#/trabajos">Ver todos los trabajos reales →</a>
     </div>
   </section>
+
+  <div class="prod-modal" id="prod" hidden>
+    <div class="prod-caja" role="dialog" aria-modal="true" aria-labelledby="prod-t">
+      <button type="button" class="prod-x" id="prod-x" aria-label="Cerrar">✕</button>
+      <img id="prod-img" alt="">
+      <div class="prod-txt"><span class="prod-cat" id="prod-cat"></span><h3 id="prod-t"></h3><p id="prod-d"></p>
+        <button type="button" class="btn oro" id="prod-pedir">Pedir este →</button>
+        <small>Te preguntamos lo básico y se arma tu mensaje de WhatsApp.</small></div>
+    </div>
+  </div>
   <div class="cinta" aria-hidden="true">
     <div>
       <span>Llaveros para negocios</span><span>Eventos</span><span>Mayoreo y menudeo</span><span>Del color que quieras</span><span>Solo con una foto</span><span>¿Tienes el STL? Mándalo</span>
@@ -979,6 +1070,7 @@
   // ====== FOTOS DE LA GALERÍA: [archivo dentro de img/, categoría] ======
   const CATEGORIAS = { todos: "Todos", negocios: "Para negocios", eventos: "Eventos y mayoreo", regalos: "Nombres y regalos", piezas: "Piezas y figuras" };
   const FOTOS = [
+    ["t/f44.jpg", "negocios"], ["t/f45.jpg", "negocios"], ["t/f43.jpg", "negocios"], ["t/f47.jpg", "regalos"], ["t/f46.jpg", "regalos"], ["t/f48.jpg", "regalos"], ["t/f39.jpg", "regalos"], ["t/f40.jpg", "regalos"], ["t/f42.jpg", "regalos"], ["t/f49.jpg", "regalos"], ["t/f41.jpg", "piezas"],
     ["t/f01.jpg", "negocios"], ["t/f13.jpg", "eventos"], ["t/f25.jpg", "regalos"], ["t/f06.jpg", "piezas"],
     ["t/f17.jpg", "negocios"], ["t/f15.jpg", "eventos"], ["t/f35.jpg", "regalos"], ["t/f38.jpg", "piezas"],
     ["t/f21.jpg", "negocios"], ["t/f20.jpg", "eventos"], ["t/f09.jpg", "regalos"], ["t/f04.jpg", "piezas"],
@@ -1728,10 +1820,10 @@ if (window.__tres) window.iniciar3D();
     const TITULOS = { inicio: "3G · Llaveros y piezas impresas en 3D en Guatemala", llaveros: "Llaveros personalizados · 3G", archivos: "Imprime tu archivo 3D · 3G",
       ideas: "Tengo una idea · 3G", trabajos: "Trabajos reales · 3G" };
     const FOTOS_PAG = {
-      inicio: ["t/f01.jpg", "t/f06.jpg", "t/f21.jpg", "t/f35.jpg", "t/f17.jpg", "t/f04.jpg", "t/f25.jpg", "t/f10.jpg"],
-      llaveros: ["t/f01.jpg", "t/f13.jpg", "t/f21.jpg", "t/f27.jpg", "t/f17.jpg", "t/f11.jpg", "t/f15.jpg", "t/f08.jpg", "trio.jpg", "llaveros.jpg"],
-      archivos: ["t/f04.jpg", "t/f30.jpg", "t/f06.jpg", "t/f33.jpg", "t/f19.jpg", "t/f10.jpg", "t/f16.jpg", "t/f38.jpg"],
-      ideas: ["t/f10.jpg", "t/f16.jpg", "t/f36.jpg", "t/f29.jpg", "t/f18.jpg", "t/f20.jpg", "t/f37.jpg", "t/f03.jpg", "t/f22.jpg"],
+      inicio: ["t/f44.jpg", "t/f47.jpg", "t/f48.jpg", "t/f46.jpg", "t/f01.jpg", "t/f06.jpg", "t/f21.jpg", "t/f35.jpg", "t/f17.jpg", "t/f04.jpg", "t/f25.jpg", "t/f10.jpg"],
+      llaveros: ["t/f44.jpg", "t/f47.jpg", "t/f46.jpg", "t/f45.jpg", "t/f49.jpg", "t/f01.jpg", "t/f13.jpg", "t/f21.jpg", "t/f27.jpg", "t/f17.jpg", "t/f11.jpg", "t/f15.jpg", "t/f08.jpg", "trio.jpg", "llaveros.jpg"],
+      archivos: ["t/f41.jpg", "t/f04.jpg", "t/f30.jpg", "t/f06.jpg", "t/f33.jpg", "t/f19.jpg", "t/f10.jpg", "t/f16.jpg", "t/f38.jpg"],
+      ideas: ["t/f40.jpg", "t/f42.jpg", "t/f39.jpg", "t/f48.jpg", "t/f10.jpg", "t/f16.jpg", "t/f36.jpg", "t/f29.jpg", "t/f18.jpg", "t/f20.jpg", "t/f37.jpg", "t/f03.jpg", "t/f22.jpg"],
     };
     document.querySelectorAll(".tira[data-fotos]").forEach((t) => {
       (FOTOS_PAG[t.dataset.fotos] || []).forEach((f) => {
@@ -1818,6 +1910,74 @@ if (window.__tres) window.iniciar3D();
       else { e.preventDefault(); const c = document.getElementById("camino"); if (location.hash && location.hash !== "#/inicio") location.hash = "#/inicio"; setTimeout(() => c && c.scrollIntoView({ behavior: "smooth", block: "center" }), 60); }
     });
     ir();
+  })();
+</script>
+<script>
+  // ====== Catálogo: buscador + categorías + tarjetas ======
+  (function () {
+    const CATS = [["llaveros","Llaveros"],["nombres","Nombres y letras"],["figuras","Figuras y decoración"],["piezas","Piezas por archivo"]];
+    const PRODS = [{"id":"medalla","cat":"llaveros","n":"Llavero tipo medalla","img":"f44","dest":"llaveros","d":"Tu logo en relieve y a varios colores, con acabado de medalla."},{"id":"nombre-color","cat":"llaveros","n":"Llaveros con nombre a color","img":"f47","dest":"llaveros","d":"Cada nombre en su color, con letra cursiva. Uno para cada persona."},{"id":"personajes","cat":"llaveros","n":"Llaveros de personajes","img":"f46","dest":"llaveros","d":"Tus personajes favoritos en llavero, en muchos colores."},{"id":"mochila","cat":"llaveros","n":"Llavero o jalador con tu logo","img":"f45","dest":"llaveros","d":"Para mochilas, bolsos y llaves, con tu logo o el de tu marca."},{"id":"navidad-letras","cat":"nombres","n":"Letrero Feliz Navidad","img":"f40","dest":"ideas","d":"Letras de temporada para decorar, en el color que prefieras."},{"id":"mensaje","cat":"nombres","n":"Letras para tu mensaje","img":"f42","dest":"ideas","d":"Frases y letras para sorpresas, propuestas y decoración."},{"id":"navidad","cat":"figuras","n":"Figuras navideñas","img":"f39","dest":"ideas","d":"Personajes navideños de colores para adornar o regalar."},{"id":"grinch","cat":"figuras","n":"Adornos navideños","img":"f48","dest":"ideas","d":"Adornos para el árbol, con aro para colgar."},{"id":"funcional","cat":"piezas","n":"Piezas funcionales","img":"f41","dest":"archivos","d":"Soportes y piezas útiles hechas a la medida de tu archivo."},{"id":"logo","cat":"llaveros","n":"Llavero con tu logo","img":"f01","dest":"llaveros","d":"Tu logo en 3D, en los colores de tu marca. Ideal para negocios."},{"id":"logo-color","cat":"llaveros","n":"Llavero de logo a todo color","img":"f27","dest":"llaveros","d":"Varios colores en una sola pieza, con el detalle de tu diseño."},{"id":"mayoreo","cat":"llaveros","n":"Llaveros para mayoreo","img":"f21","dest":"llaveros","d":"Muchos iguales para regalar o vender: mientras más pides, menos pagas por cada uno."},{"id":"cartas","cat":"llaveros","n":"Llaveros promocionales","img":"f13","dest":"llaveros","d":"Con la forma de tu marca o de tu producto, para repartir a tus clientes."},{"id":"nombre","cat":"llaveros","n":"Llavero con tu nombre","img":"f25","dest":"llaveros","d":"Con nombres y fechas. Perfectos para bodas, XV años, cumpleaños y graduaciones."},{"id":"evento","cat":"llaveros","n":"Recuerdos para eventos","img":"f24","dest":"llaveros","d":"Uno para cada invitado, empacados y listos para entregar."},{"id":"globos","cat":"llaveros","n":"Llaveros de figuras","img":"f35","dest":"llaveros","d":"Figuras divertidas en colores brillantes."},{"id":"pixel","cat":"llaveros","n":"Llavero pixel","img":"f36","dest":"llaveros","d":"Estilo retro de videojuego, también con tu personaje."},{"id":"unas","cat":"llaveros","n":"Llavero para negocios de belleza","img":"f49","dest":"llaveros","d":"Con la forma de lo que vendes: esmalte, labial, lo que quieras."},{"id":"corazon","cat":"llaveros","n":"Llavero de corazón","img":"f29","dest":"llaveros","d":"Para regalar, con nombre o con un mensaje."},{"id":"nombre3d","cat":"nombres","n":"Tu nombre en 3D","img":"f09","dest":"ideas","d":"Tu nombre o el de tu negocio, en letra cursiva grande."},{"id":"letras","cat":"nombres","n":"Letras para decorar","img":"f37","dest":"ideas","d":"Letras y palabras para escritorio, cuarto o tienda."},{"id":"letras-color","cat":"nombres","n":"Letras de colores","img":"f38","dest":"ideas","d":"Combinaciones de colores a tu gusto."},{"id":"estrellas","cat":"figuras","n":"Figuras de colores","img":"f16","dest":"ideas","d":"Estrellas y formas en los colores que prefieras."},{"id":"arbol","cat":"figuras","n":"Arbolitos","img":"f10","dest":"ideas","d":"Decoración de temporada, de pie y en colores."},{"id":"calabazas","cat":"figuras","n":"Figuras de temporada","img":"f18","dest":"ideas","d":"Calabazas y más para Halloween y otras fechas."},{"id":"dino","cat":"figuras","n":"Figuras articuladas","img":"f26","dest":"ideas","d":"Se mueven. Salen ya armadas, de una sola impresión."},{"id":"engranes","cat":"piezas","n":"Engranajes y piezas","img":"f04","dest":"archivos","d":"Piezas funcionales hechas a partir de tu archivo 3D."},{"id":"serie","cat":"piezas","n":"Piezas en serie","img":"f19","dest":"archivos","d":"Muchas piezas iguales en una sola tanda."},{"id":"billetes","cat":"piezas","n":"Piezas decorativas","img":"f33","dest":"archivos","d":"Como el diseño que tú tengas o imagines, impreso a color."}];
+    const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const cats = document.getElementById("cats"), prods = document.getElementById("prods"), cuenta = document.getElementById("cuenta"),
+      buscar = document.getElementById("buscar"), limpiar = document.getElementById("limpiar"), vacio = document.getElementById("vacio");
+    let cat = "todo";
+    const nombreCat = Object.fromEntries(CATS);
+    const lista = () => {
+      const q = norm(buscar.value.trim());
+      return PRODS.filter((p) => (cat === "todo" || p.cat === cat) && (!q || norm(p.n + " " + p.d + " " + nombreCat[p.cat]).includes(q)));
+    };
+    function pintarCats() {
+      const q = norm(buscar.value.trim());
+      const cuentaDe = (c) => PRODS.filter((p) => (c === "todo" || p.cat === c) && (!q || norm(p.n + " " + p.d + " " + nombreCat[p.cat]).includes(q))).length;
+      cats.innerHTML = "";
+      [["todo", "Todo"]].concat(CATS).forEach(([k, t]) => {
+        const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab");
+        b.className = k === cat ? "activo" : ""; b.setAttribute("aria-selected", k === cat ? "true" : "false");
+        b.innerHTML = t + " <small>" + cuentaDe(k) + "</small>";
+        b.addEventListener("click", () => { cat = k; pintar(); });
+        cats.appendChild(b);
+      });
+    }
+    function pintar() {
+      pintarCats();
+      const L = lista();
+      prods.innerHTML = "";
+      L.forEach((p) => {
+        const a = document.createElement("button"); a.type = "button"; a.className = "prod";
+        a.innerHTML = '<span class="prod-foto"><img loading="lazy" alt="" src="img/t/' + p.img + '.jpg"></span><span class="prod-c">' + nombreCat[p.cat] + '</span><b>' + p.n + '</b>';
+        a.addEventListener("click", () => abrir(p));
+        prods.appendChild(a);
+      });
+      cuenta.textContent = L.length ? "Mostrando " + L.length + (L.length === 1 ? " producto" : " productos") : "";
+      vacio.hidden = L.length > 0; limpiar.hidden = !buscar.value;
+    }
+    buscar.addEventListener("input", pintar);
+    limpiar.addEventListener("click", () => { buscar.value = ""; pintar(); buscar.focus(); });
+
+    // Ventana del producto
+    const modal = document.getElementById("prod"); let actual = null;
+    function abrir(p) {
+      actual = p;
+      document.getElementById("prod-img").src = "img/t/" + p.img + ".jpg";
+      document.getElementById("prod-cat").textContent = nombreCat[p.cat];
+      document.getElementById("prod-t").textContent = p.n;
+      document.getElementById("prod-d").textContent = p.d;
+      modal.hidden = false; document.documentElement.classList.add("modal-abierto");
+    }
+    function cerrar() { modal.hidden = true; document.documentElement.classList.remove("modal-abierto"); }
+    document.getElementById("prod-x").addEventListener("click", cerrar);
+    modal.addEventListener("click", (e) => { if (e.target === modal) cerrar(); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) cerrar(); });
+    document.getElementById("prod-pedir").addEventListener("click", () => {
+      const p = actual; cerrar(); if (!p) return;
+      location.hash = "#/" + p.dest;
+      setTimeout(() => {
+        const ped = document.querySelector('.pedido[data-p="' + p.dest + '"]'); if (!ped) return;
+        const ex = ped.querySelector("[data-extra]"); if (ex) { ex.value = "Me interesa: " + p.n; ex.dispatchEvent(new Event("input")); }
+        ped.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 120);
+    });
+    pintar();
   })();
 </script>
 </body>
