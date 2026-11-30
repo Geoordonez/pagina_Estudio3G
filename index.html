@@ -690,6 +690,79 @@
     .navi-txt b { font-size: 1.5rem; } .navi-txt small { font-size: .85rem; }
   }
   .menu-navi { background: #B3202F; color: #fff !important; border: 2px solid #000; border-radius: 999px; padding: 4px 12px; font-weight: 800; }
+
+  /* ===== Botón grande "Arma tu pedido" ===== */
+  .cta-sec { padding: 10px 0 40px; }
+  .cta-pedido { position: relative; display: block; width: 100%; text-align: left; margin-top: 30px; padding: 26px 90px 26px 26px; font-family: "Outfit", sans-serif; cursor: pointer;
+    background: var(--c); color: var(--t, #161616); border: 3px solid #000; border-radius: 24px; box-shadow: 8px 8px 0 #000; transition: transform .15s, box-shadow .15s; }
+  .cta-pedido:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 #000; }
+  .cta-pedido:active { transform: translate(3px, 3px); box-shadow: 3px 3px 0 #000; }
+  .cta-pedido b { display: block; font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1; text-transform: uppercase; letter-spacing: -.02em; font-weight: 800; }
+  .cta-pedido small { display: block; margin-top: 8px; font-size: 1.05rem; font-weight: 600; opacity: .9; }
+  .cta-pedido i { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); width: 56px; height: 56px; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 1.9rem; background: #161616; color: #F1EFEA; border-radius: 16px; }
+  .cta-sec .cta-pedido { margin-top: 0; }
+
+  /* ===== Pantalla "Realizar pedido" ===== */
+  .w3 { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; background: var(--fondo); color: var(--texto); }
+  .w3[hidden] { display: none; }
+  .w3-abierto { overflow: hidden; }
+  .w3-top { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--ac); color: var(--act); border-bottom: 3px solid #000; flex: none; }
+  .w3-tit { flex: 1; min-width: 0; } .w3-tit small { display: block; font-weight: 800; text-transform: uppercase; font-size: .78rem; letter-spacing: .04em; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .w3-vida { display: flex; gap: 4px; } .w3-vida i { flex: 1; height: 12px; max-width: 46px; background: rgba(0,0,0,.25); border: 2px solid #000; border-radius: 3px; } .w3-vida i.on { background: #fff; }
+  .w3-atras, .w3-x { width: 44px; height: 44px; flex: none; font: 800 1.3rem "Outfit", sans-serif; background: #fff; color: #161616; border: 3px solid #000; border-radius: 12px; box-shadow: 3px 3px 0 #000; cursor: pointer; }
+  .w3-atras[hidden] { display: block; visibility: hidden; }
+  .w3-main { flex: 1; overflow: auto; padding: 26px 16px 24px; -webkit-overflow-scrolling: touch; }
+  .w3-card { width: min(640px, 100%); margin: 0 auto; }
+  .w3-paso { margin: 0 0 8px; color: var(--suave); font-weight: 800; text-transform: uppercase; font-size: .85rem; letter-spacing: .05em; }
+  .w3-q { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.02; margin: 0 0 22px; font-weight: 800; letter-spacing: -.02em; }
+  .w3-nota { margin: -8px 0 18px; color: var(--suave); line-height: 1.45; }
+  .w3-in { width: 100%; font: 600 1.4rem "Outfit", sans-serif; min-height: 64px; padding: 12px 18px; border: 3px solid var(--borde); border-radius: 18px; background: var(--sup); color: var(--texto); box-shadow: 4px 4px 0 var(--borde); }
+  .w3-in:focus { outline: none; border-color: var(--ac); box-shadow: 4px 4px 0 var(--ac); }
+  .w3-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .w3-tile { position: relative; height: 150px; padding: 0; overflow: hidden; border: 3px solid var(--borde); border-radius: 20px; background: #000; color: #fff; cursor: pointer; text-align: left; box-shadow: 4px 4px 0 var(--borde); transition: transform .12s; }
+  .w3-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .w3-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.88), rgba(0,0,0,0) 62%); }
+  .w3-tile span { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 10px; font: 800 1.15rem/1.1 "Outfit", sans-serif; }
+  .w3-tile.on { border-color: var(--ac); box-shadow: 0 0 0 3px #000, 7px 7px 0 var(--ac); transform: translateY(-3px) scale(1.02); }
+  .w3-tile.on::before { content: "✓"; position: absolute; z-index: 2; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; background: var(--ac); color: var(--act); border: 2px solid #000; display: grid; place-items: center; font-weight: 800; }
+  .w3-bloques { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .w3-bl { min-height: 76px; padding: 14px 12px; font: 800 1.2rem "Outfit", sans-serif; text-align: center; color: var(--texto); background: var(--sup); border: 3px solid var(--borde); border-radius: 18px; box-shadow: 4px 4px 0 var(--borde); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .w3-bl.on { background: var(--ac); color: var(--act); border-color: #000; box-shadow: 5px 5px 0 #000; transform: translateY(-2px); }
+  .w3-pts { display: inline-flex; } .w3-pts i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #000; margin-right: -5px; }
+  .w3-cant { display: flex; align-items: center; justify-content: center; gap: 0; width: fit-content; margin: 0 auto; border: 3px solid var(--borde); border-radius: 20px; overflow: hidden; background: var(--sup); box-shadow: 4px 4px 0 var(--borde); }
+  .w3-cant button { width: 72px; height: 72px; border: 0; background: var(--ac); color: var(--act); font: 800 2rem "Outfit", sans-serif; cursor: pointer; }
+  .w3-cant input { width: 120px; height: 72px; text-align: center; font: 800 2rem "Outfit", sans-serif; border: 0; background: transparent; color: var(--texto); -moz-appearance: textfield; }
+  .w3-cant input::-webkit-outer-spin-button, .w3-cant input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .w3-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+  .w3-chip { font: 700 1.1rem "Outfit", sans-serif; padding: 10px 20px; color: var(--texto); background: var(--sup); border: 3px solid var(--borde); border-radius: 999px; box-shadow: 3px 3px 0 var(--borde); cursor: pointer; }
+  .w3-chip.on { background: var(--ac); color: var(--act); border-color: #000; box-shadow: 4px 4px 0 #000; }
+  .w3-precio { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px; background: var(--sup); border: 3px solid var(--borde); border-radius: 20px; box-shadow: 6px 6px 0 var(--ac); }
+  .w3-precio > span { grid-column: 1 / -1; color: var(--suave); }
+  .w3-precio div { background: var(--fondo); border: 3px solid var(--borde); border-radius: 14px; padding: 10px 14px; }
+  .w3-precio small { display: block; color: var(--suave); text-transform: uppercase; font-weight: 800; font-size: .72rem; letter-spacing: .05em; }
+  .w3-precio strong { font-size: 2.2rem; line-height: 1.05; }
+  .w3-precio p { grid-column: 1 / -1; margin: 0; color: var(--suave); text-align: center; }
+  .w3-fila { display: flex; gap: 12px; flex-wrap: wrap; }
+  .w3-fila .w3-in { flex: 1; min-width: 200px; width: auto; }
+  .w3-nu { font: 800 1.15rem "Outfit", sans-serif; padding: 0 22px; min-height: 64px; color: var(--texto); background: var(--sup); border: 3px solid var(--borde); border-radius: 18px; box-shadow: 4px 4px 0 var(--borde); cursor: pointer; }
+  .w3-nu.on { background: var(--ac); color: var(--act); border-color: #000; box-shadow: 5px 5px 0 #000; }
+  .w3-arch { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; cursor: pointer; margin-bottom: 18px; }
+  .w3-arch input { display: none; }
+  .w3-abtn { background: var(--ac); color: var(--act); border: 3px solid #000; border-radius: 16px; padding: 16px 22px; font-weight: 800; font-size: 1.15rem; box-shadow: 4px 4px 0 #000; }
+  .w3-an { color: var(--suave); word-break: break-all; }
+  .w3-res { display: grid; gap: 10px; }
+  .w3-fila-r { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--sup); border: 3px solid var(--borde); border-radius: 16px; padding: 12px 14px; font-weight: 800; font-size: 1.1rem; }
+  .w3-fila-r small { display: block; color: var(--suave); text-transform: uppercase; font-size: .7rem; letter-spacing: .05em; margin-bottom: 2px; }
+  .w3-cam { background: none; border: 0; text-decoration: underline; color: var(--suave); font: 700 .95rem "Outfit", sans-serif; cursor: pointer; flex: none; }
+  .w3-total { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding: 14px 6px 0; border-top: 3px dashed var(--borde); font-size: 1.3rem; font-weight: 800; }
+  .w3-total b { font-size: 2.6rem; color: var(--ac); }
+  .w3-pie { flex: none; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--fondo); border-top: 3px solid var(--borde); }
+  .w3-sig, .w3-enviar { display: block; width: min(640px, 100%); margin: 0 auto; padding: 18px; font: 800 1.25rem "Outfit", sans-serif; text-transform: uppercase; border: 3px solid #000; border-radius: 18px; box-shadow: 5px 5px 0 #000; cursor: pointer; }
+  .w3-sig { background: var(--ac); color: var(--act); }
+  .w3-sig:disabled { opacity: .4; box-shadow: none; cursor: not-allowed; }
+  .w3-enviar { background: #25D366; color: #06240f; }
+  .w3-sig:not(:disabled):active, .w3-enviar:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #000; }
+  @media (max-width: 480px) { .w3-tile { height: 132px; } .w3-q { font-size: 2.1rem; } }
 </style>
 </head>
 <body>
@@ -841,25 +914,8 @@
       </div>
     </div>
   </section>
-  <section class="pedido" data-p="llaveros" data-tit="Llaveros" data-total="3" style="--ac:#2BD96B;--ac-t:#161616">
-    <div class="cont">
-      <h2>Arma tu <span class="acento" style="--c:#2BD96B;color:#161616">pedido</span></h2>
-      <p class="sub">Toca lo que quieras y mira cómo se arma tu mensaje.</p>
-      <div class="ped-grid">
-        <div class="ped-form"><div class="grupo"><h3><b>1</b>¿Cuál es tu nombre?</h3><input type="text" data-nombre placeholder="Tu nombre" autocomplete="given-name"></div><div class="grupo"><h3><b>2</b>¿Para qué los quieres?</h3><div class="ops tiles" data-g="para" data-et="Para"><button type="button" data-v="Mi negocio"><img src="img/t/f21.jpg" alt="" loading="lazy"><span>Mi negocio</span></button><button type="button" data-v="Un evento"><img src="img/t/f25.jpg" alt="" loading="lazy"><span>Un evento</span></button><button type="button" data-v="Regalar"><img src="img/t/f27.jpg" alt="" loading="lazy"><span>Regalar</span></button><button type="button" data-v="Vender"><img src="img/t/f14.jpg" alt="" loading="lazy"><span>Vender</span></button></div></div><div class="grupo"><h3><b>3</b>¿Qué tienes?</h3><div class="ops tiles" data-g="tengo" data-et="Tengo"><button type="button" data-v="Mi logo o una foto"><img src="img/t/f01.jpg" alt="" loading="lazy"><span>Mi logo o una foto</span></button><button type="button" data-v="El archivo (STL)"><img src="img/t/f04.jpg" alt="" loading="lazy"><span>El archivo (STL)</span></button><button type="button" data-v="Solo la idea"><img src="img/t/f10.jpg" alt="" loading="lazy"><span>Solo la idea</span></button></div></div><div class="grupo"><h3><b>4</b>¿Cuántos?</h3><div class="ops" data-g="cant" data-et="Cantidad"><button type="button" data-v="1 a 14">1 a 14</button><button type="button" data-v="15 a 49">15 a 49</button><button type="button" data-v="50 a 99">50 a 99</button><button type="button" data-v="100 a 500">100 a 500</button><input type="number" min="1" inputmode="numeric" placeholder="Otra cantidad" data-manual></div></div><div class="grupo"><h3><b>5</b>¿Para cuándo lo necesitas? <small>(opcional)</small></h3><div class="fecha-fila"><input type="date" data-fecha><button type="button" class="urge" data-urge>No me urge</button></div></div>
-          <div class="grupo"><h3><b>6</b>¿Algo más? <small>(opcional)</small></h3><input type="text" data-extra placeholder="Colores, tamaño, detalles…"></div>
-        </div>
-        <div class="ped-vista">
-          <div class="ped-prog"><span class="px">PEDIDO</span><span class="vida" data-vida></span><b data-n></b></div>
-          <div class="wa-card"><div class="wa-top"><img src="img/logo.jpg" alt=""><div><b>3G Impresión 3D</b><small>en línea</small></div></div>
-            <div class="wa-body"><div class="wa-msg" data-msg></div></div></div>
-          <button class="btn oro env" type="button">Enviar por WhatsApp</button>
-          <p class="ped-nota" data-nota></p>
-        </div>
-      </div>
+  <section class="cta-sec pag"><div class="cont"><button type="button" class="cta-pedido" data-abrir="llaveros" style="--c:#2BD96B;--t:#161616"><b>Arma tu pedido</b><small>Elige y manda tu pedido en menos de un minuto</small><i>→</i></button></div></section>
     </div>
-  </section>
-  </div>
 
   <div class="vista" data-vista="archivos">
   <section class="pag">
@@ -867,6 +923,7 @@
       <a class="atras" href="#/inicio">← Inicio</a>
       <h1 class="pag-t">Imprime tu <span class="acento" style="--c:#2F6BFF; color:#F1EFEA">archivo</span></h1>
       <p class="sub">Si ya tienes el diseño en 3D, nosotros lo imprimimos en PLA o PETG.</p>
+      <div class="tira" data-fotos="archivos"></div>
       <div class="formatos"><span class="fmt">STL</span><span class="fmt">OBJ</span><span class="fmt">3MF</span><span class="fmt pl">PLA</span><span class="fmt pl">PETG</span></div>
       <div class="archivos ver">
           <div>
@@ -882,10 +939,11 @@
           <div class="estim cta-stl">
             <strong>Mándanos tu archivo</strong>
             <small>Te decimos cuánto cuesta y cuánto tarda.</small>
-            <button class="btn" type="button" data-pieza="Otra pieza" data-tipo="imprimir mi archivo" data-tengo="El archivo (STL, OBJ o 3MF)"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.300-.180-3 .790.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200Zm4.500-6.150c-.250-.120-1.460-.720-1.690-.800-.220-.080-.390-.120-.550.120-.160.250-.630.800-.780.970-.140.160-.290.180-.530.060-.250-.120-1.040-.380-1.980-1.220-.730-.650-1.230-1.460-1.370-1.700-.140-.250-.020-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.550-1.330-.760-1.820-.200-.480-.400-.410-.550-.420h-.470c-.160 0-.430.060-.650.310-.220.250-.860.840-.860 2.050 0 1.210.880 2.380 1 2.540.120.160 1.730 2.640 4.190 3.700.590.250 1.040.400 1.400.520.590.190 1.120.160 1.550.100.470-.070 1.460-.600 1.660-1.170.200-.580.200-1.070.140-1.170-.060-.110-.220-.170-.470-.290Z"/></svg>Armar mi pedido</button>
+            <button class="btn" type="button" data-abrir="archivos"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.300-.180-3 .790.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200Zm4.500-6.150c-.250-.120-1.460-.720-1.690-.800-.220-.080-.390-.120-.550.120-.160.250-.630.800-.780.970-.140.160-.290.180-.530.060-.250-.120-1.040-.380-1.980-1.220-.730-.650-1.230-1.460-1.370-1.700-.140-.250-.020-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.550-1.330-.760-1.820-.200-.480-.400-.410-.550-.420h-.470c-.160 0-.430.060-.650.310-.220.250-.860.840-.860 2.050 0 1.210.880 2.380 1 2.540.120.160 1.730 2.640 4.190 3.700.590.250 1.040.400 1.400.520.590.190 1.120.160 1.550.100.470-.070 1.460-.600 1.660-1.170.200-.580.200-1.070.140-1.170-.060-.110-.220-.170-.470-.290Z"/></svg>Armar mi pedido</button>
           </div>
         </div>
-      <div class="tira" data-fotos="archivos"></div>
+      
+      <button type="button" class="cta-pedido" data-abrir="archivos" style="--c:#2F6BFF;--t:#F1EFEA"><b>Arma tu pedido</b><small>Dinos lo básico y manda tu archivo</small><i>→</i></button>
       <div class="pasos">
         <div class="paso ver"><b>1</b><span>Mándanos tu archivo</span></div><i>→</i>
         <div class="paso ver"><b>2</b><span>Te decimos precio y tiempo</span></div><i>→</i>
@@ -893,25 +951,7 @@
       </div>
     </div>
   </section>
-  <section class="pedido" data-p="archivos" data-tit="Imprimir mi archivo" data-total="3" style="--ac:#2F6BFF;--ac-t:#F1EFEA">
-    <div class="cont">
-      <h2>Arma tu <span class="acento" style="--c:#2F6BFF;color:#F1EFEA">pedido</span></h2>
-      <p class="sub">Dinos lo básico y elige tu archivo.</p>
-      <div class="ped-grid">
-        <div class="ped-form"><div class="grupo"><h3><b>1</b>¿Cuál es tu nombre?</h3><input type="text" data-nombre placeholder="Tu nombre" autocomplete="given-name"></div><div class="grupo"><h3><b>2</b>¿Qué formato es?</h3><div class="ops bloques" data-g="formato" data-et="Formato"><button type="button" data-v="STL">STL</button><button type="button" data-v="OBJ">OBJ</button><button type="button" data-v="3MF">3MF</button><button type="button" data-v="No sé">No sé</button></div></div><div class="grupo"><h3><b>3</b>¿En qué material?</h3><div class="ops bloques" data-g="material" data-et="Material"><button type="button" data-v="PLA">PLA</button><button type="button" data-v="PETG">PETG</button><button type="button" data-v="No sé">No sé</button></div></div><div class="grupo"><h3><b>4</b>¿Cuántas piezas?</h3><div class="ops" data-g="cant" data-et="Piezas"><button type="button" data-v="1">1</button><button type="button" data-v="2 a 5">2 a 5</button><button type="button" data-v="6 a 20">6 a 20</button><button type="button" data-v="Más de 20">Más de 20</button><input type="number" min="1" inputmode="numeric" placeholder="Otra cantidad" data-manual></div></div><div class="grupo"><h3><b>5</b>Tu archivo <small>(opcional)</small></h3><label class="adj"><input type="file" accept=".stl,.obj,.3mf,.zip" data-archivo><span class="adj-btn">Elegir mi archivo</span><span class="adj-n" data-adjn>Ninguno elegido</span></label></div>
-          <div class="grupo"><h3><b>6</b>¿Algo más? <small>(opcional)</small></h3><input type="text" data-extra placeholder="Colores, tamaño, detalles…"></div>
-        </div>
-        <div class="ped-vista">
-          <div class="ped-prog"><span class="px">PEDIDO</span><span class="vida" data-vida></span><b data-n></b></div>
-          <div class="wa-card"><div class="wa-top"><img src="img/logo.jpg" alt=""><div><b>3G Impresión 3D</b><small>en línea</small></div></div>
-            <div class="wa-body"><div class="wa-msg" data-msg></div></div></div>
-          <button class="btn oro env" type="button">Enviar por WhatsApp</button>
-          <p class="ped-nota" data-nota></p>
-        </div>
-      </div>
     </div>
-  </section>
-  </div>
 
   <div class="vista" data-vista="ideas">
   <section class="pag">
@@ -919,6 +959,7 @@
       <a class="atras" href="#/inicio">← Inicio</a>
       <h1 class="pag-t">Tengo una <span class="acento" style="--c:#FF7A1A">idea</span></h1>
       <p class="sub">Una foto, un video, un dibujo o algo que viste en redes: lo armamos.</p>
+      <div class="tira" data-fotos="ideas"></div>
       <div class="grid3">
         <article class="tarjeta ver" style="--c:var(--naranja); --t:var(--fondo)">
           <div class="foto-t"><img src="img/t/f27.jpg" alt="Mi foto o mi logo" loading="lazy"><em>Una foto</em></div>
@@ -936,11 +977,12 @@
           <p>Cuéntanos qué imaginas y te enseñamos cómo quedaría.</p>
         </article>
       </div>
-      <div class="tira" data-fotos="ideas"></div>
+      
       <div class="aviso limites">
         <span class="px">LÍMITES</span>
         <p><b>Máximo 4 colores</b> por pieza. Y nada demasiado complicado: si tu idea no se puede imprimir, te lo decimos y buscamos una versión más sencilla.</p>
       </div>
+      <button type="button" class="cta-pedido" data-abrir="ideas" style="--c:#FF7A1A;--t:#161616"><b>Arma tu pedido</b><small>Cuéntanos tu idea en pocos pasos</small><i>→</i></button>
       <div class="pasos">
         <div class="paso ver"><b>1</b><span>Mándanos tu idea</span></div><i>→</i>
         <div class="paso ver"><b>2</b><span>Te enseñamos cómo quedaría</span></div><i>→</i>
@@ -948,25 +990,7 @@
       </div>
     </div>
   </section>
-  <section class="pedido" data-p="ideas" data-tit="Mi idea" data-total="3" style="--ac:#FF7A1A;--ac-t:#161616">
-    <div class="cont">
-      <h2>Arma tu <span class="acento" style="--c:#FF7A1A;color:#161616">pedido</span></h2>
-      <p class="sub">Cuéntanos qué imaginas, en pocos pasos.</p>
-      <div class="ped-grid">
-        <div class="ped-form"><div class="grupo"><h3><b>1</b>¿Cuál es tu nombre?</h3><input type="text" data-nombre placeholder="Tu nombre" autocomplete="given-name"></div><div class="grupo"><h3><b>2</b>¿Qué tienes?</h3><div class="ops tiles" data-g="tengo" data-et="Tengo"><button type="button" data-v="Una foto"><img src="img/t/f10.jpg" alt="" loading="lazy"><span>Una foto</span></button><button type="button" data-v="Algo que vi en redes"><img src="img/t/f36.jpg" alt="" loading="lazy"><span>Algo que vi en redes</span></button><button type="button" data-v="Solo la idea"><img src="img/t/f29.jpg" alt="" loading="lazy"><span>Solo la idea</span></button></div></div><div class="grupo"><h3><b>3</b>¿Qué quieres que sea?</h3><div class="ops tiles" data-g="quiero" data-et="Quiero"><button type="button" data-v="Un llavero"><img src="img/t/f01.jpg" alt="" loading="lazy"><span>Un llavero</span></button><button type="button" data-v="Una figura"><img src="img/t/f16.jpg" alt="" loading="lazy"><span>Una figura</span></button><button type="button" data-v="Un adorno"><img src="img/t/f20.jpg" alt="" loading="lazy"><span>Un adorno</span></button><button type="button" data-v="Otra cosa"><img src="img/t/f37.jpg" alt="" loading="lazy"><span>Otra cosa</span></button></div></div><div class="grupo"><h3><b>4</b>¿Cuántos más o menos?</h3><div class="ops" data-g="cant" data-et="Cantidad"><button type="button" data-v="1">1</button><button type="button" data-v="2 a 5">2 a 5</button><button type="button" data-v="6 a 20">6 a 20</button><button type="button" data-v="Más de 20">Más de 20</button><input type="number" min="1" inputmode="numeric" placeholder="Otra cantidad" data-manual></div></div>
-          <div class="grupo"><h3><b>5</b>¿Algo más? <small>(opcional)</small></h3><input type="text" data-extra placeholder="Colores, tamaño, detalles…"></div>
-        </div>
-        <div class="ped-vista">
-          <div class="ped-prog"><span class="px">PEDIDO</span><span class="vida" data-vida></span><b data-n></b></div>
-          <div class="wa-card"><div class="wa-top"><img src="img/logo.jpg" alt=""><div><b>3G Impresión 3D</b><small>en línea</small></div></div>
-            <div class="wa-body"><div class="wa-msg" data-msg></div></div></div>
-          <button class="btn oro env" type="button">Enviar por WhatsApp</button>
-          <p class="ped-nota" data-nota></p>
-        </div>
-      </div>
     </div>
-  </section>
-  </div>
 
   <div class="vista" data-vista="trabajos">
   <!-- TRABAJOS -->
@@ -1931,7 +1955,7 @@ if (window.__tres) window.iniciar3D();
     addEventListener("hashchange", ir);
     const cot = document.getElementById("cotizar-btn");
     if (cot) cot.addEventListener("click", (e) => {
-      const f = document.querySelector(".vista.activa .pedido");
+      const f = document.querySelector(".vista.activa .cta-pedido");
       if (f) { e.preventDefault(); f.scrollIntoView({ behavior: "smooth", block: "start" }); }
       else { e.preventDefault(); const c = document.getElementById("camino"); if (location.hash && location.hash !== "#/inicio") location.hash = "#/inicio"; setTimeout(() => c && c.scrollIntoView({ behavior: "smooth", block: "center" }), 60); }
     });
@@ -2005,6 +2029,163 @@ if (window.__tres) window.iniciar3D();
     });
     pintar();
   })();
+</script>
+<div class="w3" id="w3" hidden></div>
+<script>
+// ====== Realizar pedido: una pantalla nueva, paso a paso (Llaveros, Archivos, Ideas) ======
+(function () {
+  var WA = "50238775069";
+  var PR = [[13, 11, 8, 6], [15, 13, 9, 7], [20, 15, 10, 8], [22, 17, 12, 10]];
+  var tramo = function (n) { return n <= 14 ? 0 : n <= 49 ? 1 : n < 100 ? 2 : 3; };
+  var Q = function (n) { return "Q" + n; };
+  var PUNTOS = ["#FFC21A", "#2BD96B", "#2F6BFF", "#FF4F9A"];
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+
+  var FLUJOS = {
+    llaveros: { t: "Llaveros", ac: "#2BD96B", act: "#161616", pasos: [
+      { k: "nombre", tipo: "texto", q: "¿Cuál es tu nombre?", et: "Nombre" },
+      { k: "para", tipo: "tiles", q: "¿Para qué los quieres?", et: "Para", op: [["Mi negocio", "f21"], ["Un evento", "f25"], ["Regalar", "f27"], ["Vender", "f14"]] },
+      { k: "tengo", tipo: "tiles", q: "¿Qué tienes?", et: "Tengo", op: [["Mi logo o una foto", "f01"], ["El archivo (STL)", "f04"], ["Solo la idea", "f10"]] },
+      { k: "col", tipo: "colores", q: "¿Cuántos colores lleva?", et: "Colores" },
+      { k: "cant", tipo: "cantidad", q: "¿Cuántos quieres?", et: "Cantidad", chips: [10, 25, 50, 100, 250], def: 25, precio: true },
+      { k: "cuando", tipo: "cuando", q: "¿Para cuándo lo necesitas?", et: "Para cuándo" } ] },
+    archivos: { t: "Imprimir mi archivo", ac: "#2F6BFF", act: "#F1EFEA", pasos: [
+      { k: "nombre", tipo: "texto", q: "¿Cuál es tu nombre?", et: "Nombre" },
+      { k: "para", tipo: "bloques", q: "¿Para qué lo quieres?", et: "Para", op: ["Mi negocio", "Un proyecto mío", "Un regalo", "Una pieza de repuesto"] },
+      { k: "tengo", tipo: "bloques", q: "¿Qué tienes? ¿En qué formato es?", et: "Formato", op: ["STL", "OBJ", "3MF", "No sé"] },
+      { k: "material", tipo: "bloques", q: "¿En qué material?", et: "Material", op: ["PLA", "PETG", "No sé"] },
+      { k: "cant", tipo: "cantidad", q: "¿Cuántas piezas?", et: "Piezas", chips: [1, 2, 5, 10], def: 1 },
+      { k: "archivo", tipo: "archivo", q: "¿Quieres elegir tu archivo?", et: "Archivo" },
+      { k: "cuando", tipo: "cuando", q: "¿Para cuándo lo necesitas?", et: "Para cuándo" } ] },
+    ideas: { t: "Mi idea", ac: "#FF7A1A", act: "#161616", pasos: [
+      { k: "nombre", tipo: "texto", q: "¿Cuál es tu nombre?", et: "Nombre" },
+      { k: "para", tipo: "bloques", q: "¿Para qué lo quieres?", et: "Para", op: ["Mi negocio", "Un regalo", "Un evento", "Para mí"] },
+      { k: "tengo", tipo: "tiles", q: "¿Qué tienes?", et: "Tengo", op: [["Una foto", "f10"], ["Algo que vi en redes", "f36"], ["Solo la idea", "f29"]] },
+      { k: "quiero", tipo: "tiles", q: "¿Qué quieres que sea?", et: "Quiero", nota: "Máximo 4 colores. Si tu idea es muy complicada, te lo decimos y buscamos una versión más sencilla.", op: [["Un llavero", "f01"], ["Una figura", "f16"], ["Un adorno", "f48"], ["Otra cosa", "f37"]] },
+      { k: "cant", tipo: "cantidad", q: "¿Cuántos más o menos?", et: "Cantidad", chips: [1, 2, 5, 10, 20], def: 1 },
+      { k: "cuando", tipo: "cuando", q: "¿Para cuándo lo necesitas?", et: "Para cuándo" } ] },
+  };
+
+  var el = document.getElementById("w3");
+  var F = null, tipo = "", i = 0, R = {};
+  var mem = function (k, v) { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch (e) { return ""; } };
+
+  function abrir(t, pre) {
+    tipo = t; F = FLUJOS[t]; R = {}; for (var k in (pre || {})) R[k] = pre[k];
+    if (!R.nombre) R.nombre = mem("nombre3g");
+    i = 0; el.style.setProperty("--ac", F.ac); el.style.setProperty("--act", F.act);
+    el.hidden = false; document.documentElement.classList.add("w3-abierto"); pintar();
+  }
+  function cerrar() { el.hidden = true; document.documentElement.classList.remove("w3-abierto"); }
+  window.abrirPedido = abrir;
+
+  function precioDe() { var c = +R.col, n = +R.cant; return c && n ? PR[c - 1][tramo(n)] : null; }
+  function valor(p) {
+    if (p.k === "col") return R.col ? R.col + (+R.col === 1 ? " color" : " colores") : "";
+    if (p.k === "cant") { if (!R.cant) return ""; var s = String(R.cant); if (tipo === "llaveros" && precioDe()) s += " (" + Q(precioDe()) + " c/u = " + Q(precioDe() * R.cant) + ")"; return s; }
+    if (p.k === "archivo") return R.archivoNombre || "";
+    if (p.k === "cuando") { if (R.fecha) { var f = R.fecha.split("-"); return f[2] + "/" + f[1] + "/" + f[0]; } return R.nourge ? "No me urge" : ""; }
+    return R[p.k] || "";
+  }
+  function mensaje() {
+    var L = [];
+    F.pasos.forEach(function (p) { if (p.k === "nombre") return; var v = valor(p); if (v) L.push(p.et + ": " + v); });
+    if (R.extra) L.push("Detalles: " + R.extra);
+    var n = (R.nombre || "").trim();
+    return (n ? "Hola, soy " + n + ". Quiero" : "Hola, quiero") + " cotizar: " + F.t + "\n" + L.join("\n");
+  }
+  function valido(p) {
+    if (p.tipo === "texto") return !!(R[p.k] || "").trim();
+    if (p.tipo === "tiles" || p.tipo === "bloques" || p.tipo === "colores") return !!R[p.k];
+    return true;
+  }
+  function ir(n) { i = Math.max(0, Math.min(F.pasos.length, n)); pintar(); var m = el.querySelector(".w3-main"); if (m) m.scrollTop = 0; }
+  function sigue() { var p = F.pasos[i]; if (p && !valido(p)) return; if (p && p.tipo === "texto") mem("nombre3g", R.nombre.trim()); ir(i + 1); }
+
+  function pintar() {
+    var total = F.pasos.length + 1, p = F.pasos[i], enResumen = i >= F.pasos.length;
+    var bloques = ""; for (var b = 0; b < total; b++) bloques += "<i" + (b <= i ? ' class="on"' : "") + "></i>";
+    var h = '<header class="w3-top"><button class="w3-atras" type="button" aria-label="Atrás"' + (i === 0 ? " hidden" : "") + '>←</button>' +
+      '<div class="w3-tit"><small>Realizar pedido · ' + esc(F.t) + '</small><span class="w3-vida">' + bloques + '</span></div>' +
+      '<button class="w3-x" type="button" aria-label="Cerrar">✕</button></header><div class="w3-main"><div class="w3-card">';
+    if (enResumen) h += resumenHTML(); else h += pasoHTML(p);
+    h += "</div></div>";
+    h += '<footer class="w3-pie">' + (enResumen ?
+      '<button class="w3-enviar" type="button">Enviar pedido por WhatsApp</button>' :
+      '<button class="w3-sig" type="button"' + (valido(p) ? "" : " disabled") + ">" + (i === F.pasos.length - 1 ? "Ver mi pedido →" : "Siguiente →") + "</button>") + "</footer>";
+    el.innerHTML = h;
+    enlazar(p, enResumen);
+  }
+
+  function pasoHTML(p) {
+    var h = '<p class="w3-paso">Paso ' + (i + 1) + " de " + (F.pasos.length + 1) + "</p><h2 class=\"w3-q\">" + esc(p.q) + "</h2>";
+    if (p.nota) h += '<p class="w3-nota">' + esc(p.nota) + "</p>";
+    if (p.tipo === "texto") h += '<input class="w3-in" id="w3-t" type="text" placeholder="Escribe aquí" value="' + esc(R[p.k] || "") + '" autocomplete="given-name">';
+    if (p.tipo === "tiles") h += '<div class="w3-tiles">' + p.op.map(function (o) { return '<button type="button" class="w3-tile' + (R[p.k] === o[0] ? " on" : "") + '" data-v="' + esc(o[0]) + '"><img alt="" src="img/t/' + o[1] + '.jpg"><span>' + o[0] + "</span></button>"; }).join("") + "</div>";
+    if (p.tipo === "bloques") h += '<div class="w3-bloques">' + p.op.map(function (o) { return '<button type="button" class="w3-bl' + (R[p.k] === o ? " on" : "") + '" data-v="' + esc(o) + '">' + o + "</button>"; }).join("") + "</div>";
+    if (p.tipo === "colores") h += '<div class="w3-bloques">' + [1, 2, 3, 4].map(function (c) { return '<button type="button" class="w3-bl w3-col' + (+R.col === c ? " on" : "") + '" data-v="' + c + '"><span class="w3-pts">' + PUNTOS.slice(0, c).map(function (x) { return '<i style="background:' + x + '"></i>'; }).join("") + "</span>" + c + (c === 1 ? " color" : " colores") + "</button>"; }).join("") + "</div>";
+    if (p.tipo === "cantidad") {
+      var n = R.cant || p.def; R.cant = n;
+      h += '<div class="w3-cant"><button type="button" class="w3-m" aria-label="Menos">−</button><input id="w3-n" type="number" min="1" max="9999" inputmode="numeric" value="' + n + '"><button type="button" class="w3-p" aria-label="Más">+</button></div>' +
+        '<div class="w3-chips">' + p.chips.map(function (c) { return '<button type="button" class="w3-chip' + (+n === c ? " on" : "") + '" data-n="' + c + '">' + c + "</button>"; }).join("") + "</div>";
+      if (p.precio) h += '<div class="w3-precio" id="w3-precio"></div>';
+    }
+    if (p.tipo === "archivo") h += '<label class="w3-arch"><input id="w3-f" type="file" accept=".stl,.obj,.3mf,.zip"><span class="w3-abtn">Elegir mi archivo</span><span class="w3-an" id="w3-an">' + esc(R.archivoNombre || "Ninguno elegido") + '</span></label><p class="w3-nota">Si no lo eliges ahora, lo mandas después con el clip en WhatsApp.</p>';
+    if (p.tipo === "cuando") h += '<div class="w3-fila"><input class="w3-in" id="w3-d" type="date" value="' + esc(R.fecha || "") + '"><button type="button" class="w3-nu' + (R.nourge ? " on" : "") + '" id="w3-nu">No me urge</button></div>' +
+      '<p class="w3-paso" style="margin-top:22px">¿Algo más? (opcional)</p><input class="w3-in" id="w3-e" type="text" placeholder="Colores, tamaño, detalles…" value="' + esc(R.extra || "") + '">';
+    return h;
+  }
+  function resumenHTML() {
+    var h = '<p class="w3-paso">Último paso</p><h2 class="w3-q">Revisa tu pedido</h2><div class="w3-res">';
+    F.pasos.forEach(function (p, idx) { var v = valor(p); if (!v) return; h += '<div class="w3-fila-r"><span><small>' + esc(p.et) + "</small>" + esc(v) + '</span><button type="button" class="w3-cam" data-i="' + idx + '">Cambiar</button></div>'; });
+    if (R.extra) h += '<div class="w3-fila-r"><span><small>Detalles</small>' + esc(R.extra) + "</span></div>";
+    h += "</div>";
+    if (tipo === "llaveros" && precioDe()) h += '<div class="w3-total"><span>Total</span><b>' + Q(precioDe() * R.cant) + "</b></div>";
+    else h += '<p class="w3-nota">Te decimos el precio por WhatsApp antes de imprimir.</p>';
+    if (tipo === "archivos" && R.archivoNombre) h += '<p class="w3-nota">Cuando se abra WhatsApp, toca el clip y adjunta «' + esc(R.archivoNombre) + "».</p>";
+    return h;
+  }
+
+  function enlazar(p, enResumen) {
+    var q = function (s) { return el.querySelector(s); };
+    q(".w3-x").addEventListener("click", cerrar);
+    var at = q(".w3-atras"); if (at) at.addEventListener("click", function () { ir(i - 1); });
+    var sg = q(".w3-sig"); if (sg) sg.addEventListener("click", sigue);
+    var en = q(".w3-enviar"); if (en) en.addEventListener("click", function () { location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(mensaje()); });
+    el.querySelectorAll(".w3-cam").forEach(function (b) { b.addEventListener("click", function () { ir(+b.dataset.i); }); });
+    if (enResumen) return;
+    if (p.tipo === "texto") { var t = q("#w3-t"); t.addEventListener("input", function () { R[p.k] = t.value; sg.disabled = !valido(p); }); t.addEventListener("keydown", function (e) { if (e.key === "Enter") sigue(); }); }
+    if (p.tipo === "tiles" || p.tipo === "bloques" || p.tipo === "colores") el.querySelectorAll(".w3-tile, .w3-bl").forEach(function (b) { b.addEventListener("click", function () {
+      R[p.k] = b.dataset.v; el.querySelectorAll(".w3-tile, .w3-bl").forEach(function (x) { x.classList.toggle("on", x === b); }); sg.disabled = false; setTimeout(function () { if (F && !el.hidden && F.pasos[i] === p) sigue(); }, 260); }); });
+    if (p.tipo === "cantidad") {
+      var inp = q("#w3-n");
+      var pinta = function () {
+        el.querySelectorAll(".w3-chip").forEach(function (c) { c.classList.toggle("on", +c.dataset.n === +R.cant); });
+        var pr = q("#w3-precio"); if (!pr) return; var pu = precioDe();
+        if (!pu) { pr.innerHTML = '<span>Elige antes cuántos colores lleva.</span>'; return; }
+        var ah = Math.max(0, 1 - pu / PR[R.col - 1][0]);
+        pr.innerHTML = '<div><small>Cada uno</small><strong>' + Q(pu) + '</strong></div><div><small>Total</small><strong>' + Q(pu * R.cant) + "</strong></div>" + '<p>' + (ah ? "Ahorras " + Math.round(ah * 100) + "% por cada uno" : "Más piezas = menos precio por cada una") + "</p>";
+      };
+      var fija = function (n) { R.cant = Math.max(1, Math.min(9999, Math.round(+n) || 1)); inp.value = R.cant; pinta(); };
+      q(".w3-m").addEventListener("click", function () { fija(+R.cant - 1); }); q(".w3-p").addEventListener("click", function () { fija(+R.cant + 1); });
+      inp.addEventListener("input", function () { R.cant = Math.max(1, Math.round(+inp.value) || 1); pinta(); }); inp.addEventListener("blur", function () { fija(inp.value); });
+      el.querySelectorAll(".w3-chip").forEach(function (c) { c.addEventListener("click", function () { fija(c.dataset.n); }); });
+      pinta();
+    }
+    if (p.tipo === "archivo") { var f = q("#w3-f"); f.addEventListener("change", function () { R.archivoNombre = f.files[0] ? f.files[0].name : ""; q("#w3-an").textContent = R.archivoNombre || "Ninguno elegido"; }); }
+    if (p.tipo === "cuando") {
+      var d = q("#w3-d"), nu = q("#w3-nu"), e = q("#w3-e");
+      nu.addEventListener("click", function () { R.nourge = !R.nourge; nu.classList.toggle("on", R.nourge); if (R.nourge) { d.value = ""; R.fecha = ""; } });
+      d.addEventListener("input", function () { R.fecha = d.value; if (d.value) { R.nourge = false; nu.classList.remove("on"); } });
+      e.addEventListener("input", function () { R.extra = e.value.trim(); });
+    }
+  }
+
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && !el.hidden) cerrar(); });
+  document.addEventListener("click", function (e) { var b = e.target.closest ? e.target.closest("[data-abrir]") : null; if (b) { e.preventDefault(); abrir(b.dataset.abrir); } });
+  document.addEventListener("pedir-llaveros", function (e) { abrir("llaveros", { col: e.detail.colores, cant: e.detail.cant }); });
+})();
+
 </script>
 </body>
 </html>
