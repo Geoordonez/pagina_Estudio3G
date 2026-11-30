@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de Navidad 2026 · 3G Impresión 3D</title>
+<meta name="description" content="Adornos de Navidad impresos en 3D en Guatemala. Elige tus productos y arma tu pedido por WhatsApp.">
+<meta name="theme-color" content="#8E1626">
+<link rel="icon" id="favicon" href="img/logo.jpg">
+<style>
+  @font-face { font-family: "Outfit"; src: url(fonts/outfit.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Press Start 2P"; src: url(fonts/pressstart.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  :root {
+    --rojo: #B3202F; --rojo2: #8E1626; --rojo3: #5E0D18; --crema: #FFF7EC; --tinta: #3A0A12; --dorado: #FFC21A; --verde: #1B6B3C; --verde2: #2BD96B;
+    --px: "Press Start 2P", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: #8E1626; scroll-behavior: smooth; }
+  body { font-family: "Outfit", system-ui, sans-serif; color: #fff; background: linear-gradient(180deg, #B3202F 0%, #8E1626 60%, #6E101D 100%); min-height: 100vh; padding-bottom: 110px; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; }
+  img { display: block; max-width: 100%; }
+  .cont { width: min(1120px, 100% - 32px); margin: 0 auto; position: relative; z-index: 2; }
+
+  /* nieve y estrellas */
+  .nieve { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .nieve i { position: absolute; top: -20px; color: #fff; opacity: .7; font-style: normal; animation: cae linear infinite; }
+  @keyframes cae { to { transform: translateY(110vh) rotate(360deg); } }
+  .estrella { position: absolute; color: var(--dorado); animation: brilla 2.4s ease-in-out infinite; pointer-events: none; z-index: 1; }
+  @keyframes brilla { 0%, 100% { opacity: .35; transform: scale(.8) rotate(0); } 50% { opacity: 1; transform: scale(1.15) rotate(18deg); } }
+  @media (prefers-reduced-motion: reduce) { .nieve i, .estrella, .foco i { animation: none !important; } }
+
+  /* barra superior */
+  header { position: sticky; top: 0; z-index: 30; background: rgba(110, 16, 29, .94); border-bottom: 3px solid #000; }
+  header .cont { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; text-transform: uppercase; font-size: .95rem; }
+  .logo img { width: 44px; height: 44px; opacity: 0; transition: opacity .3s; } .logo img.oro { opacity: 1; }
+  .logo span { color: var(--dorado); }
+  .volver { margin-left: auto; font-weight: 800; font-size: .9rem; text-transform: uppercase; background: #fff; color: var(--tinta); border: 3px solid #000; border-radius: 12px; padding: 8px 12px; box-shadow: 3px 3px 0 #000; }
+  .carrito-b { position: relative; display: inline-flex; align-items: center; gap: 8px; background: var(--dorado); color: #2a0a10; border: 3px solid #000; border-radius: 12px; padding: 8px 14px; font-weight: 800; text-transform: uppercase; font-size: .9rem; box-shadow: 3px 3px 0 #000; }
+  .carrito-b svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .carrito-b b { background: #000; color: #fff; border-radius: 999px; min-width: 24px; height: 24px; display: grid; place-items: center; font-size: .8rem; padding: 0 6px; }
+
+  /* portada */
+  .portada { position: relative; text-align: center; padding: 46px 0 38px; overflow: hidden; }
+  .foco { position: absolute; top: 0; left: 0; right: 0; height: 56px; pointer-events: none; z-index: 2; }
+  .foco::before { content: ""; position: absolute; left: -2%; right: -2%; top: -10px; height: 40px; border-bottom: 3px solid #0a2a12; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+  .foco i { position: absolute; top: 18px; width: 16px; height: 24px; border-radius: 50% 50% 55% 55%; animation: parpadea 1.8s ease-in-out infinite; box-shadow: 0 0 14px currentColor; background: currentColor; }
+  .foco i::before { content: ""; position: absolute; left: 3px; top: -6px; width: 10px; height: 7px; background: #222; border-radius: 2px; }
+  @keyframes parpadea { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  .portada .etq { display: inline-block; font-family: var(--px); font-size: .62rem; background: var(--dorado); color: #2a0a10; border: 2px solid #000; padding: 10px 12px 9px; box-shadow: 3px 3px 0 #000; transform: rotate(-3deg); margin-bottom: 20px; }
+  h1 { font-size: clamp(2.8rem, 10vw, 5.6rem); line-height: .95; font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; text-shadow: 3px 4px 0 var(--rojo3); }
+  h1 .marca { display: inline-block; background: var(--dorado); color: var(--rojo3); text-shadow: none; padding: 0 .14em .03em; border-radius: .14em; transform: rotate(-2deg); margin-top: .08em; }
+  .portada p { margin: 18px auto 0; max-width: 520px; font-size: 1.1rem; color: #FFE9E3; }
+  .portada .sellos { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+  .sello { font-weight: 800; font-size: .82rem; text-transform: uppercase; background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.5); border-radius: 999px; padding: 7px 14px; }
+
+  /* cinta */
+  .cinta { height: 38px; background: repeating-linear-gradient(135deg, #fff 0 18px, var(--rojo3) 18px 36px); border-block: 3px solid #000; position: relative; z-index: 2; }
+
+  /* filtros */
+  .seccion { padding: 34px 0 10px; }
+  .chips { display: flex; gap: 10px; overflow-x: auto; padding: 4px 4px 12px; margin: 0 -4px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips button { flex: none; font-weight: 800; text-transform: uppercase; font-size: .95rem; color: var(--tinta); background: var(--crema); border: 3px solid #000; border-radius: 999px; padding: 9px 16px; box-shadow: 3px 3px 0 #000; white-space: nowrap; }
+  .chips button.on { background: var(--dorado); box-shadow: 4px 4px 0 #000; }
+  .chips small { opacity: .7; margin-left: 4px; }
+
+  /* productos */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px 24px; margin-top: 14px; }
+  .prod { position: relative; background: var(--crema); color: var(--tinta); border: 3px solid #000; border-radius: 22px; box-shadow: 7px 7px 0 #000; overflow: hidden; display: flex; flex-direction: column; }
+  .prod .foto { position: relative; aspect-ratio: 4 / 3; background: #000; border-bottom: 3px solid #000; }
+  .prod .foto img { width: 100%; height: 100%; object-fit: cover; }
+  .prod .insignia { position: absolute; top: 12px; left: 12px; font-family: var(--px); font-size: .55rem; background: var(--dorado); color: #2a0a10; border: 2px solid #000; padding: 7px 8px 6px; box-shadow: 2px 2px 0 #000; transform: rotate(-3deg); }
+  .prod .cuerpo { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .prod h2 { font-size: 1.55rem; line-height: 1.05; text-transform: uppercase; letter-spacing: -.01em; color: var(--rojo2); }
+  .prod p { color: #6b3a3f; line-height: 1.4; font-size: .98rem; }
+  .datos { display: flex; flex-wrap: wrap; gap: 6px; }
+  .datos span { font-size: .78rem; font-weight: 800; background: #fff; border: 2px solid var(--rojo2); color: var(--rojo2); border-radius: 999px; padding: 3px 10px; }
+  .opc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .opc > b { font-size: .8rem; text-transform: uppercase; color: var(--rojo2); }
+  .opc button { font-weight: 800; font-size: .88rem; background: #fff; color: var(--tinta); border: 3px solid var(--tinta); border-radius: 999px; padding: 6px 14px; }
+  .opc button.on { background: var(--rojo); color: #fff; border-color: #000; box-shadow: 2px 2px 0 #000; }
+  .vars { display: grid; gap: 10px; margin-top: auto; padding-top: 4px; }
+  .var { display: flex; align-items: center; gap: 10px; background: var(--verde); color: #fff; border: 3px solid #000; border-radius: 16px; padding: 8px 8px 8px 14px; box-shadow: 3px 3px 0 #000; position: relative; }
+  .var .t { font-size: .78rem; text-transform: uppercase; font-weight: 800; letter-spacing: .04em; opacity: .95; line-height: 1.1; flex: 1; }
+  .var .p { font-size: 1.9rem; font-weight: 800; line-height: 1; }
+  .var .ah { position: absolute; top: -13px; right: 10px; font-family: var(--px); font-size: .5rem; background: var(--dorado); color: #2a0a10; border: 2px solid #000; padding: 5px 6px 4px; transform: rotate(3deg); }
+  .agregar { background: var(--dorado); color: #2a0a10; border: 3px solid #000; border-radius: 12px; font-weight: 800; text-transform: uppercase; font-size: .85rem; padding: 10px 12px; box-shadow: 2px 2px 0 #000; white-space: nowrap; }
+  .agregar:active { transform: translate(2px, 2px); box-shadow: none; }
+  .paso { display: inline-flex; align-items: center; background: #fff; color: var(--tinta); border: 3px solid #000; border-radius: 12px; overflow: hidden; }
+  .paso button { width: 38px; height: 38px; border: 0; background: var(--dorado); font-weight: 800; font-size: 1.2rem; color: #2a0a10; }
+  .paso output { min-width: 34px; text-align: center; font-weight: 800; }
+
+  .vacio { text-align: center; padding: 40px 10px; color: #FFE9E3; }
+
+  /* barra del pedido */
+  .barra { position: fixed; z-index: 40; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translate(-50%, 160%); width: min(560px, calc(100vw - 24px)); display: flex; align-items: center; gap: 12px;
+    background: #fff; color: var(--tinta); border: 3px solid #000; border-radius: 20px; box-shadow: 5px 5px 0 #000; padding: 10px 10px 10px 18px; transition: transform .3s; }
+  .barra.abierta { transform: translate(-50%, 0); }
+  .barra .res { flex: 1; line-height: 1.15; } .barra .res small { display: block; font-size: .8rem; color: #6b3a3f; text-transform: uppercase; font-weight: 800; }
+  .barra .res b { font-size: 1.5rem; }
+  .barra .ver { background: var(--rojo); color: #fff; border: 3px solid #000; border-radius: 14px; padding: 12px 16px; font-weight: 800; text-transform: uppercase; box-shadow: 3px 3px 0 #000; }
+
+  /* hoja del pedido */
+  .hoja { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.6); display: flex; align-items: flex-end; justify-content: center; }
+  .hoja[hidden] { display: none; }
+  .hoja-caja { position: relative; width: min(680px, 100%); max-height: 94vh; overflow: auto; background: var(--crema); color: var(--tinta); border: 3px solid #000; border-radius: 24px 24px 0 0; padding: 22px 20px 26px; animation: sube .25s ease; }
+  @keyframes sube { from { transform: translateY(40px); opacity: .4; } }
+  .hoja h2 { font-size: 2rem; text-transform: uppercase; color: var(--rojo2); line-height: 1; }
+  .hoja h2 span { background: var(--dorado); color: var(--rojo3); padding: 0 .12em; border-radius: .14em; display: inline-block; transform: rotate(-2deg); }
+  .cerrar { position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; border-radius: 12px; border: 3px solid #000; background: var(--dorado); font-weight: 800; box-shadow: 3px 3px 0 #000; }
+  .lineas { display: grid; gap: 10px; margin: 18px 0 8px; }
+  .linea { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; background: #fff; border: 3px solid #000; border-radius: 16px; padding: 8px 12px 8px 8px; }
+  .linea img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 2px solid #000; }
+  .linea .n { font-weight: 800; line-height: 1.1; } .linea .n small { display: block; font-weight: 600; color: #6b3a3f; font-size: .82rem; margin-top: 2px; }
+  .linea .s { text-align: right; font-weight: 800; color: var(--verde); }
+  .linea .paso { margin-top: 6px; } .linea .paso button { width: 32px; height: 32px; } .linea .paso output { min-width: 28px; }
+  .total { display: flex; justify-content: space-between; align-items: center; font-size: 1.3rem; font-weight: 800; padding: 12px 4px; border-top: 3px dashed var(--rojo2); margin-top: 6px; }
+  .total b { font-size: 2.2rem; color: var(--verde); }
+  .campo { display: grid; gap: 6px; margin-top: 14px; }
+  .campo label { font-weight: 800; text-transform: uppercase; font-size: .85rem; color: var(--rojo2); }
+  .campo input { font: inherit; font-size: 1.05rem; padding: 12px 14px; min-height: 48px; border: 3px solid #000; border-radius: 14px; background: #fff; color: var(--tinta); width: 100%; }
+  .campo input:focus { outline: none; box-shadow: 3px 3px 0 var(--rojo); }
+  .fila { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .fila input { width: auto; flex: 1; min-width: 150px; max-width: 240px; }
+  .nurge { font-weight: 800; background: #fff; border: 3px solid #000; border-radius: 999px; padding: 10px 16px; color: var(--tinta); box-shadow: 3px 3px 0 #000; }
+  .nurge.on { background: var(--rojo); color: #fff; }
+  .enviar { width: 100%; margin-top: 18px; background: #25D366; color: #06240f; border: 3px solid #000; border-radius: 16px; padding: 16px; font-weight: 800; font-size: 1.1rem; text-transform: uppercase; box-shadow: 4px 4px 0 #000; }
+  .enviar:disabled { opacity: .5; box-shadow: none; }
+  .nota { margin-top: 12px; text-align: center; color: #6b3a3f; font-size: .9rem; }
+  .seguir { display: block; margin: 12px auto 0; background: none; border: 0; text-decoration: underline; font-weight: 800; color: var(--rojo2); }
+  .vacio-p { text-align: center; padding: 24px 6px; color: #6b3a3f; }
+
+  /* pie */
+  footer { margin-top: 50px; padding: 36px 0 20px; text-align: center; position: relative; z-index: 2; background: var(--rojo3); border-top: 3px solid #000; }
+  footer h3 { font-size: 2.2rem; text-transform: uppercase; } footer h3 span { background: var(--dorado); color: var(--rojo3); padding: 0 .12em; border-radius: .14em; display: inline-block; transform: rotate(-2deg); }
+  footer p { margin: 10px 0 18px; color: #FFE9E3; }
+  .btn-wa { display: inline-flex; background: #25D366; color: #06240f; border: 3px solid #000; border-radius: 16px; padding: 14px 22px; font-weight: 800; text-transform: uppercase; box-shadow: 4px 4px 0 #000; }
+  footer small { display: block; margin-top: 22px; color: #e6b9bf; }
+  footer .enlaces { margin-top: 16px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; font-weight: 800; text-transform: uppercase; font-size: .9rem; }
+
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .logo span { display: none; }
+    .volver { font-size: .78rem; padding: 8px 10px; }
+    .carrito-b { padding: 8px 10px; }
+    .carrito-b .tx { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="nieve" id="nieve" aria-hidden="true"></div>
+
+<header>
+  <div class="cont">
+    <a class="logo" href="index.html" aria-label="3G Impresión 3D, volver al inicio"><img id="logo" alt="Logo 3G"><span>Impresión 3D</span></a>
+    <a class="volver" href="index.html">← Inicio</a>
+    <button class="carrito-b" id="abrir-c" type="button" aria-label="Ver mi pedido">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h10L20 7H6.5"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>
+      <span class="tx">Mi pedido</span><b id="cuenta-c">0</b>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="portada">
+    <div class="foco" id="foco" aria-hidden="true"></div>
+    <span class="estrella" style="left:8%;top:90px;font-size:26px">★</span>
+    <span class="estrella" style="right:10%;top:120px;font-size:34px;animation-delay:.8s">★</span>
+    <span class="estrella" style="left:16%;bottom:40px;font-size:20px;animation-delay:1.4s">★</span>
+    <span class="estrella" style="right:18%;bottom:60px;font-size:24px;animation-delay:.4s">★</span>
+    <div class="cont">
+      <span class="etq">CATÁLOGO NAVIDAD 2026</span>
+      <h1>Adornos<br>de <span class="marca">Navidad</span></h1>
+      <p>Diseños impresos en 3D para tu árbol. Únicos, duraderos y hechos en Guatemala.</p>
+      <div class="sellos"><span class="sello">Impreso en 3D</span><span class="sello">Hecho en Guatemala</span><span class="sello">Colores a tu gusto</span></div>
+    </div>
+  </section>
+  <div class="cinta" aria-hidden="true"></div>
+
+  <section class="seccion">
+    <div class="cont">
+      <div class="chips" id="chips" role="tablist" aria-label="Categorías"></div>
+      <div class="grid" id="grid"></div>
+      <p class="vacio" id="vacio" hidden>Pronto más productos.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="cont">
+    <h3>¡Feliz <span>Navidad!</span></h3>
+    <p>¿Te gustó alguno? Arma tu pedido arriba o escríbenos y lo hacemos.</p>
+    <a class="btn-wa" id="wa-pie" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    <div class="enlaces"><a href="index.html">Ver todo lo que hacemos</a><a href="index.html#/llaveros">Llaveros</a><a href="index.html#/ideas">Tengo una idea</a></div>
+    <small>Impreso en 3D en alta calidad · Colores personalizables sobre pedido · Tiempo de entrega: te lo confirmamos</small>
+  </div>
+</footer>
+
+<div class="barra" id="barra"><div class="res"><small id="barra-n">0 productos</small><b id="barra-t">Q0</b></div><button class="ver" id="abrir-b" type="button">Ver mi pedido →</button></div>
+
+<div class="hoja" id="hoja" hidden>
+  <div class="hoja-caja" role="dialog" aria-modal="true" aria-labelledby="hoja-t">
+    <button class="cerrar" id="cerrar-h" type="button" aria-label="Cerrar">✕</button>
+    <h2 id="hoja-t">Mi <span>pedido</span></h2>
+    <div class="lineas" id="lineas"></div>
+    <div id="form-p">
+      <div class="total"><span>Total</span><b id="total">Q0</b></div>
+      <div class="campo"><label for="nombre">¿Cuál es tu nombre?</label><input id="nombre" type="text" placeholder="Tu nombre" autocomplete="given-name"></div>
+      <div class="campo"><label for="fecha">¿Para cuándo lo necesitas? (opcional)</label>
+        <div class="fila"><input id="fecha" type="date"><button type="button" class="nurge" id="nurge">No me urge</button></div></div>
+      <div class="campo"><label for="extra">¿Algo más? (opcional)</label><input id="extra" type="text" placeholder="Colores, detalles…"></div>
+      <button class="enviar" id="enviar" type="button">Enviar pedido por WhatsApp</button>
+      <p class="nota">Se abre WhatsApp con tu pedido listo. Ahí te confirmamos el tiempo de entrega.</p>
+    </div>
+    <button class="seguir" id="seguir" type="button">Seguir viendo productos</button>
+  </div>
+</div>
+
+<script>
+  // ======================================================================
+  //  CATÁLOGO DE NAVIDAD — aquí se agregan los productos nuevos.
+  //  Cada producto: id, cat, n (nombre), d (descripción), img (archivo en img/nav/),
+  //  datos (medidas/colores), insignia (etiqueta chica, opcional),
+  //  opcion (opcional: elegir color/base) y variantes (cada una con su precio).
+  // ======================================================================
+  const WHATSAPP = "50238775069";
+  const CATEGORIAS = [["arbol", "Para el árbol"], ["decorar", "Para decorar"], ["casa", "Para la casa"]];
+  const PRODUCTOS = [
+    { id: "organizador", cat: "casa", n: "Organizador de luces", img: "organizador", insignia: "Negro · Blanco · Café",
+      d: "Enrolla tus luces de Navidad sin enredos y guárdalas ordenadas hasta el próximo año.",
+      datos: ["10 × 22 cm", "Colores: negro, blanco y café"], opcion: { t: "Color", v: ["Negro", "Blanco", "Café"] },
+      variantes: [{ id: "u", t: "Cada uno", p: 30 }] },
+    { id: "arbol-estrellas", cat: "decorar", n: "Árbol de estrellas doradas", img: "arbol", insignia: "Base negra o blanca",
+      d: "Árbol de Navidad formado por estrellas doradas sobre una base. Tú eliges la base: negra o blanca.",
+      datos: ["17 cm alto × 13 cm ancho", "Dorado"], opcion: { t: "Base", v: ["Negra", "Blanca"] },
+      variantes: [{ id: "u", t: "Cada uno", p: 60 }] },
+    { id: "copos", cat: "arbol", n: "Copos de nieve", img: "copos", insignia: "Set de 20",
+      d: "20 copos de nieve calados, cada uno con un diseño distinto, para decorar tu árbol y tu casa.",
+      datos: ["5 × 5 cm", "Blanco", "1.72 mm de grosor"],
+      variantes: [{ id: "set", t: "Set de 20", p: 35 }] },
+    { id: "grinch", cat: "arbol", n: "Grinch navideño", img: "grinch", insignia: "Colección · 6 diseños",
+      d: "Seis Grinch navideños multicolor, listos para colgar en tu árbol.",
+      datos: ["≈ 6 × 5 cm", "Multicolor", "Con argolla para colgar"],
+      variantes: [{ id: "1", t: "1 pieza", p: 10 }, { id: "2", t: "2 piezas", p: 15 }, { id: "6", t: "Set de 6", p: 35, ahorro: "Ahorras Q25" }] },
+    { id: "set-adornos", cat: "arbol", n: "Set de adornos", img: "adornos", insignia: "Set · 12 diseños",
+      d: "Reno, árbol, ángel, nacimiento, muñeco de nieve, gnomo y más. Adornos calados en blanco para tu árbol.",
+      datos: ["≈ 5 × 6 cm c/u", "Blanco", "Con argolla para colgar"],
+      variantes: [{ id: "set", t: "Set completo", p: 30 }] },
+    { id: "contador", cat: "decorar", n: "Contador de Navidad", img: "contador", insignia: "Cuenta regresiva",
+      d: "Escalera numerada del 1 al 25: Santa sube un escalón cada día hasta llegar a la casita de Navidad.",
+      datos: ["Para colgar en la pared"],
+      variantes: [{ id: "u", t: "Cada uno", p: 35 }] },
+    { id: "pinchos", cat: "casa", n: "Pinchos para comida", img: "pinchos", insignia: "Set de 4",
+      d: "2 gorros de Santa y 2 arbolitos para darle un toque navideño a tus bocadillos y botanas.",
+      datos: ["Rojo"],
+      variantes: [{ id: "set", t: "Set de 4", p: 15 }] },
+    { id: "feliz-navidad", cat: "decorar", n: "Adorno Feliz Navidad", img: "feliznavidad", insignia: "Para decorar",
+      d: "Letrero “Feliz Navidad” con gorro de Santa, arbolito y estrella. Ideal para mesas, repisas y escritorios.",
+      datos: ["12 × 7 cm", "Rojo"],
+      variantes: [{ id: "u", t: "Cada uno", p: 35 }] },
+    { id: "villa", cat: "decorar", n: "Villa decorativa", img: "villa", insignia: "Para decorar",
+      d: "Villa navideña con 5 casitas y arbolitos sobre una base. Un detalle para tu mesa, repisa o mueble.",
+      datos: ["23 × 7 cm", "Blanco"],
+      variantes: [{ id: "u", t: "Cada una", p: 100 }] },
+  ];
+  // ======================================================================
+
+  const $ = (s) => document.querySelector(s);
+  const Q = (n) => "Q" + n;
+  const KEY = "nav3g-2026";
+  let carrito = {}; try { carrito = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { carrito = {}; }
+  const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(carrito)); } catch (e) {} };
+  const prodPor = Object.fromEntries(PRODUCTOS.map((p) => [p.id, p]));
+  const etiqueta = (p, x, l) => { const t = [p.variantes.length > 1 ? x.t : "", l.o].filter(Boolean).join(", "); return t ? " (" + t + ")" : ""; };
+  const llave = (id, v, o) => id + "|" + v + "|" + (o || "");
+  // limpia líneas de productos que ya no existen
+  Object.keys(carrito).forEach((k) => { const l = carrito[k]; const p = prodPor[l.id]; if (!p || !p.variantes.some((x) => x.id === l.v)) delete carrito[k]; });
+
+  const eleccion = {};            // opción elegida por producto (color / base)
+  PRODUCTOS.forEach((p) => { if (p.opcion) eleccion[p.id] = p.opcion.v[0]; });
+  let cat = "todo";
+
+  const cantidad = (k) => (carrito[k] ? carrito[k].q : 0);
+  const cambia = (k, id, v, o, d) => {
+    const q = Math.max(0, cantidad(k) + d);
+    if (q === 0) delete carrito[k]; else carrito[k] = { id, v, o, q };
+    guardar(); pintarTodo();
+  };
+  const totales = () => { let n = 0, t = 0; Object.values(carrito).forEach((l) => { const p = prodPor[l.id], x = p.variantes.find((y) => y.id === l.v); n += l.q; t += l.q * x.p; }); return { n, t }; };
+
+  // ---- Productos ----
+  function pintarChips() {
+    const cont = $("#chips"); cont.innerHTML = "";
+    const cuenta = (c) => PRODUCTOS.filter((p) => c === "todo" || p.cat === c).length;
+    [["todo", "Todo"]].concat(CATEGORIAS).forEach(([k, t]) => {
+      if (k !== "todo" && !cuenta(k)) return;
+      const b = document.createElement("button"); b.type = "button"; b.className = k === cat ? "on" : ""; b.innerHTML = t + " <small>" + cuenta(k) + "</small>";
+      b.addEventListener("click", () => { cat = k; pintarChips(); pintarProductos(); }); cont.appendChild(b);
+    });
+  }
+  function pintarProductos() {
+    const g = $("#grid"); g.innerHTML = "";
+    const L = PRODUCTOS.filter((p) => cat === "todo" || p.cat === cat);
+    $("#vacio").hidden = L.length > 0;
+    L.forEach((p) => {
+      const o = eleccion[p.id];
+      const el = document.createElement("article"); el.className = "prod";
+      el.innerHTML =
+        '<div class="foto"><img loading="lazy" alt="' + p.n + '" src="img/nav/' + p.img + '.jpg">' + (p.insignia ? '<span class="insignia">' + p.insignia + "</span>" : "") + "</div>" +
+        '<div class="cuerpo"><h2>' + p.n + "</h2><p>" + p.d + '</p><div class="datos">' + p.datos.map((x) => "<span>" + x + "</span>").join("") + "</div>" +
+        (p.opcion ? '<div class="opc"><b>' + p.opcion.t + ":</b>" + p.opcion.v.map((v) => '<button type="button" data-o="' + v + '" class="' + (v === o ? "on" : "") + '">' + v + "</button>").join("") + "</div>" : "") +
+        '<div class="vars">' + p.variantes.map((x) => {
+          const k = llave(p.id, x.id, o), q = cantidad(k);
+          return '<div class="var">' + (x.ahorro ? '<span class="ah">' + x.ahorro.toUpperCase() + "</span>" : "") + '<span class="t">' + x.t + '</span><span class="p">' + Q(x.p) + "</span>" +
+            (q ? '<span class="paso"><button type="button" data-d="-1" data-v="' + x.id + '" aria-label="Quitar uno">−</button><output>' + q + '</output><button type="button" data-d="1" data-v="' + x.id + '" aria-label="Agregar uno">+</button></span>'
+               : '<button class="agregar" type="button" data-d="1" data-v="' + x.id + '">Agregar</button>') + "</div>";
+        }).join("") + "</div></div>";
+      el.querySelectorAll(".opc button").forEach((b) => b.addEventListener("click", () => { eleccion[p.id] = b.dataset.o; pintarProductos(); }));
+      el.querySelectorAll("[data-d]").forEach((b) => b.addEventListener("click", () => cambia(llave(p.id, b.dataset.v, eleccion[p.id]), p.id, b.dataset.v, eleccion[p.id] || "", +b.dataset.d)));
+      g.appendChild(el);
+    });
+  }
+
+  // ---- Barra y hoja del pedido ----
+  function pintarBarra() {
+    const { n, t } = totales();
+    $("#cuenta-c").textContent = n; $("#barra-n").textContent = n + (n === 1 ? " producto" : " productos"); $("#barra-t").textContent = Q(t);
+    $("#barra").classList.toggle("abierta", n > 0);
+  }
+  function pintarHoja() {
+    const L = $("#lineas"); L.innerHTML = ""; const ks = Object.keys(carrito);
+    $("#form-p").hidden = !ks.length;
+    if (!ks.length) { L.innerHTML = '<p class="vacio-p">Aún no has agregado nada. Elige tus productos y toca “Agregar”.</p>'; return; }
+    ks.forEach((k) => {
+      const l = carrito[k], p = prodPor[l.id], x = p.variantes.find((y) => y.id === l.v);
+      const d = document.createElement("div"); d.className = "linea";
+      d.innerHTML = '<img alt="" src="img/nav/' + p.img + '.jpg"><div class="n">' + p.n + "<small>" + [p.variantes.length > 1 ? x.t : "", l.o].filter(Boolean).concat(Q(x.p) + " c/u").join(" · ") + '</small><span class="paso"><button type="button" data-d="-1" aria-label="Quitar uno">−</button><output>' + l.q + '</output><button type="button" data-d="1" aria-label="Agregar uno">+</button></span></div><div class="s">' + Q(l.q * x.p) + "</div>";
+      d.querySelectorAll("[data-d]").forEach((b) => b.addEventListener("click", () => cambia(k, l.id, l.v, l.o, +b.dataset.d)));
+      L.appendChild(d);
+    });
+    $("#total").textContent = Q(totales().t);
+  }
+  function pintarTodo() { pintarProductos(); pintarBarra(); if (!$("#hoja").hidden) pintarHoja(); }
+
+  const hoja = $("#hoja");
+  const abrir = () => { pintarHoja(); hoja.hidden = false; document.documentElement.style.overflow = "hidden"; };
+  const cerrar = () => { hoja.hidden = true; document.documentElement.style.overflow = ""; };
+  $("#abrir-c").addEventListener("click", abrir); $("#abrir-b").addEventListener("click", abrir);
+  $("#cerrar-h").addEventListener("click", cerrar); $("#seguir").addEventListener("click", cerrar);
+  hoja.addEventListener("click", (e) => { if (e.target === hoja) cerrar(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !hoja.hidden) cerrar(); });
+
+  const nurge = $("#nurge");
+  nurge.addEventListener("click", () => { nurge.classList.toggle("on"); if (nurge.classList.contains("on")) $("#fecha").value = ""; });
+  $("#fecha").addEventListener("input", () => { if ($("#fecha").value) nurge.classList.remove("on"); });
+
+  function mensaje() {
+    const nombre = $("#nombre").value.trim();
+    const lineas = Object.values(carrito).map((l) => { const p = prodPor[l.id], x = p.variantes.find((y) => y.id === l.v);
+      return "- " + l.q + " × " + p.n + etiqueta(p, x, l) + " — " + Q(l.q * x.p); });
+    let m = (nombre ? "Hola, soy " + nombre + ". Quiero" : "Hola, quiero") + " hacer este pedido del catálogo de Navidad:\n" + lineas.join("\n") + "\nTotal: " + Q(totales().t);
+    const f = $("#fecha").value;
+    if (f) { const [a, mm, d] = f.split("-"); m += "\nPara el: " + d + "/" + mm + "/" + a; } else if (nurge.classList.contains("on")) m += "\nPara cuándo: No me urge";
+    if ($("#extra").value.trim()) m += "\nDetalles: " + $("#extra").value.trim();
+    return m;
+  }
+  $("#enviar").addEventListener("click", () => { if (!Object.keys(carrito).length) return; location.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensaje()); });
+  $("#wa-pie").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hola, vi el catálogo de Navidad y me interesa.");
+
+  // ---- Decoración: focos, nieve y logo dorado ----
+  (function () {
+    const colores = ["#FFC21A", "#2BD96B", "#2F6BFF", "#FF7A1A", "#FF4F9A"], foco = $("#foco");
+    const n = Math.max(8, Math.round(innerWidth / 90));
+    for (let i = 0; i < n; i++) { const b = document.createElement("i"); b.style.left = (i + 0.5) * (100 / n) + "%"; b.style.color = colores[i % colores.length]; b.style.animationDelay = (i * 0.3) + "s"; b.style.marginTop = (i % 2 ? 6 : 0) + "px"; foco.appendChild(b); }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const nv = $("#nieve"), cuantos = innerWidth < 700 ? 14 : 26;
+    for (let i = 0; i < cuantos; i++) { const s = document.createElement("i"); s.textContent = "❄"; s.style.left = Math.random() * 100 + "%"; s.style.fontSize = (10 + Math.random() * 16) + "px"; s.style.animationDuration = (9 + Math.random() * 12) + "s"; s.style.animationDelay = (-Math.random() * 20) + "s"; nv.appendChild(s); }
+  })();
+  (function () {
+    const im = new Image();
+    im.onload = () => {
+      const N = 256, c = document.createElement("canvas"); c.width = c.height = N; const x = c.getContext("2d"); x.drawImage(im, 0, 0, N, N);
+      const d = x.getImageData(0, 0, N, N), p = d.data;
+      for (let i = 0; i < p.length; i += 4) { const luz = (p[i] + p[i + 1] + p[i + 2]) / 3, k = Math.floor(i / 4 / N) / N; p[i] = 242 - 58 * k; p[i + 1] = 203 - 69 * k; p[i + 2] = 78 - 67 * k; p[i + 3] = luz > 200 ? 0 : Math.min(255, (200 - luz) * 2.2); }
+      x.putImageData(d, 0, 0); const url = c.toDataURL("image/png"); $("#logo").src = url; $("#logo").classList.add("oro"); $("#favicon").href = url;
+    };
+    im.src = "img/logo.jpg";
+  })();
+
+  pintarChips(); pintarTodo();
+</script>
+</body>
+</html>
