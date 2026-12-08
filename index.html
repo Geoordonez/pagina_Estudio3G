@@ -869,6 +869,37 @@
   .chips-r { display: flex; gap: 8px; flex-wrap: wrap; }
   .chips-r .chip { font: 800 1rem "Outfit", sans-serif; color: var(--texto); background: var(--fondo); border: 3px solid var(--borde); border-radius: 999px; padding: 8px 16px; box-shadow: 3px 3px 0 var(--borde); cursor: pointer; }
   .chips-r .chip.on { background: #2F6BFF; color: #F1EFEA; border-color: #000; box-shadow: 4px 4px 0 #000; }
+
+  /* ===== Crea tu llavero: con vida ===== */
+  .tres-op.crea .crea-ico { display: none; }
+  .tres-op.crea { padding-right: 170px; background: radial-gradient(circle at 82% 30%, #FFE27A 0, #FFD23F 38%, #FFC21A 70%, #F5A800 100%); }
+  .llav-vivo { position: absolute; right: 96px; top: -2px; width: 92px; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; animation: columpio 2.8s ease-in-out infinite; pointer-events: none; z-index: 2; }
+  .llav-vivo .hilo { display: block; width: 3px; height: 26px; background: #161616; }
+  .llav-vivo .aro { display: block; width: 26px; height: 26px; border: 4px solid #9aa0a8; border-radius: 50%; margin-top: -4px; box-shadow: 0 0 0 2px #161616 inset; background: transparent; }
+  .llav-vivo .placa { position: relative; width: 92px; height: 104px; margin-top: -12px; border: 4px solid #161616; border-radius: 22px 22px 26px 26px; overflow: hidden; background: #fff; box-shadow: 5px 6px 0 rgba(0,0,0,.45); }
+  .llav-vivo .f { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: foto 12s infinite; }
+  .llav-vivo .f2 { animation-delay: 3s; } .llav-vivo .f3 { animation-delay: 6s; } .llav-vivo .f4 { animation-delay: 9s; }
+  .llav-vivo .placa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.55) 50%, transparent 62%); transform: translateX(-130%); animation: brillo 3.2s ease-in-out infinite; }
+  @keyframes columpio { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+  @keyframes foto { 0% { opacity: 0; } 4% { opacity: 1; } 25% { opacity: 1; } 29% { opacity: 0; } 100% { opacity: 0; } }
+  .chispa { position: absolute; z-index: 1; color: #fff; text-shadow: 0 0 10px rgba(255,255,255,.9); font-size: 22px; animation: chispa 2.4s ease-in-out infinite; pointer-events: none; }
+  .chispa.c1 { left: 46%; top: 12%; } .chispa.c2 { right: 8%; bottom: 14%; font-size: 16px; animation-delay: .8s; } .chispa.c3 { left: 8%; bottom: 10%; font-size: 18px; animation-delay: 1.5s; } .chispa.c4 { right: 34%; bottom: 8%; color: #161616; text-shadow: none; font-size: 16px; animation-delay: .4s; }
+  @keyframes chispa { 0%, 100% { opacity: .15; transform: scale(.6) rotate(0); } 50% { opacity: 1; transform: scale(1.25) rotate(25deg); } }
+  .pasos-c > span { animation: paso-on 3.6s infinite; } .pasos-c > span:nth-child(2) { animation-delay: 1.2s; } .pasos-c > span:nth-child(3) { animation-delay: 2.4s; }
+  @keyframes paso-on { 0%, 30%, 100% { background: rgba(255,255,255,.7); color: #161616; transform: none; } 8%, 24% { background: #161616; color: #FFC21A; transform: scale(1.07); } }
+  .pasos-c > span:nth-child(odd) i { transition: none; }
+  .lite .llav-vivo, .lite .llav-vivo .f, .lite .llav-vivo .placa::after, .lite .chispa, .lite .pasos-c > span { animation: none; } .lite .llav-vivo .f1 { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .llav-vivo, .llav-vivo .f, .llav-vivo .placa::after, .chispa, .pasos-c > span { animation: none; } .llav-vivo .f1 { opacity: 1; } }
+  .pasos-c i { position: static !important; width: 22px !important; height: 22px !important; transform: none !important; animation: none !important; font-size: .78rem !important; right: auto !important; top: auto !important; box-shadow: none !important; flex: none; }
+  .crea-ico { box-shadow: none !important; }
+  @media (max-width: 900px) {
+    .tres-op.crea { padding: 20px 16px 20px 16px; min-height: 260px; }
+    .tres-op.crea .crea-txt { max-width: 58%; }
+    .tres-op.crea > i { top: auto !important; bottom: 16px; right: 16px; transform: none !important; animation: none !important; }
+    .crea-txt b { font-size: 1.7rem; }
+    .llav-vivo { right: 22px; width: 70px; } .llav-vivo .hilo { height: 20px; } .llav-vivo .aro { width: 22px; height: 22px; } .llav-vivo .placa { width: 70px; height: 80px; border-radius: 18px 18px 20px 20px; }
+    .chispa.c1 { left: auto; right: 30%; top: 8%; }
+  }
 </style>
 </head>
 <body>
@@ -897,7 +928,7 @@
   <div class="vista" data-vista="inicio"><section class="tres" id="tres"><div class="cont">
       <h2>¿Qué <span class="acento" style="--c:var(--dorado)">necesitas</span>?</h2>
       <div class="tres-grid">
-        <a class="tres-op crea" href="crea-tu-llavero.html"><span class="crea-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4.5"/><path d="M11.2 11.2 20 20M16 16l2.5-2.5M18.5 18.5 21 16"/></svg></span><span class="crea-txt"><em>NUEVO · PIDE AQUÍ</em><b>Crea tu llavero <span class="y">y haz tu pedido</span></b><span class="pasos-c"><span><i>1</i>Sube tu logo</span><span><i>2</i>Míralo en 3D</span><span><i>3</i>Pídelo</span></span></span><i>→</i></a>
+        <a class="tres-op crea" href="crea-tu-llavero.html"><span class="llav-vivo" aria-hidden="true"><span class="hilo"></span><span class="aro"></span><span class="placa"><img class="f f1" src="img/t/f44.jpg" alt=""><img class="f f2" src="img/t/f47.jpg" alt=""><img class="f f3" src="img/t/f46.jpg" alt=""><img class="f f4" src="img/t/f01.jpg" alt=""></span></span><span class="chispa c1">✦</span><span class="chispa c2">✦</span><span class="chispa c3">✦</span><span class="chispa c4">★</span><span class="crea-txt"><em>NUEVO · PIDE AQUÍ</em><b>Crea tu llavero <span class="y">y haz tu pedido</span></b><span class="pasos-c"><span><i>1</i>Sube tu logo</span><span><i>2</i>Míralo en 3D</span><span><i>3</i>Pídelo</span></span></span><i>→</i></a>
         <a class="tres-op" href="#/llaveros" style="--c:#2BD96B;--t:#161616"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><path d="M11.2 11.2 20 20M16 16l2.5-2.5M18.5 18.5 21 16"/></svg><span><b>Cotizador</b><small>Mira cuánto cuesta tu llavero · desde Q6</small></span><i>→</i></a>
         <a class="tres-op" href="#/archivos" style="--c:#2F6BFF;--t:#F1EFEA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span><b>Imprimir mi archivo</b><small>STL, OBJ o 3MF</small></span><i>→</i></a>
         <a class="tres-op" href="#/ideas" style="--c:#FF7A1A;--t:#161616"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span><b>Tengo una idea o foto</b><small>Cuéntanos y lo armamos</small></span><i>→</i></a>
