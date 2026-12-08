@@ -783,6 +783,69 @@
   .lite .tres-op.crea::after { animation: none; }
   .menu-crea { background: #FFC21A; color: #161616 !important; border: 2px solid #000; border-radius: 999px; padding: 4px 12px; font-weight: 800; }
   @media (max-width: 900px) { .tres-op.crea { padding: 20px 66px 20px 18px; gap: 14px; min-height: 170px; box-shadow: 6px 6px 0 #000; } .crea-ico { width: 64px; height: 64px; border-radius: 16px; } .crea-ico svg { width: 38px; height: 38px; } .crea-txt b { font-size: 2.1rem; } .crea-txt small { font-size: .92rem; } .crea-txt em { font-size: .5rem; } }
+
+  /* ===== Cotizador de archivos ===== */
+  .cot-arch { margin-top: 22px; padding: 22px; background: var(--sup); border: 3px solid var(--borde); border-radius: 24px; box-shadow: 8px 8px 0 #2F6BFF; }
+  .cot-arch h3 { font-size: 1.7rem; line-height: 1.05; margin-bottom: 8px; text-transform: uppercase; }
+  .cot-arch p { color: var(--suave); line-height: 1.5; }
+  .cot-subir { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; cursor: pointer; }
+  .cot-subir input { display: none; }
+  .cot-btn { background: #2F6BFF; color: #F1EFEA; border: 3px solid #000; border-radius: 16px; padding: 16px 22px; font-weight: 800; font-size: 1.15rem; box-shadow: 4px 4px 0 #000; }
+  .cot-nombre { color: var(--suave); word-break: break-all; }
+  .cot-cargando { margin-top: 14px; font-weight: 800; color: var(--texto) !important; }
+  .cot-err { margin-top: 12px; color: #FF6B64 !important; font-weight: 800; } .cot-err:empty { display: none; }
+  .cot-res { margin-top: 18px; display: grid; gap: 14px; }
+  .cot-res[hidden], .cot-cargando[hidden] { display: none; }
+  .cot-datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cot-datos div, .cot-precio div { background: var(--fondo); border: 3px solid var(--borde); border-radius: 14px; padding: 10px 12px; }
+  .cot-arch small { display: block; color: var(--suave); text-transform: uppercase; font-weight: 800; font-size: .7rem; letter-spacing: .05em; margin-bottom: 2px; }
+  .cot-datos b { font-size: 1.1rem; }
+  .cot-piezas { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 800; }
+  .cot-paso { display: inline-flex; align-items: center; border: 3px solid var(--borde); border-radius: 14px; overflow: hidden; background: var(--fondo); }
+  .cot-paso button { width: 48px; height: 48px; border: 0; background: #2F6BFF; color: #F1EFEA; font: 800 1.5rem "Outfit", sans-serif; cursor: pointer; }
+  .cot-paso input { width: 80px; height: 48px; text-align: center; font: 800 1.3rem "Outfit", sans-serif; border: 0; background: transparent; color: var(--texto); -moz-appearance: textfield; }
+  .cot-paso input::-webkit-outer-spin-button, .cot-paso input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .cot-precio { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cot-precio strong { font-size: 1.7rem; line-height: 1.1; }
+  .cot-aviso { color: #FFC21A !important; font-weight: 700; } .cot-aviso:empty { display: none; }
+  .cot-nota { font-size: .92rem; margin: 0; }
+  @media (max-width: 520px) { .cot-datos { grid-template-columns: 1fr; } .cot-precio strong { font-size: 1.35rem; } }
+
+  /* ===== Archivos: lo de abajo, más chico ===== */
+  [data-vista="archivos"] .cot-arch { margin-top: 26px; }
+  [data-vista="archivos"] .cta-pedido { margin-top: 22px; }
+  .arch-abajo { margin-top: 44px; padding-top: 26px; border-top: 3px dashed var(--borde); }
+  .arch-abajo .archivos { grid-template-columns: 1fr; gap: 10px; padding: 16px 18px; margin: 0; box-shadow: 4px 4px 0 var(--borde); }
+  .arch-abajo .archivos .estim { display: none; }
+  .arch-abajo .archivos h3 { font-size: 1.15rem; margin-bottom: 4px; }
+  .arch-abajo .archivos p { font-size: .92rem; margin: 4px 0; }
+  .arch-abajo .tarifas { gap: 10px; margin: 8px 0; } .arch-abajo .tarifas strong { font-size: 1.8rem; } .arch-abajo .tarifas span { font-size: .8rem; }
+  .arch-abajo .formatos { margin: 18px 0 0; }
+  .arch-abajo .tira { margin-top: 12px; }
+  .arch-abajo .pasos { margin-top: 18px; }
+
+  /* ===== Inicio: menos saturado ===== */
+  .tres h2 { margin-bottom: 4px; }
+  .tres-grid { gap: 14px; }
+  .tres-op:not(.crea):not(.navi) { flex-direction: row; align-items: center; justify-content: flex-start; min-height: 0; padding: 14px 72px 14px 16px; gap: 14px; background: var(--sup); color: var(--texto); border-color: var(--borde); box-shadow: 5px 5px 0 var(--c); }
+  .tres-op:not(.crea):not(.navi):hover { box-shadow: 8px 8px 0 var(--c); }
+  .tres-op:not(.crea):not(.navi) svg { width: 42px; height: 42px; flex: none; color: var(--c); }
+  .tres-op:not(.crea):not(.navi) b { font-size: 1.3rem; }
+  .tres-op:not(.crea):not(.navi) small { font-size: .9rem; color: var(--suave); opacity: 1; }
+  .tres-op:not(.crea):not(.navi) i { top: 50%; transform: translateY(-50%); right: 14px; width: 40px; height: 40px; background: var(--c); color: #161616; font-size: 1.3rem; }
+  .tres-op.navi { min-height: 96px; padding: 14px 76px 14px 18px; gap: 14px; }
+  .navi-ico { width: 52px; height: 52px; font-size: 1.8rem; border-radius: 14px; }
+  .navi-txt b { font-size: clamp(1.4rem, 3.6vw, 2rem); } .navi-txt small { font-size: .9rem; } .navi-txt em { margin-bottom: 6px; }
+  .tres-op.crea { min-height: 190px; }
+  .tres-op.navi .navi-txt em { font-size: .45rem; padding: 5px 6px 4px; margin-bottom: 6px; white-space: nowrap; }
+  @media (max-width: 900px) {
+    .tres-grid { gap: 12px; margin-top: 10px; }
+    .tres-op:not(.crea):not(.navi) { padding: 12px 64px 12px 14px; box-shadow: 4px 4px 0 var(--c); }
+    .tres-op:not(.crea):not(.navi) svg { width: 36px; height: 36px; } .tres-op:not(.crea):not(.navi) b { font-size: 1.15rem; } .tres-op:not(.crea):not(.navi) small { font-size: .82rem; }
+    .tres-op:not(.crea):not(.navi) i { width: 36px; height: 36px; right: 12px; }
+    .tres-op.navi { min-height: 80px; padding: 12px 64px 12px 14px; } .navi-ico { width: 44px; height: 44px; font-size: 1.5rem; } .navi-txt b { font-size: 1.25rem; } .navi-txt small { display: none; }
+    .tres-op.crea { min-height: 160px; }
+  }
 </style>
 </head>
 <body>
@@ -811,11 +874,11 @@
   <div class="vista" data-vista="inicio"><section class="tres" id="tres"><div class="cont">
       <h2>¿Qué <span class="acento" style="--c:var(--dorado)">necesitas</span>?</h2>
       <div class="tres-grid">
-        <a class="tres-op crea" href="crea-tu-llavero.html"><span class="crea-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4.5"/><path d="M11.2 11.2 20 20M16 16l2.5-2.5M18.5 18.5 21 16"/></svg></span><span class="crea-txt"><em>NUEVO · HAZ TU PEDIDO AQUÍ</em><b>Crea tu llavero</b><small>Sube tu logo, míralo en 3D y haz tu pedido</small></span><i>→</i></a>
+        <a class="tres-op crea" href="crea-tu-llavero.html"><span class="crea-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4.5"/><path d="M11.2 11.2 20 20M16 16l2.5-2.5M18.5 18.5 21 16"/></svg></span><span class="crea-txt"><em>NUEVO</em><b>Crea tu llavero</b><small>Sube tu logo, míralo en 3D y haz tu pedido</small></span><i>→</i></a>
         <a class="tres-op" href="#/llaveros" style="--c:#2BD96B;--t:#161616"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><path d="M11.2 11.2 20 20M16 16l2.5-2.5M18.5 18.5 21 16"/></svg><span><b>Cotizador</b><small>Mira cuánto cuesta tu llavero · desde Q6</small></span><i>→</i></a>
         <a class="tres-op" href="#/archivos" style="--c:#2F6BFF;--t:#F1EFEA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span><b>Imprimir mi archivo</b><small>STL, OBJ o 3MF</small></span><i>→</i></a>
         <a class="tres-op" href="#/ideas" style="--c:#FF7A1A;--t:#161616"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span><b>Tengo una idea o foto</b><small>Cuéntanos y lo armamos</small></span><i>→</i></a>
-        <a class="tres-op navi" href="navidad.html"><span class="navi-ico" aria-hidden="true">★</span><span class="navi-txt"><em>NUEVO · NAVIDAD 2026</em><b>Catálogo navideño</b><small>Adornos impresos en 3D · arma tu pedido aquí</small></span><i>→</i><span class="nv n1">❄</span><span class="nv n2">★</span><span class="nv n3">❄</span><span class="nv n4">★</span><span class="nv n5">❄</span></a>
+        <a class="tres-op navi" href="navidad.html"><span class="navi-ico" aria-hidden="true">★</span><span class="navi-txt"><em>NAVIDAD 2026</em><b>Catálogo navideño</b><small>Adornos impresos en 3D · arma tu pedido aquí</small></span><i>→</i><span class="nv n1">❄</span><span class="nv n2">★</span><span class="nv n3">❄</span><span class="nv n4">★</span><span class="nv n5">❄</span></a>
       </div>
     </div></section>
   <!-- PORTADA -->
@@ -945,9 +1008,23 @@
       <a class="atras" href="#/inicio">← Inicio</a>
       <h1 class="pag-t">Imprime tu <span class="acento" style="--c:#2F6BFF; color:#F1EFEA">archivo</span></h1>
       <p class="sub">Si ya tienes el diseño en 3D, nosotros lo imprimimos en PLA o PETG.</p>
-      <div class="tira" data-fotos="archivos"></div>
-      <div class="formatos"><span class="fmt">STL</span><span class="fmt">OBJ</span><span class="fmt">3MF</span><span class="fmt pl">PLA</span><span class="fmt pl">PETG</span></div>
-      <div class="archivos ver">
+      <div class="cot-arch" id="cot-arch">
+        <h3>Cotiza tu archivo</h3>
+        <p>Sube tu archivo (STL, OBJ o 3MF) y te damos un <b>precio aproximado</b> con nuestra tarifa. Tu archivo se queda en tu teléfono: no se sube a ningún lado.</p>
+        <label class="cot-subir"><input type="file" id="cot-f" accept=".stl,.obj,.3mf,.STL,.OBJ,.3MF"><span class="cot-btn">Elegir mi archivo</span><span class="cot-nombre" id="cot-nombre">STL, OBJ o 3MF</span></label>
+        <p class="cot-cargando" id="cot-cargando" hidden>Leyendo tu archivo…</p>
+        <p class="cot-err" id="cot-err" role="alert"></p>
+        <div class="cot-res" id="cot-res" hidden>
+          <div class="cot-datos"><div><small>Medidas</small><b id="cot-dim">—</b></div><div><small>Peso</small><b id="cot-peso">—</b></div><div><small>Tiempo</small><b id="cot-tiempo">—</b></div></div>
+          <div class="cot-piezas"><span>¿Cuántas piezas?</span><span class="cot-paso"><button type="button" id="cot-menos" aria-label="Menos">−</button><input id="cot-cant" type="number" min="1" max="9999" inputmode="numeric" value="1"><button type="button" id="cot-mas" aria-label="Más">+</button></span></div>
+          <div class="cot-precio"><div><small>Cada una (aprox.)</small><strong id="cot-unit">—</strong></div><div><small>Total (aprox.)</small><strong id="cot-total">—</strong></div></div>
+          <p class="cot-aviso" id="cot-aviso" role="alert"></p>
+          <p class="cot-nota">Es una estimación hecha con tu archivo, con tarifa de <b>Q5 por hora + Q1 por gramo</b>. El precio exacto lo confirmamos contigo.</p>
+        </div>
+      </div>
+      <button type="button" class="cta-pedido" data-abrir="archivos" style="--c:#2F6BFF;--t:#F1EFEA"><b>Arma tu pedido</b><small>Dinos lo básico y manda tu archivo</small><i>→</i></button>
+      <div class="arch-abajo">
+        <div class="archivos ver">
           <div>
             <h3>¿Ya tienes tu archivo? Lo imprimimos</h3>
             <p>Mándanos tu archivo (STL, OBJ o 3MF) y lo imprimimos en PLA o PETG. Se cobra por tiempo y por material:</p>
@@ -964,13 +1041,21 @@
             <button class="btn" type="button" data-abrir="archivos"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.300-.180-3 .790.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200Zm4.500-6.150c-.250-.120-1.460-.720-1.690-.800-.220-.080-.390-.120-.550.120-.160.250-.630.800-.780.970-.140.160-.290.180-.530.060-.250-.120-1.040-.380-1.980-1.220-.730-.650-1.230-1.460-1.370-1.700-.140-.250-.020-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.550-1.330-.760-1.820-.200-.480-.400-.410-.550-.420h-.470c-.160 0-.430.060-.650.310-.220.250-.860.840-.860 2.050 0 1.210.880 2.380 1 2.540.120.160 1.730 2.640 4.190 3.700.590.250 1.040.400 1.400.520.590.190 1.120.160 1.550.100.470-.070 1.460-.600 1.660-1.170.200-.580.200-1.070.140-1.170-.060-.110-.220-.170-.470-.290Z"/></svg>Armar mi pedido</button>
           </div>
         </div>
-      
-      <button type="button" class="cta-pedido" data-abrir="archivos" style="--c:#2F6BFF;--t:#F1EFEA"><b>Arma tu pedido</b><small>Dinos lo básico y manda tu archivo</small><i>→</i></button>
-      <div class="pasos">
+        <div class="formatos"><span class="fmt">STL</span><span class="fmt">OBJ</span><span class="fmt">3MF</span><span class="fmt pl">PLA</span><span class="fmt pl">PETG</span></div>
+        <div class="tira" data-fotos="archivos"></div>
+        <div class="pasos">
         <div class="paso ver"><b>1</b><span>Mándanos tu archivo</span></div><i>→</i>
         <div class="paso ver"><b>2</b><span>Te decimos precio y tiempo</span></div><i>→</i>
         <div class="paso ver"><b>3</b><span>Lo imprimimos y lo entregamos</span></div>
       </div>
+      </div>
+      
+      
+      
+      
+      
+      
+      
     </div>
   </section>
     </div>
@@ -2070,7 +2155,6 @@ if (window.__tres) window.iniciar3D();
       { k: "tengo", tipo: "bloques", q: "¿Qué tienes? ¿En qué formato es?", et: "Formato", op: ["STL", "OBJ", "3MF", "No sé"] },
       { k: "material", tipo: "bloques", q: "¿En qué material?", et: "Material", op: ["PLA", "PETG", "No sé"] },
       { k: "cant", tipo: "cantidad", q: "¿Cuántas piezas?", et: "Piezas", chips: [1, 2, 5, 10], def: 1 },
-      { k: "archivo", tipo: "archivo", q: "¿Quieres elegir tu archivo?", et: "Archivo" },
       { k: "cuando", tipo: "cuando", q: "¿Para cuándo lo necesitas?", et: "Para cuándo" } ] },
     ideas: { t: "Mi idea", ac: "#FF7A1A", act: "#161616", pasos: [
       { k: "nombre", tipo: "texto", q: "¿Cuál es tu nombre?", et: "Nombre" },
@@ -2088,6 +2172,7 @@ if (window.__tres) window.iniciar3D();
   function abrir(t, pre) {
     tipo = t; F = FLUJOS[t]; R = {}; for (var k in (pre || {})) R[k] = pre[k];
     if (!R.nombre) R.nombre = mem("nombre3g");
+    if (t === "archivos" && window.__cotArchivo) R.cot = window.__cotArchivo;
     i = 0; el.style.setProperty("--ac", F.ac); el.style.setProperty("--act", F.act);
     el.hidden = false; document.documentElement.classList.add("w3-abierto"); pintar();
   }
@@ -2105,7 +2190,9 @@ if (window.__tres) window.iniciar3D();
   function mensaje() {
     var L = [];
     F.pasos.forEach(function (p) { if (p.k === "nombre") return; var v = valor(p); if (v) L.push(p.et + ": " + v); });
+    if (R.cot) L.push("Cotizador: " + R.cot);
     if (R.extra) L.push("Detalles: " + R.extra);
+    if (tipo === "archivos") L.push("Ahorita te mando mi archivo por aquí.");
     var n = (R.nombre || "").trim();
     return (n ? "Hola, soy " + n + ". Quiero" : "Hola, quiero") + " cotizar: " + F.t + "\n" + L.join("\n");
   }
@@ -2153,11 +2240,12 @@ if (window.__tres) window.iniciar3D();
   function resumenHTML() {
     var h = '<p class="w3-paso">Último paso</p><h2 class="w3-q">Revisa tu pedido</h2><div class="w3-res">';
     F.pasos.forEach(function (p, idx) { var v = valor(p); if (!v) return; h += '<div class="w3-fila-r"><span><small>' + esc(p.et) + "</small>" + esc(v) + '</span><button type="button" class="w3-cam" data-i="' + idx + '">Cambiar</button></div>'; });
+    if (R.cot) h += '<div class="w3-fila-r"><span><small>Cotizador</small>' + esc(R.cot) + "</span></div>";
     if (R.extra) h += '<div class="w3-fila-r"><span><small>Detalles</small>' + esc(R.extra) + "</span></div>";
     h += "</div>";
     if (tipo === "llaveros" && precioDe()) h += '<div class="w3-total"><span>Total</span><b>' + Q(precioDe() * R.cant) + "</b></div>";
     else h += '<p class="w3-nota">Te decimos el precio por WhatsApp antes de imprimir.</p>';
-    if (tipo === "archivos" && R.archivoNombre) h += '<p class="w3-nota">Cuando se abra WhatsApp, toca el clip y adjunta «' + esc(R.archivoNombre) + "».</p>";
+    if (tipo === "archivos") h += '<p class="w3-nota"><b>Cuando se abra WhatsApp, toca el clip 📎 y adjunta tu archivo</b> (STL, OBJ o 3MF).</p>';
     return h;
   }
 
@@ -2201,6 +2289,135 @@ if (window.__tres) window.iniciar3D();
   document.addEventListener("pedir-llaveros", function (e) { abrir("llaveros", { col: e.detail.colores, cant: e.detail.cant }); });
 })();
 
+</script>
+<script>
+// ====== Cotizador de archivos 3D: STL, OBJ y 3MF -> precio aproximado con tu tarifa ======
+(function () {
+  // --- Ajustes (puedes cambiarlos) ---
+  var TARIFA_HORA = 5;       // Q por hora de impresión
+  var TARIFA_GRAMO = 1;      // Q por gramo de PLA o PETG
+  var DENSIDAD = 1.24;       // g/cm³ (PLA)
+  var RELLENO = 0.15;        // relleno interior (15%)
+  var PARED = 1.2;           // mm de pared, arriba y abajo que se imprime sólido
+  var RITMO = 12;            // cm³ de material que se imprimen por hora
+  var MAX_MB = 150;
+
+  var $ = function (s) { return document.querySelector(s); };
+  var Q = function (n) { return "Q" + n; };
+  var est = null, cant = 1;
+
+  // --- lectura de mallas: se acumulan volumen, área y medidas triángulo a triángulo ---
+  function nuevo() { return { vol: 0, area: 0, mn: [1e18, 1e18, 1e18], mx: [-1e18, -1e18, -1e18], tris: 0 }; }
+  function tri(m, a, b, c, k) {
+    var ax = a[0] * k, ay = a[1] * k, az = a[2] * k, bx = b[0] * k, by = b[1] * k, bz = b[2] * k, cx = c[0] * k, cy = c[1] * k, cz = c[2] * k;
+    m.vol += (ax * (by * cz - bz * cy) - ay * (bx * cz - bz * cx) + az * (bx * cy - by * cx)) / 6;
+    var ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az;
+    var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; m.area += Math.sqrt(nx * nx + ny * ny + nz * nz) / 2;
+    var p = [[ax, ay, az], [bx, by, bz], [cx, cy, cz]];
+    for (var i = 0; i < 3; i++) for (var e = 0; e < 3; e++) { if (p[i][e] < m.mn[e]) m.mn[e] = p[i][e]; if (p[i][e] > m.mx[e]) m.mx[e] = p[i][e]; }
+    m.tris++;
+  }
+  function juntar(lista) { var t = nuevo(); lista.forEach(function (m) { t.vol += Math.abs(m.vol); t.area += m.area; t.tris += m.tris; for (var e = 0; e < 3; e++) { if (m.mn[e] < t.mn[e]) t.mn[e] = m.mn[e]; if (m.mx[e] > t.mx[e]) t.mx[e] = m.mx[e]; } }); return t; }
+
+  function leerSTL(buf) {
+    var m = nuevo(), n = buf.byteLength >= 84 ? new DataView(buf).getUint32(80, true) : 0;
+    if (buf.byteLength === 84 + 50 * n && n > 0) {   // binario
+      var dv = new DataView(buf), o = 84;
+      for (var i = 0; i < n; i++, o += 50) { var v = []; for (var q = 0; q < 3; q++) v.push([dv.getFloat32(o + 12 + q * 12, true), dv.getFloat32(o + 16 + q * 12, true), dv.getFloat32(o + 20 + q * 12, true)]); tri(m, v[0], v[1], v[2], 1); }
+      return [m];
+    }
+    var t = new TextDecoder().decode(buf), re = /vertex\s+([-+0-9.eE]+)\s+([-+0-9.eE]+)\s+([-+0-9.eE]+)/g, r, v2 = [];
+    while ((r = re.exec(t))) { v2.push([+r[1], +r[2], +r[3]]); if (v2.length === 3) { tri(m, v2[0], v2[1], v2[2], 1); v2 = []; } }
+    return [m];
+  }
+  function leerOBJ(buf) {
+    var t = new TextDecoder().decode(buf).split(/\r?\n/), V = [], m = nuevo();
+    t.forEach(function (l) {
+      if (l.charCodeAt(0) === 118 && l.charCodeAt(1) === 32) { var p = l.trim().split(/\s+/); V.push([+p[1], +p[2], +p[3]]); }
+      else if (l.charCodeAt(0) === 102 && l.charCodeAt(1) === 32) {
+        var ids = l.trim().split(/\s+/).slice(1).map(function (s) { var k = parseInt(s, 10); return k < 0 ? V.length + k : k - 1; });
+        for (var i = 1; i < ids.length - 1; i++) if (V[ids[0]] && V[ids[i]] && V[ids[i + 1]]) tri(m, V[ids[0]], V[ids[i]], V[ids[i + 1]], 1);
+      }
+    });
+    return [m];
+  }
+  function inflar(bytes) { return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer(); }
+  async function leer3MF(buf) {
+    if (typeof DecompressionStream === "undefined") throw new Error("nosoporta");
+    var dv = new DataView(buf), u8 = new Uint8Array(buf), e = -1, i;
+    for (i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+    if (e < 0) throw new Error("zip");
+    var n = dv.getUint16(e + 10, true), o = dv.getUint32(e + 16, true), modelos = [], dec = new TextDecoder();
+    for (i = 0; i < n; i++) {
+      var met = dv.getUint16(o + 10, true), cs = dv.getUint32(o + 20, true), nl = dv.getUint16(o + 28, true), xl = dv.getUint16(o + 30, true), cl = dv.getUint16(o + 32, true), lo = dv.getUint32(o + 42, true);
+      var nombre = dec.decode(u8.subarray(o + 46, o + 46 + nl)); o += 46 + nl + xl + cl;
+      if (/\.model$/i.test(nombre)) { var ds = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), datos = u8.subarray(ds, ds + cs); modelos.push(dec.decode(met === 0 ? datos : await inflar(datos))); }
+    }
+    var lista = [], escala = { micron: 0.001, millimeter: 1, centimeter: 10, inch: 25.4, foot: 304.8, meter: 1000 };
+    modelos.forEach(function (txt) {
+      var u = /<model\b[^>]*\bunit="(\w+)"/.exec(txt), k = escala[u ? u[1] : "millimeter"] || 1, mr = /<mesh>([\s\S]*?)<\/mesh>/g, r;
+      while ((r = mr.exec(txt))) {
+        var V = [], m = nuevo(), vr = /<vertex\b([^>]*)>/g, q, ax = function (s, a) { var z = new RegExp("\\b" + a + "=\"([^\"]+)\"").exec(s); return z ? +z[1] : 0; };
+        while ((q = vr.exec(r[1]))) V.push([ax(q[1], "x"), ax(q[1], "y"), ax(q[1], "z")]);
+        var tr = /<triangle\b([^>]*)>/g; while ((q = tr.exec(r[1]))) { var a = V[ax(q[1], "v1")], b = V[ax(q[1], "v2")], c = V[ax(q[1], "v3")]; if (a && b && c) tri(m, a, b, c, k); }
+        lista.push(m);
+      }
+    });
+    return lista;
+  }
+
+  // --- estimación ---
+  function estimar(m) {
+    var vcm = m.vol / 1000, acm = m.area / 100;                 // mm³ -> cm³, mm² -> cm²
+    var cascara = Math.min(vcm, acm * (PARED / 10));            // material de paredes, tapas y base
+    var material = cascara + RELLENO * Math.max(0, vcm - cascara);
+    var g = material * DENSIDAD, h = material / RITMO, base = TARIFA_HORA * h + TARIFA_GRAMO * g;
+    return { dim: [m.mx[0] - m.mn[0], m.mx[1] - m.mn[1], m.mx[2] - m.mn[2]], g: g, h: h, base: base, vcm: vcm };
+  }
+  var horas = function (h) { var t = Math.max(1, Math.round(h * 60)), hh = Math.floor(t / 60), mm = t % 60; return hh ? hh + " h" + (mm ? " " + mm + " min" : "") : mm + " min"; };
+  var redondea = function (n) { return Math.max(1, Math.round(n)); };
+
+  function pintar() {
+    if (!est) return;
+    var lo = redondea(est.base * 0.85), hi = redondea(est.base * 1.3);
+    if (hi === lo) hi = lo + 1;
+    $("#cot-dim").textContent = est.dim.map(function (n) { return n.toFixed(n < 10 ? 1 : 0); }).join(" × ") + " mm";
+    $("#cot-peso").textContent = "~" + (est.g < 10 ? est.g.toFixed(1) : Math.round(est.g)) + " g";
+    $("#cot-tiempo").textContent = "~" + horas(est.h);
+    $("#cot-unit").textContent = Q(lo) + " – " + Q(hi);
+    $("#cot-total").textContent = Q(lo * cant) + " – " + Q(hi * cant);
+    $("#cot-cant").value = cant;
+    var texto = $("#cot-nombre").textContent + " · " + $("#cot-dim").textContent + " · " + $("#cot-peso").textContent + " · " + $("#cot-tiempo").textContent;
+    window.__cotArchivo = Q(lo) + " a " + Q(hi) + " c/u aprox. (" + texto + ")" + (cant > 1 ? " · " + cant + " piezas: " + Q(lo * cant) + " a " + Q(hi * cant) : "");
+    var aviso = "";
+    var mayor = Math.max(est.dim[0], est.dim[1], est.dim[2]);
+    if (mayor < 3 || mayor > 600) aviso = "Las medidas se ven raras (" + $("#cot-dim").textContent + "). Revisa que tu archivo esté en milímetros.";
+    $("#cot-aviso").textContent = aviso;
+  }
+
+  async function procesar(file) {
+    var err = $("#cot-err"); err.textContent = ""; $("#cot-res").hidden = true; est = null; window.__cotArchivo = "";
+    if (!file) return;
+    if (file.size > MAX_MB * 1048576) { err.textContent = "El archivo es muy pesado (más de " + MAX_MB + " MB). Escríbenos y lo vemos."; return; }
+    $("#cot-nombre").textContent = file.name; $("#cot-cargando").hidden = false;
+    try {
+      var buf = await file.arrayBuffer(), ext = (file.name.split(".").pop() || "").toLowerCase(), mallas;
+      if (ext === "stl") mallas = leerSTL(buf); else if (ext === "obj") mallas = leerOBJ(buf); else if (ext === "3mf") mallas = await leer3MF(buf); else throw new Error("tipo");
+      var t = juntar(mallas);
+      if (!t.tris || !(t.vol > 0)) throw new Error("vacio");
+      est = estimar(t); cant = 1; $("#cot-res").hidden = false; pintar();
+    } catch (e) {
+      err.textContent = e.message === "nosoporta" ? "Tu navegador no puede leer archivos 3MF. Sube un STL u OBJ, o escríbenos." :
+        e.message === "tipo" ? "Sube un archivo STL, OBJ o 3MF." : "No pudimos leer ese archivo. Revisa que sea un modelo 3D válido (STL, OBJ o 3MF) o escríbenos.";
+    }
+    $("#cot-cargando").hidden = true;
+  }
+  $("#cot-f").addEventListener("change", function () { procesar(this.files[0]); });
+  var mas = function (d) { cant = Math.max(1, Math.min(9999, cant + d)); pintar(); };
+  $("#cot-menos").addEventListener("click", function () { mas(-1); }); $("#cot-mas").addEventListener("click", function () { mas(1); });
+  $("#cot-cant").addEventListener("input", function () { cant = Math.max(1, Math.min(9999, Math.round(+this.value) || 1)); pintar(); });
+  $("#cot-cant").addEventListener("blur", function () { this.value = cant; });
+})();
 </script>
 </body>
 </html>
