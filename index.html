@@ -770,6 +770,19 @@
   .im img { width: 56px; height: 56px; flex: none; object-fit: cover; border-radius: 10px; border: 2px solid #000; }
   .im b { display: block; line-height: 1.1; } .im small { display: block; margin-top: 2px; color: var(--suave); font-size: .85rem; line-height: 1.25; }
   @media (max-width: 900px) { .ideas-mini { grid-template-columns: 1fr; gap: 10px; } }
+  #pedir { display: none !important; }
+  /* ===== Bloque principal "Crea tu llavero" ===== */
+  .tres-op.crea { grid-column: 1 / -1; flex-direction: row; align-items: center; min-height: 210px; padding: 28px 90px 28px 28px; gap: 22px; background: linear-gradient(120deg, #FFC21A 0%, #FFD65A 55%, #FFC21A 100%); color: #161616; overflow: hidden; box-shadow: 9px 9px 0 #000; }
+  .tres-op.crea::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); transform: translateX(-120%); animation: brillo 3.2s ease-in-out infinite; }
+  .crea-ico { flex: none; width: 96px; height: 96px; display: grid; place-items: center; background: #161616; color: #FFC21A; border: 3px solid #000; border-radius: 22px; box-shadow: 5px 5px 0 rgba(0,0,0,.35); transform: rotate(-5deg); }
+  .crea-ico svg { width: 58px; height: 58px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .crea-txt em { display: inline-block; font-style: normal; font-family: var(--px); font-size: .6rem; background: #161616; color: #FFC21A; padding: 8px 9px 7px; margin-bottom: 12px; transform: rotate(-2deg); }
+  .crea-txt b { display: block; font-size: clamp(2.3rem, 6.4vw, 4.2rem); line-height: .98; text-transform: uppercase; letter-spacing: -.02em; }
+  .crea-txt small { display: block; margin-top: 8px; font-size: 1.15rem; font-weight: 600; }
+  .tres-op.crea i { background: #161616; color: #FFC21A; width: 56px; height: 56px; font-size: 1.8rem; }
+  .lite .tres-op.crea::after { animation: none; }
+  .menu-crea { background: #FFC21A; color: #161616 !important; border: 2px solid #000; border-radius: 999px; padding: 4px 12px; font-weight: 800; }
+  @media (max-width: 900px) { .tres-op.crea { padding: 20px 66px 20px 18px; gap: 14px; min-height: 170px; box-shadow: 6px 6px 0 #000; } .crea-ico { width: 64px; height: 64px; border-radius: 16px; } .crea-ico svg { width: 38px; height: 38px; } .crea-txt b { font-size: 2.1rem; } .crea-txt small { font-size: .92rem; } .crea-txt em { font-size: .5rem; } }
 </style>
 </head>
 <body>
@@ -780,7 +793,8 @@
   <nav class="cont">
     <a href="#/inicio" class="logo"><img src="img/logo.jpg" alt="Logo 3G"><span>Impresión 3D</span></a>
     <div class="menu">
-      <a href="#/llaveros" data-v="llaveros">Llaveros</a>
+      <a href="crea-tu-llavero.html" class="menu-crea">Crea tu llavero</a>
+      <a href="#/llaveros" data-v="llaveros">Cotizador</a>
       <a href="#/archivos" data-v="archivos">Archivos</a>
       <a href="#/ideas" data-v="ideas">Ideas</a>
       <a href="#/trabajos" data-v="trabajos">Trabajos</a>
@@ -797,7 +811,8 @@
   <div class="vista" data-vista="inicio"><section class="tres" id="tres"><div class="cont">
       <h2>¿Qué <span class="acento" style="--c:var(--dorado)">necesitas</span>?</h2>
       <div class="tres-grid">
-        <a class="tres-op" href="#/llaveros" style="--c:#2BD96B;--t:#161616"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><path d="M11.2 11.2 20 20M16 16l2.5-2.5M18.5 18.5 21 16"/></svg><span><b>Llaveros</b><small>Con tu logo, nombre o idea · desde Q6</small></span><i>→</i></a>
+        <a class="tres-op crea" href="crea-tu-llavero.html"><span class="crea-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4.5"/><path d="M11.2 11.2 20 20M16 16l2.5-2.5M18.5 18.5 21 16"/></svg></span><span class="crea-txt"><em>NUEVO · HAZ TU PEDIDO AQUÍ</em><b>Crea tu llavero</b><small>Sube tu logo, míralo en 3D y haz tu pedido</small></span><i>→</i></a>
+        <a class="tres-op" href="#/llaveros" style="--c:#2BD96B;--t:#161616"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><path d="M11.2 11.2 20 20M16 16l2.5-2.5M18.5 18.5 21 16"/></svg><span><b>Cotizador</b><small>Mira cuánto cuesta tu llavero · desde Q6</small></span><i>→</i></a>
         <a class="tres-op" href="#/archivos" style="--c:#2F6BFF;--t:#F1EFEA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span><b>Imprimir mi archivo</b><small>STL, OBJ o 3MF</small></span><i>→</i></a>
         <a class="tres-op" href="#/ideas" style="--c:#FF7A1A;--t:#161616"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span><b>Tengo una idea o foto</b><small>Cuéntanos y lo armamos</small></span><i>→</i></a>
         <a class="tres-op navi" href="navidad.html"><span class="navi-ico" aria-hidden="true">★</span><span class="navi-txt"><em>NUEVO · NAVIDAD 2026</em><b>Catálogo navideño</b><small>Adornos impresos en 3D · arma tu pedido aquí</small></span><i>→</i><span class="nv n1">❄</span><span class="nv n2">★</span><span class="nv n3">❄</span><span class="nv n4">★</span><span class="nv n5">❄</span></a>
@@ -875,8 +890,8 @@
       <div class="cab cab-llav">
         <div>
           <a class="atras" href="#/inicio">← Inicio</a>
-          <h1 class="pag-t">Llaveros <span class="acento" style="--c:#FFC21A">personalizados</span></h1>
-          <p class="sub">Con tu logo, tu nombre o tu idea, en los colores que quieras. Toca un color y míralo.</p>
+          <h1 class="pag-t">Cotizador de <span class="acento" style="--c:#FFC21A">llaveros</span></h1>
+          <p class="sub">Mira cuánto cuesta tu llavero según los colores y la cantidad. Para hacer tu pedido, entra a «Crea tu llavero».</p>
         </div>
         <div class="llav-juego">
           <div class="ancla3d" id="a2" role="button" tabindex="0" aria-label="Llavero en 3D"></div>
@@ -921,7 +936,7 @@
       </div>
     </div>
   </section>
-  <section class="cta-sec pag"><div class="cont"><button type="button" class="cta-pedido" data-abrir="llaveros" style="--c:#2BD96B;--t:#161616"><b>Arma tu pedido</b><small>Elige y manda tu pedido en menos de un minuto</small><i>→</i></button></div></section>
+  <section class="cta-sec pag"><div class="cont"><a class="cta-pedido" href="crea-tu-llavero.html" style="--c:#FFC21A;--t:#161616"><b>Crea tu llavero</b><small>Sube tu logo, míralo en 3D y haz tu pedido</small><i>→</i></a></div></section>
     </div>
 
   <div class="vista" data-vista="archivos">
@@ -1091,7 +1106,7 @@
 
 <nav class="nav" id="menu-app" aria-label="Secciones">
   <a href="#/inicio" data-v="inicio" style="--c:#FFC21A" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Inicio</a>
-  <a href="#/llaveros" data-v="llaveros" style="--c:#2BD96B" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><path d="M11.2 11.2 20 20M16 16l2.5-2.5M18.5 18.5 21 16"/></svg>Llaveros</a>
+  <a href="#/llaveros" data-v="llaveros" style="--c:#2BD96B" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><path d="M11.2 11.2 20 20M16 16l2.5-2.5M18.5 18.5 21 16"/></svg>Cotizador</a>
   <a href="#/archivos" data-v="archivos" style="--c:#2F6BFF" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Archivos</a>
   <a href="#/ideas" data-v="ideas" style="--c:#FF7A1A" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Ideas</a>
 </nav>
@@ -1867,7 +1882,7 @@ if (window.__tres) window.iniciar3D();
   // ====== Páginas: el tablero y una página por opción (la dirección cambia, ej. #/llaveros) ======
   (function () {
     const VISTAS = ["inicio", "llaveros", "archivos", "ideas", "trabajos"];
-    const TITULOS = { inicio: "3G · Llaveros y piezas impresas en 3D en Guatemala", llaveros: "Llaveros personalizados · 3G", archivos: "Imprime tu archivo 3D · 3G",
+    const TITULOS = { inicio: "3G · Llaveros y piezas impresas en 3D en Guatemala", llaveros: "Cotizador de llaveros · 3G", archivos: "Imprime tu archivo 3D · 3G",
       ideas: "Tengo una idea · 3G", trabajos: "Trabajos reales · 3G" };
     const FOTOS_PAG = {
       inicio: ["t/f44.jpg", "t/f47.jpg", "t/f48.jpg", "t/f46.jpg", "t/f01.jpg", "t/f06.jpg", "t/f21.jpg", "t/f35.jpg", "t/f17.jpg", "t/f04.jpg", "t/f25.jpg", "t/f10.jpg"],
