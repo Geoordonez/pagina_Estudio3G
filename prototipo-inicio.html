@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo · Inicio con scroll · 3G Impresión 3D</title>
+<link rel="icon" id="favicon" href="img/logo.jpg">
+<style>
+  @font-face { font-family: "Outfit"; src: url("fonts/outfit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root { --crema: #F6F2EA; --sup: #FFFFFF; --borde: #DDD5C6; --texto: #161616; --suave: #6B6558; --dorado: #E8B931; --negro: #0E0E0E; --crema-suave: #A39C8B; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; color: var(--texto); font-family: "Outfit", system-ui, sans-serif; }
+  body { background: var(--crema); overflow-x: hidden; }
+  a { color: inherit; }
+
+  .barra { position: fixed; z-index: 30; left: 0; top: 0; height: 3px; width: 0; background: var(--dorado); }
+  header.top { position: fixed; z-index: 25; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; transition: color .3s; }
+  header.top .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; letter-spacing: .08em; font-size: .85rem; }
+  .sello { display: grid; place-items: center; background: #0E0E0E; border-radius: 11px; border: 1px solid #2C2A24; }
+  .sello img { display: block; opacity: 0; transition: opacity .4s; }
+  .sello img.listo { opacity: 1; }
+  header.top .sello { width: 40px; height: 40px; } header.top .sello img { width: 32px; height: 32px; }
+  header.top .wa { text-decoration: none; font-weight: 800; font-size: .82rem; padding: 9px 14px; border-radius: 999px; background: #25D366; color: #06240f; border: 1px solid #0a3d1c; }
+  header.top { background: rgba(246,242,234,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: color .3s, background .3s; }
+  header.top.osc { color: #F4EFE6; background: rgba(14,14,14,.82); }
+
+  .hero { min-height: 100svh; display: grid; place-content: center; text-align: center; padding: 80px 22px 40px; }
+  .hero-in { display: grid; gap: 16px; justify-items: center; will-change: transform, opacity; }
+  .hero .sello { width: 118px; height: 118px; border-radius: 28px; box-shadow: 0 18px 40px rgba(0,0,0,.25); animation: flota 4s ease-in-out infinite; }
+  .hero .sello img { width: 96px; height: 96px; }
+  @keyframes flota { 50% { transform: translateY(-8px) rotate(-2deg); } }
+  .hero h1 { margin: 6px 0 0; font-size: clamp(2.7rem, 9.5vw, 6rem); line-height: .95; font-weight: 800; letter-spacing: -.025em; }
+  .hero h1 em { font-style: normal; color: var(--dorado); -webkit-text-stroke: 1px #0E0E0E; paint-order: stroke fill; }
+  .hero p { margin: 0 auto; max-width: 30ch; color: var(--suave); font-size: clamp(1.05rem, 3.4vw, 1.3rem); }
+  .hero .baja { margin-top: 20px; color: var(--suave); font-weight: 800; letter-spacing: .14em; font-size: .78rem; animation: rebota 1.7s ease-in-out infinite; }
+  @keyframes rebota { 50% { transform: translateY(8px); } }
+
+  .pista { position: relative; }
+  #pista1 { height: 520vh; } #pista2 { height: 520vh; }
+  .escenario { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+  .textos { position: relative; height: 168px; }
+  .cap { position: absolute; left: 22px; right: 22px; top: 70px; text-align: center; opacity: 0; transform: translateY(18px); transition: opacity .4s ease, transform .4s ease; pointer-events: none; }
+  .cap.on { opacity: 1; transform: none; }
+  .cap small { display: block; color: var(--dorado); font-weight: 800; letter-spacing: .16em; font-size: .72rem; margin-bottom: 6px; }
+  .cap h2 { margin: 0; font-size: clamp(1.8rem, 5.4vw, 3.2rem); line-height: 1; font-weight: 800; letter-spacing: -.015em; }
+  .cap p { margin: 8px auto 0; color: var(--suave); max-width: 34ch; font-size: 1rem; }
+  #pista2 .cap h2 { color: #F4EFE6; } #pista2 .cap p { color: var(--crema-suave); }
+  svg.dibujo { width: 100%; height: 100%; display: block; }
+  .puntos { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; }
+  .puntos i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--suave); transition: .25s; }
+  .puntos i.on { background: var(--dorado); border-color: var(--dorado); transform: scale(1.3); }
+  #pista2 .puntos i { border-color: #5a554b; }
+  .num-gigante { position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%); font-weight: 900; font-size: min(62vw, 520px); line-height: 1; color: var(--dorado); opacity: .1; pointer-events: none; letter-spacing: -.05em; }
+  .cta-esc { position: absolute; left: 50%; bottom: max(26px, 5svh); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity .35s, transform .35s; white-space: nowrap; }
+  .cta-esc.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; font: 800 1.05rem "Outfit", sans-serif; text-transform: uppercase; padding: 16px 26px; border-radius: 16px; border: 1px solid #000; cursor: pointer; }
+  .btn.oro { background: var(--dorado); color: #161616; box-shadow: 0 10px 26px rgba(232,185,49,.35); }
+  .btn.wa { background: #25D366; color: #06240f; }
+
+  .oscuro { color: #F4EFE6; }
+  .pregunta { min-height: 100svh; padding: 90px 22px 70px; display: grid; align-content: center; }
+  .pregunta .cont { max-width: 720px; margin: 0 auto; width: 100%; }
+  .pregunta .eti { color: var(--dorado); font-weight: 800; letter-spacing: .16em; font-size: .78rem; }
+  .pregunta h2 { margin: 8px 0 22px; font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+  .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .opc { text-align: left; font: inherit; color: #F4EFE6; background: #171717; border: 1.5px solid #2C2A24; border-radius: 20px; padding: 18px; cursor: pointer; transition: border-color .25s, transform .25s, background .25s, opacity .7s; display: grid; gap: 6px; }
+  .opc svg { width: 40px; height: 40px; }
+  .opc b { font-size: 1.15rem; } .opc small { color: var(--crema-suave); font-size: .9rem; }
+  .opc:hover { border-color: #5a554b; }
+  .opc[aria-pressed="true"] { border-color: var(--dorado); background: #1d1a12; box-shadow: 0 0 0 3px rgba(232,185,49,.25); }
+  .panel { display: none; background: #171717; border: 1px solid #2C2A24; border-radius: 20px; padding: 20px; }
+  .panel.on { display: block; animation: sube .4s ease; }
+  @keyframes sube { from { opacity: 0; transform: translateY(14px); } }
+  .panel p { margin: 0 0 12px; color: var(--crema-suave); line-height: 1.45; }
+  .panel label { display: block; font-weight: 800; margin: 12px 0 6px; font-size: .95rem; }
+  .panel input, .panel textarea { width: 100%; font: 600 1.05rem "Outfit", sans-serif; padding: 12px 14px; background: #0E0E0E; color: #F4EFE6; border: 1px solid #2C2A24; border-radius: 14px; }
+  .panel textarea { min-height: 110px; resize: vertical; }
+  .panel .btn { width: 100%; margin-top: 14px; }
+  .nota { font-size: .85rem; color: var(--crema-suave); margin-top: 10px; line-height: 1.4; }
+  .rev { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .rev.vis { opacity: 1; transform: none; }
+  .rev.d1 { transition-delay: .1s; } .rev.d2 { transition-delay: .2s; } .rev.d3 { transition-delay: .3s; }
+
+  /* las dos opciones del final */
+  .focos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+  .foco-c { position: relative; overflow: hidden; display: grid; gap: 6px; align-content: start; text-align: left; text-decoration: none; font: inherit; color: #F4EFE6; background: #171717; border: 1.5px solid #2C2A24; border-radius: 24px; padding: 22px; cursor: pointer; min-height: 250px; transition: border-color .25s, background .25s, opacity .7s, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .foco-c:hover, .foco-c[aria-expanded="true"] { border-color: var(--dorado); }
+  .foco-c[aria-expanded="true"] { background: #1d1a12; box-shadow: 0 0 0 3px rgba(232,185,49,.25); }
+  .foco-c .num { position: absolute; right: 14px; top: 2px; font-weight: 900; font-size: 5.5rem; line-height: 1; color: var(--dorado); opacity: .12; }
+  .foco-c b { font-size: 1.45rem; line-height: 1.05; margin-top: 8px; } .foco-c small { color: var(--crema-suave); font-size: .95rem; line-height: 1.35; }
+  .foco-c em { font-style: normal; font-weight: 800; color: var(--dorado); margin-top: 8px; text-transform: uppercase; font-size: .9rem; letter-spacing: .04em; }
+  .foco-c:first-child { background: linear-gradient(160deg, #2a220d, #171717 60%); }
+  .llav-mini { position: relative; width: 62px; height: 84px; display: block; animation: cuelga 3s ease-in-out infinite; transform-origin: 50% 0; }
+  .llav-mini .aro-m { position: absolute; left: 19px; top: 0; width: 24px; height: 24px; border: 4px solid #F4EFE6; border-radius: 50%; }
+  .llav-mini .placa-m { position: absolute; left: 0; top: 18px; width: 62px; height: 66px; border-radius: 14px; background: #0E0E0E; border: 2px solid var(--dorado); display: grid; place-items: center; }
+  .llav-mini img { width: 44px; height: 44px; }
+  @keyframes cuelga { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+  .ico-imp svg { width: 62px; height: 62px; display: block; }
+  .sub-imp, .sub-llav { display: none; scroll-margin-top: 76px; } .sub-imp.on, .sub-llav.on { display: block; animation: sube .45s ease; }
+  /* Crea tu llavero, dentro de la página */
+  .ll-h { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; margin: 4px 0 12px; }
+  .ll-h b { width: 30px; height: 30px; display: grid; place-items: center; background: var(--dorado); color: #161616; border-radius: 9px; font-size: .95rem; }
+  .ll-subir { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; min-height: 180px; padding: 22px; border: 2px dashed #3a372f; border-radius: 20px; background: #171717; cursor: pointer; transition: border-color .2s, transform .15s; }
+  .ll-subir:hover, .ll-subir.sobre { border-color: var(--dorado); transform: translateY(-2px); }
+  .ll-subir input { display: none; }
+  .ll-subir .ic { width: 56px; height: 56px; display: grid; place-items: center; background: var(--dorado); color: #161616; border-radius: 16px; font-size: 2rem; font-weight: 800; }
+  .ll-subir b { font-size: 1.35rem; } .ll-subir small { color: var(--crema-suave); }
+  .ll-sin { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; padding: 14px 16px; text-align: left; font: inherit; color: #F4EFE6; background: transparent; border: 1px dashed #3a372f; border-radius: 16px; cursor: pointer; }
+  .ll-sin:hover { border-color: var(--dorado); }
+  .ll-sin b { display: block; } .ll-sin small { color: var(--crema-suave); font-size: .9rem; }
+  .ll-sin i { font-style: normal; font-weight: 800; text-transform: uppercase; font-size: .85rem; color: var(--dorado); border: 1px solid var(--dorado); border-radius: 12px; padding: 9px 13px; white-space: nowrap; }
+  .ll-aviso { color: #ff8a7a; font-weight: 700; margin: 8px 0 0; min-height: 1.1em; }
+  .ll-res { display: none; margin-top: 22px; grid-template-columns: 1.1fr .9fr; gap: 22px; align-items: start; }
+  .ll-res.on { display: grid; animation: sube .45s ease; }
+  .ll-visor { position: relative; border: 1px solid #2C2A24; border-radius: 22px; overflow: hidden; background: radial-gradient(circle at 50% 42%, #4a4740 0, #22201c 62%, #141414 100%); aspect-ratio: 1; touch-action: pan-y; cursor: grab; }
+  .ll-visor canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+  .ll-pista { position: absolute; left: 0; right: 0; bottom: 12px; margin: 0; text-align: center; color: var(--crema-suave); font-size: .85rem; pointer-events: none; }
+  .ll-carga { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(14,14,14,.7); font-weight: 800; z-index: 2; } .ll-carga[hidden] { display: none; }
+  .ll-vista { margin: 12px 0 0; padding: 12px 14px 12px 16px; background: #171717; border: 1px solid #2C2A24; border-left: 4px solid var(--dorado); border-radius: 14px; color: var(--crema-suave); line-height: 1.5; font-size: .95rem; } .ll-vista b { color: #F4EFE6; }
+  .ll-col { display: grid; gap: 14px; }
+  .ll-caja { background: #171717; border: 1px solid #2C2A24; border-radius: 18px; padding: 16px; }
+  .ll-t { margin: 0 0 10px; font-size: .9rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--crema-suave); }
+  .ll-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ll .chip { font-size: 1rem; font-weight: 800; }
+  .ll .chip.off { opacity: .35; cursor: not-allowed; }
+  .ll-paleta { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; } .ll-paleta i { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #000; box-shadow: 0 0 0 1px #3a372f; }
+  .ll-precio { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; } .ll-precio div { background: #0E0E0E; border: 1px solid #2C2A24; border-radius: 14px; padding: 8px 12px; }
+  .ll-precio small { display: block; color: var(--crema-suave); text-transform: uppercase; font-weight: 800; font-size: .68rem; letter-spacing: .06em; } .ll-precio strong { font-size: 1.8rem; color: var(--dorado); }
+  .ll-in { width: 100%; font: 600 1.05rem "Outfit", sans-serif; padding: 12px 14px; background: #0E0E0E; color: #F4EFE6; border: 1px solid #2C2A24; border-radius: 14px; }
+  .ll-pasos { margin: 0; padding: 14px 16px 14px 34px; background: #171717; border: 1px solid #2C2A24; border-radius: 16px; color: var(--crema-suave); line-height: 1.5; font-size: .95rem; display: grid; gap: 6px; } .ll-pasos b { color: #F4EFE6; }
+  .ll .btn { width: 100%; }
+  .btn.ll-gris { background: transparent; color: #F4EFE6; border-color: #3a372f; font-size: .9rem; }
+  .ll-adjunta { margin: 0; padding: 12px 14px; background: var(--dorado); color: #161616; border-radius: 14px; font-weight: 600; } .ll-adjunta[hidden] { display: none; }
+  @media (max-width: 760px) { .ll-res.on { grid-template-columns: 1fr; } }
+  .foco-c { -webkit-tap-highlight-color: transparent; }
+  .pregunta-sub { font-weight: 800; font-size: 1.2rem; margin: 6px 0 12px; }
+  /* cotizador de archivos */
+  .cot-subir { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 6px 0 4px; cursor: pointer; }
+  .cot-subir input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .cot-btn { background: var(--dorado); color: #161616; font-weight: 800; text-transform: uppercase; padding: 13px 18px; border-radius: 14px; border: 1px solid #000; }
+  .cot-nombre { color: var(--crema-suave); font-weight: 600; word-break: break-all; }
+  .cot-cargando { color: var(--dorado); font-weight: 700; } .cot-err, .cot-aviso { color: #ff8a7a; font-weight: 700; margin: 6px 0; }
+  .cot-res { margin-top: 12px; display: grid; gap: 14px; }
+  .cot-res small { display: block; color: var(--crema-suave); text-transform: uppercase; font-weight: 800; font-size: .68rem; letter-spacing: .06em; margin-bottom: 2px; }
+  .cot-datos, .cot-precio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .cot-precio { grid-template-columns: 1fr 1fr; }
+  .cot-datos > div, .cot-precio > div { background: #0E0E0E; border: 1px solid #2C2A24; border-radius: 14px; padding: 10px 12px; }
+  .cot-precio strong { font-size: 1.5rem; color: var(--dorado); }
+  .cot-resist > span, .cot-piezas > span { font-weight: 800; display: block; margin-bottom: 8px; }
+  .chips-r { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { font: 700 .95rem "Outfit", sans-serif; color: #F4EFE6; background: #0E0E0E; border: 1px solid #2C2A24; border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+  .chip.on { background: var(--dorado); color: #161616; border-color: var(--dorado); }
+  .cot-paso { display: inline-flex; align-items: center; gap: 6px; }
+  .cot-paso button { width: 42px; height: 42px; border-radius: 12px; border: 1px solid #2C2A24; background: #0E0E0E; color: #F4EFE6; font-size: 1.3rem; cursor: pointer; }
+  .panel .cot-paso input { width: 80px; text-align: center; padding: 9px; }
+  @media (max-width: 640px) { .focos { grid-template-columns: 1fr; } .foco-c { min-height: 0; } }
+  @media (prefers-reduced-motion: reduce) { .llav-mini { animation: none; } }
+
+  footer { border-top: 1px solid #2C2A24; padding: 40px 22px 30px; text-align: center; color: var(--crema-suave); }
+  footer b { color: #F4EFE6; }
+  footer .links { display: flex; gap: 18px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+  footer a { font-weight: 700; color: #F4EFE6; }
+  .proto { text-align: center; padding: 0 20px 30px; font-size: .8rem; color: #6b6558; }
+
+  @media (max-width: 640px) { .opciones { grid-template-columns: 1fr; } .textos { height: 178px; } }
+  @media (prefers-reduced-motion: reduce) { .hero .sello, .hero .baja { animation: none; } .rev { opacity: 1; transform: none; transition: none; } .cap { transition: none; } }
+</style>
+</head>
+<body>
+<div class="barra" id="barra"></div>
+<header class="top" id="top">
+  <a class="logo" href="#"><span class="sello"><img class="logo-oro" alt="Logo 3G"></span><span>IMPRESIÓN 3D</span></a>
+  <a class="wa" id="wa-top" href="#">WhatsApp</a>
+</header>
+
+<section class="hero">
+  <div class="hero-in" id="heroIn">
+    <span class="sello"><img class="logo-oro" alt=""></span>
+    <h1>Lo que imaginas,<br><em>impreso en 3D</em></h1>
+    <p>Llaveros con tu logo y piezas a tu medida, hechos en Guatemala.</p>
+    <span class="baja">DESLIZA ↓</span>
+  </div>
+</section>
+
+<!-- 1. CREA TU LLAVERO -->
+<section class="pista" id="pista1">
+  <div class="escenario">
+    <div class="num-gigante" id="g1">01</div>
+    <div class="textos">
+      <div class="cap"><small>01 · CREA TU LLAVERO</small><h2>Empieza con tu logo</h2><p>Lo subes y lo convertimos en llavero.</p></div>
+      <div class="cap"><small>01 · CREA TU LLAVERO</small><h2>Lo imprimimos capa por capa</h2><p>Impresión 3D, hecho a tu medida.</p></div>
+      <div class="cap"><small>01 · CREA TU LLAVERO</small><h2>En los colores de tu marca</h2><p>De 1 a 4 colores por llavero.</p></div>
+      <div class="cap"><small>01 · CREA TU LLAVERO</small><h2>Empacado y en camino</h2><p>Envíos a toda Guate. Desde Q6 cada uno.</p></div>
+    </div>
+    <svg class="dibujo" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <clipPath id="cBuild"><rect id="cbR" x="0" y="470" width="800" height="0"/></clipPath>
+        <clipPath id="cNegro"><rect id="cnR" x="290" y="0" width="0" height="560"/></clipPath>
+        <pattern id="capas" width="10" height="10" patternUnits="userSpaceOnUse"><line x1="0" y1="5" x2="10" y2="5" stroke="#000" stroke-opacity=".25" stroke-width="1.6"/></pattern>
+      </defs>
+      <g id="impresora" opacity="0">
+        <rect x="214" y="90" width="12" height="396" rx="6" fill="var(--borde)"/>
+        <rect x="574" y="90" width="12" height="396" rx="6" fill="var(--borde)"/>
+        <rect x="230" y="470" width="340" height="16" rx="6" fill="#161616" opacity=".85"/>
+        <g id="portico"><rect x="214" y="0" width="372" height="12" rx="6" fill="#161616"/>
+          <g id="boquilla"><rect x="-16" y="12" width="32" height="14" rx="3" fill="#161616"/><polygon points="-8,26 8,26 0,42" fill="var(--dorado)"/></g></g>
+      </g>
+      <g id="kg">
+        <path id="fantasma" d="M326 170 h148 a36 36 0 0 1 36 36 v228 a36 36 0 0 1 -36 36 h-148 a36 36 0 0 1 -36 -36 v-228 a36 36 0 0 1 36 -36 z" fill="none" stroke="var(--dorado)" stroke-width="3.5"/>
+        <g clip-path="url(#cBuild)">
+          <path d="M326 170 h148 a36 36 0 0 1 36 36 v228 a36 36 0 0 1 -36 36 h-148 a36 36 0 0 1 -36 -36 v-228 a36 36 0 0 1 36 -36 z M382 215 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0 z" fill="#E8B931" fill-rule="evenodd" stroke="#141414" stroke-width="3"/>
+          <image class="logo-negro-svg" x="325" y="255" width="150" height="150"/>
+          <g clip-path="url(#cNegro)">
+            <path d="M326 170 h148 a36 36 0 0 1 36 36 v228 a36 36 0 0 1 -36 36 h-148 a36 36 0 0 1 -36 -36 v-228 a36 36 0 0 1 36 -36 z M382 215 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0 z" fill="#141414" fill-rule="evenodd"/>
+            <image class="logo-oro-svg" x="325" y="255" width="150" height="150"/>
+          </g>
+          <rect id="capasR" x="290" y="170" width="220" height="300" fill="url(#capas)"/>
+        </g>
+        <circle id="aro" cx="400" cy="166" r="26" fill="none" stroke="#161616" stroke-width="6" opacity="0"/>
+        <g id="brillo1" opacity="0"><text x="520" y="200" font-size="40" fill="var(--dorado)">✦</text><text x="250" y="260" font-size="26" fill="var(--dorado)">✦</text><text x="530" y="420" font-size="22" fill="var(--dorado)">★</text></g>
+      </g>
+      <line id="camino" x1="0" y1="518" x2="800" y2="518" stroke="#161616" stroke-width="4" stroke-dasharray="26 18" opacity="0"/>
+      <g id="camion" transform="translate(-380,442)" opacity="0">
+        <rect x="0" y="0" width="200" height="14" rx="3" fill="#161616"/>
+        <rect x="0" y="-26" width="8" height="26" fill="#161616"/><rect x="192" y="-26" width="8" height="26" fill="#161616"/>
+        <path d="M206 -22 h44 l26 30 v50 h-70 z" fill="var(--dorado)" stroke="#161616" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M222 -10 h22 l14 18 h-36 z" fill="#fff" stroke="#161616" stroke-width="3"/>
+        <rect x="0" y="14" width="276" height="46" rx="8" fill="#161616"/>
+        <g class="rueda" transform="translate(48,64)"><circle r="20" fill="#161616" stroke="var(--crema)" stroke-width="5"/><rect x="-3" y="-14" width="6" height="28" fill="var(--dorado)"/></g>
+        <g class="rueda" transform="translate(236,64)"><circle r="20" fill="#161616" stroke="var(--crema)" stroke-width="5"/><rect x="-3" y="-14" width="6" height="28" fill="var(--dorado)"/></g>
+      </g>
+      <g id="caja" opacity="0">
+        <rect x="0" y="0" width="96" height="66" rx="6" fill="#fff" stroke="#161616" stroke-width="4"/>
+        <rect x="26" y="12" width="44" height="44" rx="8" fill="#0E0E0E"/><image class="logo-oro-svg" x="29" y="15" width="38" height="38"/>
+        <g id="tapa"><rect x="-6" y="-14" width="108" height="16" rx="5" fill="var(--dorado)" stroke="#161616" stroke-width="4"/></g>
+      </g>
+    </svg>
+    <div class="puntos" id="pt1"><i></i><i></i><i></i><i></i></div>
+    <a class="btn oro cta-esc" id="cta1" href="#pregunta">Crear mi llavero →</a>
+  </div>
+</section>
+
+<!-- 2. IMPRIME TU ARCHIVO O TU IDEA -->
+<section class="pista oscuro" id="pista2">
+  <div class="escenario">
+    <div class="num-gigante" id="g2">02</div>
+    <div class="textos">
+      <div class="cap"><small>02 · IMPRIME TU ARCHIVO O TU IDEA</small><h2>¿Ya tienes el archivo?</h2><p>STL, OBJ o 3MF. Lo revisamos y lo preparamos capa por capa.</p></div>
+      <div class="cap"><small>02 · IMPRIME TU ARCHIVO O TU IDEA</small><h2>¿O solo tienes una idea?</h2><p>Una foto, un dibujo o una descripción. Nosotros la diseñamos.</p></div>
+      <div class="cap"><small>02 · IMPRIME TU ARCHIVO O TU IDEA</small><h2>Y la hacemos realidad</h2><p>Impresa en 3D, en el color que quieras.</p></div>
+      <div class="cap"><small>02 · IMPRIME TU ARCHIVO O TU IDEA</small><h2>Archivo o idea: <span style="color:var(--dorado)">la imprimimos</span></h2><p>Cuéntanos qué tienes y te decimos cómo hacerlo.</p></div>
+    </div>
+    <svg class="dibujo" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <clipPath id="cVaso"><path d="M340 470 C330 420 300 380 305 330 C310 280 350 250 360 210 L360 190 L440 190 L440 210 C450 250 490 280 495 330 C500 380 470 420 460 470 Z"/></clipPath>
+        <clipPath id="cCortes"><rect id="ccR" x="0" y="180" width="800" height="0"/></clipPath>
+        <clipPath id="cImp"><rect id="ciR" x="0" y="470" width="800" height="0"/></clipPath>
+        <pattern id="capas2" width="10" height="9" patternUnits="userSpaceOnUse"><line x1="0" y1="4.5" x2="10" y2="4.5" stroke="#000" stroke-opacity=".28" stroke-width="1.5"/></pattern>
+        <radialGradient id="luz"><stop offset="0" stop-color="#E8B931" stop-opacity=".75"/><stop offset="1" stop-color="#E8B931" stop-opacity="0"/></radialGradient>
+        <linearGradient id="oroG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B8860B"/><stop offset=".45" stop-color="#F2CB4E"/><stop offset="1" stop-color="#9C7208"/></linearGradient>
+      </defs>
+      <g id="imp2" opacity="0">
+        <rect x="244" y="110" width="12" height="376" rx="6" fill="#2C2A24"/>
+        <rect x="544" y="110" width="12" height="376" rx="6" fill="#2C2A24"/>
+        <rect x="256" y="470" width="288" height="16" rx="6" fill="#3a372f"/>
+        <g id="portico2"><rect x="244" y="0" width="312" height="12" rx="6" fill="#F4EFE6"/>
+          <g id="boq2"><rect x="-16" y="12" width="32" height="14" rx="3" fill="#F4EFE6"/><polygon points="-8,26 8,26 0,42" fill="var(--dorado)"/></g></g>
+      </g>
+      <g id="pieza">
+        <g clip-path="url(#cImp)"><path d="M340 470 C330 420 300 380 305 330 C310 280 350 250 360 210 L360 190 L440 190 L440 210 C450 250 490 280 495 330 C500 380 470 420 460 470 Z" fill="url(#oroG)"/><rect x="290" y="180" width="220" height="300" fill="url(#capas2)" clip-path="url(#cVaso)"/></g>
+      </g>
+      <path id="modelo" d="M340 470 C330 420 300 380 305 330 C310 280 350 250 360 210 L360 190 L440 190 L440 210 C450 250 490 280 495 330 C500 380 470 420 460 470 Z" fill="none" stroke="var(--dorado)" stroke-width="3" opacity="0"/>
+      <g id="cortes" clip-path="url(#cVaso)"><g clip-path="url(#cCortes)" id="lineas"></g></g>
+      <path id="boceto" d="M340 470 C330 420 300 380 305 330 C310 280 350 250 360 210 L360 190 L440 190 L440 210 C450 250 490 280 495 330 C500 380 470 420 460 470 Z" fill="none" stroke="#F4EFE6" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
+      <g id="lapiz" opacity="0"><g transform="rotate(-35)"><rect x="-6" y="-70" width="12" height="56" rx="2" fill="var(--dorado)" stroke="#0E0E0E" stroke-width="2"/><polygon points="-6,-14 6,-14 0,0" fill="#F4EFE6" stroke="#0E0E0E" stroke-width="2"/></g></g>
+      <g id="archivo" opacity="0">
+        <path d="M-60 -80 h80 l40 40 v120 h-120 z" fill="#171717" stroke="#F4EFE6" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M20 -80 v40 h40" fill="none" stroke="#F4EFE6" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="-42" y="6" width="84" height="34" rx="8" fill="var(--dorado)"/>
+        <text x="0" y="32" text-anchor="middle" font-size="24" font-weight="800" fill="#0E0E0E" font-family="Outfit, sans-serif">STL</text>
+        <path d="M-30 -38 l18 -10 l18 10 v20 l-18 10 l-18 -10 z M-30 -38 l18 10 l18 -10 M-12 -28 v20" fill="none" stroke="var(--dorado)" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+      <g id="foco" opacity="0">
+        <circle id="halo" cx="0" cy="-20" r="110" fill="url(#luz)" opacity="0"/>
+        <g id="rayos" stroke="var(--dorado)" stroke-width="5" stroke-linecap="round" opacity="0">
+          <line x1="0" y1="-100" x2="0" y2="-122"/><line x1="56" y1="-76" x2="72" y2="-92"/><line x1="-56" y1="-76" x2="-72" y2="-92"/><line x1="80" y1="-20" x2="102" y2="-20"/><line x1="-80" y1="-20" x2="-102" y2="-20"/>
+        </g>
+        <circle cx="0" cy="-20" r="52" fill="#171717" stroke="#F4EFE6" stroke-width="5"/>
+        <circle id="bombilla" cx="0" cy="-20" r="40" fill="var(--dorado)" opacity="0"/>
+        <path d="M-14 -16 q14 -22 28 0" fill="none" stroke="#0E0E0E" stroke-width="4" stroke-linecap="round"/>
+        <rect x="-24" y="30" width="48" height="14" rx="4" fill="#F4EFE6"/><rect x="-18" y="48" width="36" height="10" rx="4" fill="#F4EFE6"/>
+      </g>
+      <g id="brillo2" opacity="0"><text x="520" y="230" font-size="46" fill="var(--dorado)">✦</text><text x="250" y="300" font-size="30" fill="var(--dorado)">✦</text><text x="540" y="430" font-size="24" fill="var(--dorado)">★</text><text x="275" y="440" font-size="20" fill="var(--dorado)">✦</text></g>
+    </svg>
+    <div class="puntos" id="pt2"><i></i><i></i><i></i><i></i></div>
+    <a class="btn oro cta-esc" id="cta2" href="#pregunta">Continuar ↓</a>
+  </div>
+</section>
+
+<section class="pregunta oscuro" id="pregunta">
+  <div class="cont">
+    <div class="eti rev">ESTUDIO 3G</div>
+    <h2 class="rev d1">¿Qué quieres hacer?</h2>
+    <div class="focos">
+      <button type="button" class="foco-c rev d2" id="foco-llav" aria-expanded="false">
+        <span class="num">01</span>
+        <span class="llav-mini" aria-hidden="true"><i class="aro-m"></i><span class="placa-m"><img class="logo-oro" alt=""></span></span>
+        <b>Crea tu llavero</b><small>Sube tu logotipo, míralo en 3D y pídelo. Desde Q6.</small><em>Empezar ↓</em>
+      </button>
+      <button type="button" class="foco-c rev d3" id="foco-imp" aria-expanded="false">
+        <span class="num">02</span>
+        <span class="ico-imp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#E8B931" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 14h6M9 17h4"/></svg></span>
+        <b>Imprime tu archivo o tu idea</b><small>Tengas el diseño o solo la idea, lo imprimimos.</small><em>Empezar ↓</em>
+      </button>
+    </div>
+    <div class="sub-llav" id="sub-llav">
+      <div class="ll" id="ll">
+        <div class="ll-paso">
+          <p class="ll-h"><b>1</b>Sube tu logotipo</p>
+          <label class="ll-subir" id="ll-zona"><input id="ll-archivo" type="file" accept="image/*"><span class="ic">+</span><b>Toca para subir tu logotipo</b><small>PNG o JPG · mejor si tiene fondo liso o transparente</small></label>
+          <button type="button" class="ll-sin" id="ll-sin-logo"><span><b>¿Aún no tienes tu logotipo o no tienes la foto?</b><small>Cuéntanos tu idea y lo armamos por ti.</small></span><i>Mándanos tu idea →</i></button>
+          <p class="ll-aviso" id="ll-aviso" role="alert"></p>
+        </div>
+        <div class="ll-res" id="ll-res">
+          <div>
+            <p class="ll-h"><b>2</b>Así se vería tu llavero</p>
+            <div class="ll-visor" id="ll-visor"><div class="ll-carga" id="ll-carga" hidden>Armando tu llavero…</div><p class="ll-pista">Arrástralo para girarlo</p></div>
+            <p class="ll-vista"><b>Esto es solo una vista previa.</b> Tu llavero ya impreso no saldrá exactamente así. Si ves algo raro o que salió mal, no te preocupes: es únicamente para darte una idea.</p>
+          </div>
+          <div class="ll-col">
+            <div class="ll-caja"><p class="ll-t">¿Cuántos colores?</p><div class="ll-chips" id="ll-ncol"></div><div class="ll-paleta" id="ll-paleta"></div><p class="nota" id="ll-nota-col"></p></div>
+            <div class="ll-caja"><p class="ll-t">¿Cuántos quieres?</p><div class="ll-chips" id="ll-ncant"></div>
+              <div class="ll-precio"><div><small>Cada uno</small><strong id="ll-pu">—</strong></div><div><small>Total</small><strong id="ll-pt">—</strong></div></div>
+              <p class="nota">Precio de llaveros de 1 a 4 colores. Con más de 500, escríbenos.</p></div>
+            <div class="ll-caja"><p class="ll-t">Tu nombre</p><input class="ll-in" id="ll-nombre" type="text" placeholder="¿Cómo te llamas?" autocomplete="given-name"></div>
+            <ol class="ll-pasos"><li>Toca <b>Hacer pedido</b>: se abre WhatsApp con tu pedido ya escrito.</li><li>Cuando envíes el mensaje, <b>adjunta tu logotipo</b> con el clip <b>📎</b>.</li></ol>
+            <button class="btn ll-gris" id="ll-descargar" type="button">Descargar imagen de mi llavero (opcional)</button>
+            <button class="btn wa" id="ll-pedir" type="button">Hacer pedido</button>
+            <p class="ll-aviso" id="ll-aviso-p" role="alert"></p>
+            <p class="ll-adjunta" id="ll-adjunta" hidden><b>No olvides adjuntar tu logotipo en WhatsApp</b> (clip 📎) para que veamos tu diseño.</p>
+          </div>
+        </div>
+        <canvas id="ll-trabajo" width="420" height="420" style="position:fixed;left:-9999px;top:0"></canvas>
+      </div>
+    </div>
+    <div class="sub-imp" id="sub-imp">
+    <p class="pregunta-sub">¿Ya tienes el archivo o solo una idea?</p>
+    <div class="opciones">
+      <button type="button" class="opc" data-p="archivo" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#E8B931" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>
+        <b>Tengo el archivo</b><small>STL, OBJ o 3MF</small></button>
+      <button type="button" class="opc" data-p="idea" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#E8B931" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+        <b>Solo tengo una idea</b><small>Una foto, un dibujo o una descripción</small></button>
+    </div>
+    <div class="panel" id="p-archivo">
+      <p>Sube tu archivo y te damos un <b>precio aproximado</b> al momento. Tu archivo se queda en tu teléfono: no se sube a ningún lado.</p>
+      <label class="cot-subir"><input type="file" id="cot-f" accept=".stl,.obj,.3mf,.STL,.OBJ,.3MF"><span class="cot-btn">Elegir mi archivo</span><span class="cot-nombre" id="cot-nombre">STL, OBJ o 3MF</span></label>
+      <p class="cot-cargando" id="cot-cargando" hidden>Leyendo tu archivo…</p>
+      <p class="cot-err" id="cot-err" role="alert"></p>
+      <div class="cot-res" id="cot-res" hidden>
+        <div class="cot-datos"><div><small>Medidas</small><b id="cot-dim">—</b></div><div><small>Peso</small><b id="cot-peso">—</b></div><div><small>Tiempo</small><b id="cot-tiempo">—</b></div></div>
+        <div class="cot-resist" id="cot-resist"><span>¿Qué tan resistente?</span><div class="chips-r"><button type="button" class="chip" data-r="normal">Normal</button><button type="button" class="chip" data-r="fuerte">Fuerte</button><button type="button" class="chip" data-r="maciza">Maciza</button></div></div>
+        <div class="cot-piezas"><span>¿Cuántas piezas?</span><span class="cot-paso"><button type="button" id="cot-menos" aria-label="Menos">−</button><input id="cot-cant" type="number" min="1" max="9999" inputmode="numeric" value="1"><button type="button" id="cot-mas" aria-label="Más">+</button></span></div>
+        <div class="cot-precio"><div><small>Cada una (aprox.)</small><strong id="cot-unit">—</strong></div><div><small>Total (aprox.)</small><strong id="cot-total">—</strong></div></div>
+        <p class="cot-aviso" id="cot-aviso" role="alert"></p>
+        <p class="nota" id="cot-origen"></p>
+        <p class="nota">Tarifa: <b>Q5 por hora + Q1 por gramo</b>. El precio exacto lo confirmamos contigo.</p>
+      </div>
+      <button type="button" class="btn wa" id="enviar-archivo">Mandar mi archivo por WhatsApp</button>
+      <p class="nota">Ya en el chat, adjunta tu archivo.</p>
+    </div>
+    <div class="panel" id="p-idea">
+      <p>Cuéntanos qué quieres imprimir. Si tienes una foto o un dibujo, lo adjuntas en WhatsApp.</p>
+      <label for="nombre">Tu nombre</label>
+      <input id="nombre" type="text" placeholder="¿Cómo te llamas?" autocomplete="given-name">
+      <label for="idea">Tu idea</label>
+      <textarea id="idea" placeholder="Ej.: un soporte para mi celular con el logo de mi negocio, de unos 10 cm."></textarea>
+      <button type="button" class="btn wa" id="enviar-idea">Enviar por WhatsApp</button>
+      <p class="nota" id="aviso-idea" role="alert"></p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<footer class="oscuro">
+  <b>Estudio 3G · Impresión 3D en Guatemala</b>
+  <div class="links"><a id="wa-pie" href="#">WhatsApp 3877-5069</a><a href="https://www.instagram.com/estudio3g_gt/">Instagram @estudio3g_gt</a></div>
+</footer>
+<p class="proto">Prototipo de portada con scroll (dos focos). No es la página final.</p>
+
+<script>
+(function () {
+  var WA = "50238775069";
+  var wa = function (msg) { return "https://wa.me/" + WA + (msg ? "?text=" + encodeURIComponent(msg) : ""); };
+  document.getElementById("wa-top").href = wa("Hola 3G, quiero información.");
+  document.getElementById("wa-pie").href = wa("Hola 3G, quiero información.");
+
+  // Logo dorado (mismo método que la página actual) y una versión negra para el llavero dorado
+  (function () {
+    var im = new Image();
+    im.onload = function () {
+      function pintar(oro) {
+        var N = 256, c = document.createElement("canvas"); c.width = c.height = N;
+        var x = c.getContext("2d"); x.drawImage(im, 0, 0, N, N);
+        var d = x.getImageData(0, 0, N, N), p = d.data;
+        for (var i = 0; i < p.length; i += 4) {
+          var luz = (p[i] + p[i + 1] + p[i + 2]) / 3, k = Math.floor(i / 4 / N) / N;
+          if (oro) { p[i] = 242 - 58 * k; p[i + 1] = 203 - 69 * k; p[i + 2] = 78 - 67 * k; } else { p[i] = p[i + 1] = p[i + 2] = 20; }
+          p[i + 3] = luz > 200 ? 0 : Math.min(255, (200 - luz) * 2.2);
+        }
+        x.putImageData(d, 0, 0); return c.toDataURL("image/png");
+      }
+      var oro = pintar(true), negro = pintar(false);
+      [].forEach.call(document.querySelectorAll("img.logo-oro"), function (el) { el.src = oro; el.classList.add("listo"); });
+      [].forEach.call(document.querySelectorAll(".logo-oro-svg"), function (el) { el.setAttribute("href", oro); });
+      [].forEach.call(document.querySelectorAll(".logo-negro-svg"), function (el) { el.setAttribute("href", negro); });
+      document.getElementById("favicon").href = oro;
+    };
+    im.src = "img/logo.jpg";
+  })();
+
+  var $ = function (id) { return document.getElementById(id); };
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var seg = function (p, a, b) { return clamp((p - a) / (b - a), 0, 1); };
+  var ease = function (t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+  var back = function (t) { if (t <= 0) return 0; var c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var at = function (el, k, v) { el.setAttribute(k, v); };
+
+  function marcar(esc, k) {
+    if (esc.k === k) return; esc.k = k;
+    esc.caps.forEach(function (e, i) { e.classList.toggle("on", i === k); });
+    esc.pts.forEach(function (e, i) { e.classList.toggle("on", i === k); });
+  }
+  function gigante(el, p) {
+    el.style.transform = "translate(-50%," + (-50 - p * 40) + "%) scale(" + (1.25 - p * .35) + ")";
+    el.style.opacity = .1 * (1 - seg(p, .85, 1));
+  }
+
+  /* ---------- Escena 1: llavero ---------- */
+  var cbR = $("cbR"), cnR = $("cnR"), capasR = $("capasR"), portico = $("portico"), boquilla = $("boquilla"), impresora = $("impresora");
+  var kg = $("kg"), fantasma = $("fantasma"), aro = $("aro"), camino = $("camino"), camion = $("camion"), caja = $("caja"), tapa = $("tapa"), brillo1 = $("brillo1"), cta1 = $("cta1");
+  var ruedas = [].slice.call(document.querySelectorAll("#camion .rueda"));
+  var lenF = fantasma.getTotalLength(); fantasma.style.strokeDasharray = lenF;
+  function escena1(p) {
+    gigante($("g1"), p);
+    fantasma.style.strokeDashoffset = lenF * (1 - ease(seg(p, 0.02, 0.16)));
+    fantasma.style.opacity = 1 - seg(p, 0.55, 0.6);
+    var b = ease(seg(p, 0.18, 0.52)), altoB = b * 300;
+    at(cbR, "y", 470 - altoB); at(cbR, "height", altoB + 2);
+    at(impresora, "opacity", seg(p, 0.15, 0.2) * (1 - seg(p, 0.53, 0.58)));
+    at(portico, "transform", "translate(0," + (470 - altoB - 46) + ")");
+    at(boquilla, "transform", "translate(" + (400 + Math.sin(p * 160) * 105 * (b > 0 && b < 1 ? 1 : 0.2)) + ",0)");
+    at(capasR, "opacity", 1 - seg(p, 0.55, 0.6) * 0.85);
+    at(cnR, "width", ease(seg(p, 0.58, 0.72)) * 220);
+    at(brillo1, "opacity", Math.sin(seg(p, 0.6, 0.76) * Math.PI));
+    var enCaja = ease(seg(p, 0.76, 0.82)), cajaX = 480, sueloY = 452;
+    var tapaC = ease(seg(p, 0.82, 0.85)), camIn = ease(seg(p, 0.85, 0.9)), salto = ease(seg(p, 0.9, 0.93)), camOut = ease(seg(p, 0.93, 0.99));
+    var tx = lerp(-380, 420, camIn) + camOut * 720;
+    at(camion, "transform", "translate(" + tx + ",442)");
+    at(camion, "opacity", seg(p, 0.84, 0.86));
+    ruedas.forEach(function (r, i) { at(r, "transform", "translate(" + (i ? 236 : 48) + ",64) rotate(" + (tx * 1.6) + ")"); });
+    at(camino, "opacity", seg(p, 0.75, 0.8));
+    var s = lerp(1, 0.26, enCaja), cx = lerp(400, cajaX + 48, enCaja), cy = lerp(320, 400, enCaja);
+    var balanceo = Math.sin(p * 40) * 4 * seg(p, 0.55, 0.6) * (1 - seg(p, 0.72, 0.76));
+    at(kg, "transform", "translate(" + cx + "," + cy + ") scale(" + s + ") rotate(" + balanceo + ") translate(-400,-320)");
+    at(kg, "opacity", 1 - seg(p, 0.8, 0.83));
+    at(aro, "opacity", seg(p, 0.72, 0.76));
+    var by = lerp(sueloY, 372, salto) - Math.sin(salto * Math.PI) * 60;
+    var bx = salto < 1 ? lerp(cajaX, tx + 70, salto) : tx + 70;
+    at(caja, "transform", "translate(" + bx + "," + by + ")");
+    at(caja, "opacity", seg(p, 0.74, 0.78));
+    at(tapa, "transform", "translate(0," + (-(1 - tapaC) * 26) + ") rotate(" + (-(1 - tapaC) * 18) + " 48 -6)");
+    cta1.classList.toggle("on", p > 0.94 && E1.el.getBoundingClientRect().bottom > window.innerHeight * 0.92);
+    marcar(E1, p < 0.17 ? 0 : p < 0.56 ? 1 : p < 0.75 ? 2 : 3);
+  }
+
+  /* ---------- Escena 2: archivo o idea ---------- */
+  var lineas = $("lineas"), svgNS = "http://www.w3.org/2000/svg";
+  for (var yy = 194; yy < 470; yy += 14) { var l = document.createElementNS(svgNS, "line"); at(l, "x1", 290); at(l, "x2", 510); at(l, "y1", yy); at(l, "y2", yy); at(l, "stroke", "#E8B931"); at(l, "stroke-width", 2); lineas.appendChild(l); }
+  var archivo = $("archivo"), foco = $("foco"), halo = $("halo"), rayos = $("rayos"), bombilla = $("bombilla"), modelo = $("modelo"), boceto = $("boceto"), lapiz = $("lapiz"), ccR = $("ccR"), ciR = $("ciR"), imp2 = $("imp2"), portico2 = $("portico2"), boq2 = $("boq2"), pieza = $("pieza"), brillo2 = $("brillo2"), cortes = $("cortes"), cta2 = $("cta2");
+  var lenM = modelo.getTotalLength(), lenB = boceto.getTotalLength();
+  modelo.style.strokeDasharray = lenM; boceto.style.strokeDasharray = lenB;
+  function escena2(p) {
+    gigante($("g2"), p);
+    // archivo: cae, se hace a un lado y luego vuela a la impresora
+    var cae = back(seg(p, 0.0, 0.08)), lado = ease(seg(p, 0.09, 0.18)), vuela = ease(seg(p, 0.5, 0.56));
+    var ax = lerp(400, 160, lado), ay = lerp(-150, 310, cae), as = lerp(1, 0.75, lado);
+    ax = lerp(ax, 400, vuela); ay = lerp(ay, 130, vuela); as = lerp(as, 0.1, vuela);
+    at(archivo, "transform", "translate(" + ax + "," + ay + ") scale(" + as + ") rotate(" + (lado * -8 + vuela * 90) + ")");
+    at(archivo, "opacity", seg(p, 0, 0.03) * (1 - seg(p, 0.54, 0.56)));
+    // el modelo 3D se dibuja y se corta en capas
+    var dm = ease(seg(p, 0.1, 0.2));
+    modelo.style.strokeDashoffset = lenM * (1 - dm);
+    at(modelo, "opacity", (dm > 0 ? 1 : 0) * (1 - seg(p, 0.33, 0.38) * 0.75));
+    at(ccR, "height", ease(seg(p, 0.2, 0.29)) * 300);
+    at(cortes, "opacity", 1 - seg(p, 0.33, 0.37));
+    // idea: el foco aparece, se enciende y un lápiz la dibuja
+    var pop = back(seg(p, 0.3, 0.36)), enc = seg(p, 0.36, 0.42), vuelaF = ease(seg(p, 0.5, 0.56));
+    var fx = lerp(640, 400, vuelaF), fy = lerp(310, 130, vuelaF), fs = lerp(Math.max(pop, 0.001) * 0.85, 0.1, vuelaF);
+    at(foco, "transform", "translate(" + fx + "," + fy + ") scale(" + fs + ")");
+    at(foco, "opacity", (pop > 0 ? 1 : 0) * (1 - seg(p, 0.54, 0.56)));
+    at(bombilla, "opacity", enc); at(halo, "opacity", enc * (0.7 + 0.3 * Math.sin(p * 120))); at(rayos, "opacity", enc);
+    var trazo = ease(seg(p, 0.38, 0.49));
+    boceto.style.strokeDashoffset = lenB * (1 - trazo);
+    at(boceto, "opacity", (trazo > 0 ? 1 : 0) * (1 - seg(p, 0.5, 0.56) * 0.75));
+    var pt = boceto.getPointAtLength(lenB * trazo);
+    at(lapiz, "transform", "translate(" + pt.x + "," + pt.y + ")");
+    at(lapiz, "opacity", (trazo > 0 && trazo < 1 ? 1 : 0));
+    // impresión de la pieza
+    at(imp2, "opacity", seg(p, 0.5, 0.55) * (1 - seg(p, 0.86, 0.9)));
+    var im = ease(seg(p, 0.56, 0.86)), h = im * 282;
+    at(ciR, "y", 470 - h); at(ciR, "height", h + 2);
+    at(portico2, "transform", "translate(0," + (470 - h - 46) + ")");
+    at(boq2, "transform", "translate(" + (400 + Math.sin(p * 170) * 80 * (im > 0 && im < 1 ? 1 : 0.15)) + ",0)");
+    // final: la pieza brilla y sube
+    var fin = ease(seg(p, 0.88, 0.95));
+    at(pieza, "transform", "translate(400,330) scale(" + (1 + fin * 0.08) + ") translate(-400," + (-330 - fin * 14) + ")");
+    at(brillo2, "opacity", fin * (0.75 + 0.25 * Math.sin(p * 90)));
+    cta2.classList.toggle("on", p > 0.93 && E2.el.getBoundingClientRect().bottom > window.innerHeight * 0.92);
+    marcar(E2, p < 0.29 ? 0 : p < 0.5 ? 1 : p < 0.88 ? 2 : 3);
+  }
+
+  var E1 = { el: $("pista1"), f: escena1, o: 0, a: 0, k: -1, caps: [].slice.call(document.querySelectorAll("#pista1 .cap")), pts: [].slice.call($("pt1").children) };
+  var E2 = { el: $("pista2"), f: escena2, o: 0, a: 0, k: -1, caps: [].slice.call(document.querySelectorAll("#pista2 .cap")), pts: [].slice.call($("pt2").children) };
+  var escenas = [E1, E2];
+  var heroIn = $("heroIn"), barra = $("barra"), top = $("top");
+  var suave = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  var corriendo = false;
+  function leer() {
+    var vh = window.innerHeight;
+    escenas.forEach(function (s) { var r = s.el.getBoundingClientRect(); s.o = clamp(-r.top / (r.height - vh), 0, 1); });
+    var t = clamp(window.scrollY / vh, 0, 1);
+    heroIn.style.transform = "translateY(" + (t * 120) + "px) scale(" + (1 - t * .18) + ")";
+    heroIn.style.opacity = 1 - t * 1.2;
+    var r2 = E2.el.getBoundingClientRect(), n = clamp((vh - r2.top) / (vh * 0.8), 0, 1);
+    var mix = function (a, b) { return Math.round(lerp(a, b, n)); };
+    document.body.style.background = "rgb(" + mix(246, 14) + "," + mix(242, 14) + "," + mix(234, 14) + ")";
+    top.classList.toggle("osc", n > 0.5);
+    var doc = document.documentElement;
+    barra.style.width = (window.scrollY / (doc.scrollHeight - vh) * 100) + "%";
+    if (!corriendo) { corriendo = true; requestAnimationFrame(paso); }
+  }
+  function paso() {
+    var mueve = false;
+    escenas.forEach(function (s) {
+      s.a = suave ? s.a + (s.o - s.a) * 0.14 : s.o;
+      if (Math.abs(s.o - s.a) < 0.0004) s.a = s.o; else mueve = true;
+      s.f(s.a);
+    });
+    escenas.forEach(function (s) {
+      var cta = s.el.querySelector(".cta-esc");
+      if (s.a > 0.93 && s.el.getBoundingClientRect().bottom <= window.innerHeight * 0.92) cta.classList.remove("on");
+    });
+    if (mueve) requestAnimationFrame(paso); else corriendo = false;
+  }
+  window.addEventListener("scroll", leer, { passive: true });
+  window.addEventListener("resize", leer);
+  leer(); escenas.forEach(function (s) { s.a = s.o; s.f(s.a); });
+
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } }); }, { threshold: .2 }) : null;
+  [].forEach.call(document.querySelectorAll(".rev"), function (el) { io ? io.observe(el) : el.classList.add("vis"); });
+
+  var opcs = [].slice.call(document.querySelectorAll(".opc"));
+  opcs.forEach(function (o) {
+    o.addEventListener("click", function () {
+      opcs.forEach(function (x) { x.setAttribute("aria-pressed", x === o ? "true" : "false"); });
+      $("p-archivo").classList.toggle("on", o.dataset.p === "archivo");
+      $("p-idea").classList.toggle("on", o.dataset.p === "idea");
+    });
+  });
+  // Las dos opciones se abren abajo, en la misma página (solo una a la vez)
+  var focoImp = $("foco-imp"), subImp = $("sub-imp"), focoLlav = $("foco-llav"), subLlav = $("sub-llav");
+  var ir = function (el) { setTimeout(function () { el.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "start" }); }, 60); };
+  function mostrar(cual) {
+    subLlav.classList.toggle("on", cual === "llav"); focoLlav.setAttribute("aria-expanded", cual === "llav" ? "true" : "false");
+    subImp.classList.toggle("on", cual === "imp"); focoImp.setAttribute("aria-expanded", cual === "imp" ? "true" : "false");
+  }
+  focoLlav.addEventListener("click", function () { var abre = !subLlav.classList.contains("on"); mostrar(abre ? "llav" : ""); if (abre) ir(subLlav); });
+  focoImp.addEventListener("click", function () { var abre = !subImp.classList.contains("on"); mostrar(abre ? "imp" : ""); if (abre) ir(subImp); });
+  // el botón de la escena del llavero abre la opción aquí abajo
+  $("cta1").addEventListener("click", function (e) { e.preventDefault(); mostrar("llav"); ir(subLlav); });
+  // "¿Aún no tienes tu logotipo?" (desde Crea tu llavero) abre "Tengo una idea"
+  window.abrirIdea = function () {
+    mostrar("imp");
+    var b = document.querySelector('.opc[data-p="idea"]'); if (b) b.click();
+    ir($("p-idea")); setTimeout(function () { $("idea").focus({ preventScroll: true }); }, 700);
+  };
+  if (location.hash === "#idea") setTimeout(window.abrirIdea, 300);
+  $("ll-sin-logo").addEventListener("click", function () { window.abrirIdea(); });
+  $("enviar-archivo").addEventListener("click", function () {
+    var c = window.__cotArchivo;
+    location.href = wa("Hola 3G, quiero imprimir un archivo en 3D." + (c ? "\nCotización de la página: " + c : "") + "\n(Te adjunto el archivo.)");
+  });
+  $("enviar-idea").addEventListener("click", function () {
+    var n = $("nombre").value.trim(), t = $("idea").value.trim(), av = $("aviso-idea");
+    if (!t) { av.textContent = "Cuéntanos tu idea para poder ayudarte."; return; }
+    av.textContent = "";
+    location.href = wa("Hola 3G" + (n ? ", soy " + n : "") + ". Tengo una idea para imprimir en 3D:\n" + t + "\n(Te adjunto una foto o dibujo si lo tengo.)");
+  });
+})();
+</script>
+<!-- Crea tu llavero (misma lógica que la página actual) -->
+<script>
+(function () {
+  var WA = "50238775069";
+  var PR = [[13, 11, 8, 6], [15, 13, 9, 7], [20, 15, 10, 8], [22, 17, 12, 10]];
+  var tramo = function (n) { return n <= 14 ? 0 : n <= 49 ? 1 : n < 100 ? 2 : 3; };
+  var $ = function (s) { return document.querySelector(s); };
+  var S = 420;                       // tamaño de trabajo (px)
+  var estado = { img: null, k: 2, cant: 50, modelo: null };
+
+  // ---------- 1) de la imagen a las capas de color ----------
+  function aGrid(img) {
+    var c = $("#ll-trabajo"), x = c.getContext("2d"); x.clearRect(0, 0, S, S);
+    var r = Math.min((S - 24) / img.width, (S - 24) / img.height), w = img.width * r, h = img.height * r;
+    x.drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
+    estado.rect = [Math.ceil((S - w) / 2) + 1, Math.ceil((S - h) / 2) + 1, Math.floor((S + w) / 2) - 1, Math.floor((S + h) / 2) - 1];
+    return x.getImageData(0, 0, S, S);
+  }
+  function mascara(d) {
+    var p = d.data, n = S * S, m = new Uint8Array(n), transp = 0, i;
+    estado.foto = false;
+    var R = estado.rect, area = Math.max(1, (R[2] - R[0]) * (R[3] - R[1])), ty, tx;
+    for (ty = R[1]; ty < R[3]; ty++) for (tx = R[0]; tx < R[2]; tx++) if (p[(ty * S + tx) * 4 + 3] < 200) transp++;
+    var conAlfa = transp > area * 0.03 && transp < area * 0.97;       // PNG con transparencia
+    estado.bg = null;
+    if (conAlfa) { for (i = 0; i < n; i++) m[i] = p[i * 4 + 3] > 60 ? 1 : 0; return m; }
+    // fondo = color más común del borde
+    var cuenta = {}, best = "", bc = 0, k;
+    var borde = function (px) { var o = px * 4, key = (p[o] >> 4) + "," + (p[o + 1] >> 4) + "," + (p[o + 2] >> 4); cuenta[key] = (cuenta[key] || 0) + 1; };
+    for (i = R[0]; i < R[2]; i++) { borde(R[1] * S + i); borde((R[3] - 1) * S + i); } for (i = R[1]; i < R[3]; i++) { borde(i * S + R[0]); borde(i * S + R[2] - 1); }
+    for (k in cuenta) if (cuenta[k] > bc) { bc = cuenta[k]; best = k; }
+    var b = best.split(",").map(function (v) { return v * 16 + 8; });
+    (function () { var sr = 0, sg = 0, sb = 0, sn = 0; var acum = function (px) { var o = px * 4; if (((p[o] >> 4) + "," + (p[o + 1] >> 4) + "," + (p[o + 2] >> 4)) === best) { sr += p[o]; sg += p[o + 1]; sb += p[o + 2]; sn++; } };
+      for (var a = R[0]; a < R[2]; a++) { acum(R[1] * S + a); acum((R[3] - 1) * S + a); } for (var c2 = R[1]; c2 < R[3]; c2++) { acum(c2 * S + R[0]); acum(c2 * S + R[2] - 1); }
+      if (sn) b = [Math.round(sr / sn), Math.round(sg / sn), Math.round(sb / sn)]; estado.bg = b.slice(); })();
+    for (i = 0; i < n; i++) { var o = i * 4; var dd = Math.max(Math.abs(p[o] - b[0]), Math.abs(p[o + 1] - b[1]), Math.abs(p[o + 2] - b[2])); m[i] = p[o + 3] > 60 && dd > 62 ? 1 : 0; }
+    for (i = 0; i < n; i++) { var qx = i % S, qy = (i / S) | 0; if (qx < R[0] || qx >= R[2] || qy < R[1] || qy >= R[3]) m[i] = 0; }
+    var cub = 0; for (i = 0; i < n; i++) cub += m[i];
+    if (cub > area * 0.7) { // foto a pantalla completa: usar placa redondeada
+      for (i = 0; i < n; i++) m[i] = 0;
+      var a = 14, rad = 46; for (var yy = a; yy < S - a; yy++) for (var xx = a; xx < S - a; xx++) { var ex = Math.max(a + rad - xx, 0, xx - (S - a - rad)), ey = Math.max(a + rad - yy, 0, yy - (S - a - rad)); if (ex * ex + ey * ey <= rad * rad) m[yy * S + xx] = 1; }
+      estado.foto = true;
+    } else estado.foto = false;
+    return m;
+  }
+  function paleta(d, m, k) {
+    var p = d.data, cubos = {}, i, key, total = 0;
+    var borde = function (q) { var o = q * 4, a = [-1, 1, -S, S]; for (var z = 0; z < 4; z++) { var q2 = q + a[z]; if (q2 < 0 || q2 >= S * S) continue; var o2 = q2 * 4; if (Math.max(Math.abs(p[o] - p[o2]), Math.abs(p[o + 1] - p[o2 + 1]), Math.abs(p[o + 2] - p[o2 + 2])) > 50) return true; } return false; };
+    for (i = 0; i < S * S; i++) if (m[i] && !borde(i)) { var o = i * 4; key = (p[o] >> 4) + "," + (p[o + 1] >> 4) + "," + (p[o + 2] >> 4); var c = cubos[key] || (cubos[key] = [0, 0, 0, 0]); c[0]++; c[1] += p[o]; c[2] += p[o + 1]; c[3] += p[o + 2]; total++; }
+    var lista = Object.keys(cubos).map(function (q) { var c = cubos[q]; return { n: c[0], rgb: [c[1] / c[0], c[2] / c[0], c[3] / c[0]] }; }).sort(function (a, b) { return b.n - a.n; });
+    var dist = function (a, b) { return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]); };
+    var escalones = [[110, 0.04], [80, 0.025]], elegidos = [];
+    for (var e = 0; e < escalones.length && elegidos.length < k; e++) {
+      elegidos = [];
+      lista.forEach(function (c) { if (elegidos.length < k && c.n > total * escalones[e][1] && elegidos.every(function (q) { return dist(q.rgb, c.rgb) > escalones[e][0]; })) elegidos.push({ n: c.n, rgb: c.rgb.slice() }); });
+    }
+    if (!elegidos.length && lista.length) elegidos.push({ n: lista[0].n, rgb: lista[0].rgb.slice() });
+    return elegidos.map(function (q) { return q.rgb.map(Math.round); });
+  }
+  function etiquetas(d, m, pal) {
+    var p = d.data, L = new Int8Array(S * S).fill(-1), i;
+    for (i = 0; i < S * S; i++) if (m[i]) { var o = i * 4, bi = 0, bd = 1e9; for (var j = 0; j < pal.length; j++) { var dd = Math.abs(p[o] - pal[j][0]) + Math.abs(p[o + 1] - pal[j][1]) + Math.abs(p[o + 2] - pal[j][2]); if (dd < bd) { bd = dd; bi = j; } } L[i] = bi; }
+    // filtro de mayoría 3×3 para limpiar el borde
+    var L2 = new Int8Array(L);
+    for (var y = 1; y < S - 1; y++) for (var x = 1; x < S - 1; x++) { var q = y * S + x; if (L[q] < 0) continue; var c = {}, mx = 0, mv = L[q]; for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var v = L[q + dy * S + dx]; if (v < 0) continue; c[v] = (c[v] || 0) + 1; if (c[v] > mx) { mx = c[v]; mv = v; } } L2[q] = mv; }
+    return L2;
+  }
+  function dilatar(m, r) {
+    var o = new Uint8Array(S * S), offs = [], i, dx, dy;
+    for (dy = -r; dy <= r; dy++) for (dx = -r; dx <= r; dx++) if (dx * dx + dy * dy <= r * r) offs.push([dx, dy]);
+    for (var y = 0; y < S; y++) for (var x = 0; x < S; x++) if (m[y * S + x]) for (i = 0; i < offs.length; i++) { var xx = x + offs[i][0], yy = y + offs[i][1]; if (xx >= 0 && yy >= 0 && xx < S && yy < S) o[yy * S + xx] = 1; }
+    return o;
+  }
+  // ---------- 2) contornos (con huecos) ----------
+  function trazar(bin) {
+    var W = S + 2, g = new Uint8Array(W * W), i, j;
+    for (j = 0; j < S; j++) for (i = 0; i < S; i++) g[(j + 1) * W + i + 1] = bin[j * S + i] ? 1 : 0;
+    var sal = {}; var add = function (ax, ay, bx, by) { var k = ax + "," + ay; (sal[k] || (sal[k] = [])).push([bx, by]); };
+    for (j = 1; j <= S; j++) for (i = 1; i <= S; i++) { if (!g[j * W + i]) continue;
+      if (!g[(j - 1) * W + i]) add(i, j, i + 1, j); if (!g[j * W + i + 1]) add(i + 1, j, i + 1, j + 1);
+      if (!g[(j + 1) * W + i]) add(i + 1, j + 1, i, j + 1); if (!g[j * W + i - 1]) add(i, j + 1, i, j); }
+    var lazos = [], claves = Object.keys(sal);
+    claves.forEach(function (k0) { var v0 = sal[k0]; while (v0.length) { var s = k0.split(",").map(Number), pts = [[s[0], s[1]]], cur = v0.shift(), prev = [s[0], s[1]];
+      while (!(cur[0] === s[0] && cur[1] === s[1])) { pts.push(cur); var lista = sal[cur[0] + "," + cur[1]]; if (!lista || !lista.length) break; var idx = 0;
+        if (lista.length > 1) { var dx = cur[0] - prev[0], dy = cur[1] - prev[1], best = -1e9; lista.forEach(function (o, n) { var cr = dx * (o[1] - cur[1]) - dy * (o[0] - cur[0]); if (cr > best) { best = cr; idx = n; } }); }
+        prev = cur; cur = lista.splice(idx, 1)[0]; }
+      if (pts.length > 6) lazos.push(pts); } });
+    return lazos;
+  }
+  function area(p) { var s = 0; for (var i = 0; i < p.length; i++) { var a = p[i], b = p[(i + 1) % p.length]; s += a[0] * b[1] - b[0] * a[1]; } return s / 2; }
+  function rdp(p, e) { if (p.length < 3) return p; var a = p[0], b = p[p.length - 1], m = 0, im = 0, dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    for (var i = 1; i < p.length - 1; i++) { var d = Math.abs(dy * p[i][0] - dx * p[i][1] + b[0] * a[1] - b[1] * a[0]) / L; if (d > m) { m = d; im = i; } }
+    if (m > e) { var l = rdp(p.slice(0, im + 1), e), r = rdp(p.slice(im), e); return l.slice(0, -1).concat(r); } return [a, b]; }
+  function simp(p, e) { var far = 0, md = 0; for (var i = 1; i < p.length; i++) { var d = Math.hypot(p[i][0] - p[0][0], p[i][1] - p[0][1]); if (d > md) { md = d; far = i; } }
+    var q = p.slice(far).concat(p.slice(0, far)), h = Math.floor(q.length / 2), a = rdp(q.slice(0, h + 1), e), b = rdp(q.slice(h).concat([q[0]]), e); return a.slice(0, -1).concat(b.slice(0, -1)); }
+  function dentro(pt, v) { var c = false; for (var i = 0, j = v.length - 1; i < v.length; j = i++) { if (((v[i][1] > pt[1]) !== (v[j][1] > pt[1])) && (pt[0] < (v[j][0] - v[i][0]) * (pt[1] - v[i][1]) / (v[j][1] - v[i][1]) + v[i][0])) c = !c; } return c; }
+  function formas(bin, esc, cx, cy, minArea) {
+    var lazos = trazar(bin).map(function (l) { return simp(l, 1.1); }).filter(function (l) { return l.length >= 3 && Math.abs(area(l)) > minArea; });
+    lazos.forEach(function (l) { l.a = Math.abs(area(l)); });
+    lazos.sort(function (a, b) { return b.a - a.a; });
+    lazos.forEach(function (l, i) { l.cont = []; for (var j = 0; j < i; j++) if (dentro(l[0], lazos[j])) l.cont.push(j); l.prof = l.cont.length; });
+    var pasa = function (l) { return l.map(function (p) { return new THREE.Vector2((p[0] - cx) * esc, (cy - p[1]) * esc); }); };
+    var res = [], mapa = {};
+    lazos.forEach(function (l, i) { if (l.prof % 2 === 0) { var s = new THREE.Shape(pasa(l)); s.holes = []; mapa[i] = s; res.push(s); } });
+    lazos.forEach(function (l) { if (l.prof % 2 === 1) { var padre = l.cont[l.cont.length - 1]; if (mapa[padre]) mapa[padre].holes.push(new THREE.Path(pasa(l))); } });
+    return res;
+  }
+
+  // ---------- 3) modelo 3D ----------
+  var renderer, escena, camara, grupo, rx = -0.2, ry = 0.5, auto = true, listo3d = false, ultimo = 0;
+  function iniciar3D() {
+    var cont = $("#ll-visor"); renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: false });
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); cont.insertBefore(renderer.domElement, cont.firstChild);
+    escena = new THREE.Scene(); camara = new THREE.PerspectiveCamera(32, 1, 0.1, 50); camara.position.set(0, 0, 7.2);
+    escena.add(new THREE.HemisphereLight(0xffffff, 0x444455, 0.85)); var d1 = new THREE.DirectionalLight(0xffffff, 0.9); d1.position.set(3, 4, 6); escena.add(d1);
+    var d2 = new THREE.DirectionalLight(0xffd9a0, 0.35); d2.position.set(-4, -2, 3); escena.add(d2);
+    grupo = new THREE.Group(); escena.add(grupo);
+    var ajusta = function () { var w = cont.clientWidth; renderer.setSize(w, w, false); camara.aspect = 1; camara.updateProjectionMatrix(); }; ajusta(); addEventListener("resize", ajusta);
+    var arr = false, px = 0, py = 0;
+    cont.addEventListener("pointerdown", function (e) { arr = true; auto = false; px = e.clientX; py = e.clientY; try { cont.setPointerCapture(e.pointerId); } catch (x) {} });
+    cont.addEventListener("pointermove", function (e) { if (!arr) return; ry += (e.clientX - px) * 0.012; rx = Math.max(-0.9, Math.min(0.9, rx + (e.clientY - py) * 0.008)); px = e.clientX; py = e.clientY; });
+    var fin = function () { arr = false; clearTimeout(fin.t); fin.t = setTimeout(function () { auto = true; }, 2500); }; cont.addEventListener("pointerup", fin); cont.addEventListener("pointercancel", fin);
+    listo3d = true;
+    (function bucle(t) { requestAnimationFrame(bucle); if (!grupo) return; if (auto) ry += 0.008; grupo.rotation.y = ry; grupo.rotation.x = rx + Math.sin(t / 1400) * 0.05; renderer.render(escena, camara); })(0);
+  }
+  var matMetal;
+  function construir() {
+    var d = estado.datos, m = estado.mascara, k = estado.k, i, j;
+    while (grupo.children.length) { var h = grupo.children.pop(); if (h.geometry) h.geometry.dispose(); }
+    var lum = function (c) { return 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]; };
+    var logoPal = paleta(d, m, Math.max(1, k - 1)); if (!logoPal.length) logoPal = [[40, 40, 44]];
+    var placa;
+    if (k === 1) placa = logoPal[0];
+    else if (estado.bg) placa = estado.bg;
+    else { var prom = logoPal.reduce(function (t, c) { return t + lum(c); }, 0) / logoPal.length; placa = prom > 150 ? [30, 30, 34] : [244, 242, 236]; }
+    estado.pal = k === 1 ? [placa] : [placa].concat(logoPal);
+    var L = etiquetas(d, m, logoPal);
+    var x0 = S, x1 = 0, y0 = S, y1 = 0;
+    for (j = 0; j < S; j++) for (i = 0; i < S; i++) if (m[j * S + i]) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; }
+    if (x1 <= x0) return false;
+    var borde = Math.round(Math.max(x1 - x0, y1 - y0) * 0.045) + 3, base = dilatar(m, borde);
+    var ancho = (x1 - x0) + borde * 2, alto = (y1 - y0) + borde * 2, esc = 2.3 / Math.max(ancho, alto, 1), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    var hex = function (c) { return (c[0] << 16) | (c[1] << 8) | c[2]; };
+    var prof = 0.14, alza = 0.05, tope = prof / 2 + 0.017; estado.piezas = [];
+    var matPlaca = new THREE.MeshStandardMaterial({ color: hex(placa), roughness: 0.55, metalness: 0.02 });
+    var fb = formas(base, esc, cx, cy, 30);
+    if (fb.length) { var g0 = new THREE.ExtrudeGeometry(fb, { depth: prof, bevelEnabled: true, bevelThickness: 0.018, bevelSize: 0.014, bevelSegments: 2, curveSegments: 4 }); g0.translate(0, 0, -prof / 2); var mp = new THREE.Mesh(g0, matPlaca); grupo.add(mp); estado.piezas.push({ color: placa, mesh: mp }); }
+    // el dibujo va solo por delante (una cara)
+    logoPal.forEach(function (c, q) {
+      var b = new Uint8Array(S * S), cuenta = 0; for (var n = 0; n < S * S; n++) if (L[n] === q) { b[n] = 1; cuenta++; }
+      if (cuenta < 20) return; var fs = formas(b, esc, cx, cy, 14); if (!fs.length) return;
+      var g = new THREE.ExtrudeGeometry(fs, { depth: alza, bevelEnabled: false, curveSegments: 4 }); g.translate(0, 0, tope);
+      var ml = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: hex(c), roughness: 0.5, metalness: 0.02 })); grupo.add(ml); estado.piezas.push({ color: c, mesh: ml });
+    });
+    // orejeta y argollas
+    var sup = null; for (j = 0; j < S && sup === null; j++) { var sx = 0, sn = 0; for (i = 0; i < S; i++) if (base[j * S + i]) { sx += i; sn++; } if (sn > 3) sup = [sx / sn, j]; }
+    var rO = 0.2, tx = (sup[0] - cx) * esc, ty = (cy - sup[1]) * esc + rO * 0.55;
+    var forma = new THREE.Shape(); forma.absarc(0, 0, rO, 0, Math.PI * 2, false); var hu = new THREE.Path(); hu.absarc(0, 0, rO * 0.45, 0, Math.PI * 2, true); forma.holes.push(hu);
+    var go = new THREE.ExtrudeGeometry(forma, { depth: prof, bevelEnabled: false, curveSegments: 24 }); go.translate(tx, ty, -prof / 2); var mo = new THREE.Mesh(go, matPlaca); grupo.add(mo); estado.piezas.push({ color: placa, mesh: mo });
+    matMetal = matMetal || new THREE.MeshStandardMaterial({ color: 0xd8dadf, roughness: 0.25, metalness: 0.85 });
+    var aro = new THREE.Mesh(new THREE.TorusGeometry(rO * 0.62, 0.028, 12, 40), matMetal); aro.position.set(tx, ty + 0.02, 0); aro.rotation.y = Math.PI / 2.4; grupo.add(aro);
+    var llavero = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.032, 12, 48), matMetal); llavero.position.set(tx, ty + rO * 0.62 + 0.26, 0); grupo.add(llavero);
+    var caja = new THREE.Box3().setFromObject(grupo), c3 = caja.getCenter(new THREE.Vector3()); grupo.children.forEach(function (o) { o.position.x -= c3.x; o.position.y -= c3.y; });
+    var tam = caja.getSize(new THREE.Vector3()); camara.position.z = Math.max(6.2, Math.max(tam.x, tam.y) * 2.35);
+    return true;
+  }
+
+  // ---------- 4) interfaz ----------
+  function pintarControles() {
+    var ncol = $("#ll-ncol"); ncol.innerHTML = "";
+    [1, 2, 3, 4].forEach(function (k) {
+      var b = document.createElement("button"); b.type = "button"; var off = k > estado.maxK;
+      b.className = "chip" + (k === estado.k ? " on" : "") + (off ? " off" : ""); b.textContent = k + (k === 1 ? " color" : " colores");
+      if (off) b.title = "Tu imagen tiene " + estado.maxK + (estado.maxK === 1 ? " color" : " colores"); else b.addEventListener("click", function () { estado.k = k; rehacer(); });
+      ncol.appendChild(b); });
+    var nc = $("#ll-ncant"); nc.innerHTML = "";
+    [10, 25, 50, 100, 250].forEach(function (n) { var b = document.createElement("button"); b.type = "button"; b.className = "chip" + (n === estado.cant ? " on" : ""); b.textContent = n; b.addEventListener("click", function () { estado.cant = n; pintarControles(); pintarPrecio(); }); nc.appendChild(b); });
+    pintarPrecio();
+  }
+  function pintarPrecio() {
+    var k = Math.max(1, Math.min(4, (estado.pal || []).length || estado.k)), pu = PR[k - 1][tramo(estado.cant)];
+    $("#ll-pu").textContent = "Q" + pu; $("#ll-pt").textContent = "Q" + pu * estado.cant;
+    var pal = $("#ll-paleta"); pal.innerHTML = ""; (estado.pal || []).forEach(function (c) { var i = document.createElement("i"); i.style.background = "rgb(" + c.join(",") + ")"; pal.appendChild(i); });
+    var t = estado.foto ? "Detectamos una foto: se imprime como placa redondeada. Para mejor resultado, usa un logo con fondo liso. " : "";
+    t += "Tu llavero se imprime en " + k + (k === 1 ? " color" : " colores") + ".";
+    if (estado.maxK < 4) t += " Tu imagen tiene " + estado.maxK + (estado.maxK === 1 ? " color" : " colores") + ", por eso no hay más opciones.";
+    $("#ll-nota-col").textContent = t;
+  }
+  function rehacer() {
+    $("#ll-carga").hidden = false;
+    setTimeout(function () { var ok = false; try { ok = construir(); } catch (e) { console.error(e); } $("#ll-carga").hidden = true; if (!ok) { $("#ll-aviso").textContent = "No pudimos leer tu imagen. Prueba con un logo con fondo liso o transparente."; $("#ll-res").classList.remove("on"); return; } $("#ll-aviso").textContent = ""; pintarControles(); estado.descargada = false; }, 30);
+  }
+  function usar(img) {
+    estado.img = img; estado.datos = aGrid(img); estado.mascara = mascara(estado.datos);
+    estado.maxK = Math.max(1, Math.min(4, paleta(estado.datos, estado.mascara, 3).length + 1)); estado.k = Math.min(2, estado.maxK);
+    $("#ll-res").classList.add("on"); if (!listo3d) iniciar3D(); pintarControles(); rehacer();
+    setTimeout(function () { $("#ll-res").scrollIntoView({ behavior: "smooth", block: "start" }); }, 80);
+  }
+  function desdeURL(url) { var im = new Image(); im.crossOrigin = "anonymous"; im.onload = function () { conTres(function () { usar(im); }); }; im.onerror = function () { $("#ll-aviso").textContent = "No pudimos abrir esa imagen."; }; im.src = url; }
+  $("#ll-archivo").addEventListener("change", function () { var f = this.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { desdeURL(r.result); }; r.readAsDataURL(f); });
+  var zona = $("#ll-zona"); ["dragover", "dragenter"].forEach(function (ev) { zona.addEventListener(ev, function (e) { e.preventDefault(); zona.classList.add("sobre"); }); });
+  ["dragleave", "drop"].forEach(function (ev) { zona.addEventListener(ev, function (e) { e.preventDefault(); zona.classList.remove("sobre"); }); });
+  zona.addEventListener("drop", function (e) { var f = e.dataTransfer.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { desdeURL(r.result); }; r.readAsDataURL(f); });
+  // ---------- 5) imagen para descargar y pedido ----------
+  function imagenFinal() {
+    var N = 1080, c = document.createElement("canvas"); c.width = c.height = N; var x = c.getContext("2d");
+    var g = x.createRadialGradient(N / 2, N * 0.42, 40, N / 2, N * 0.45, N * 0.8); g.addColorStop(0, "#5a5a64"); g.addColorStop(1, "#1b1b21"); x.fillStyle = g; x.fillRect(0, 0, N, N);
+    var w0 = renderer.domElement.width, h0 = renderer.domElement.height, cw = $("#ll-visor").clientWidth;
+    var gy = grupo.rotation.y, gx = grupo.rotation.x; grupo.rotation.set(-0.1, 0.42, 0); renderer.setPixelRatio(1); renderer.setSize(900, 900, false); renderer.render(escena, camara);
+    x.drawImage(renderer.domElement, 90, 40, 900, 900);
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(cw, cw, false); grupo.rotation.set(gx, gy, 0);
+    x.fillStyle = "#FFC21A"; x.fillRect(0, N - 120, N, 120); x.fillStyle = "#161616"; x.font = "800 40px Outfit, sans-serif"; x.textAlign = "center";
+    x.fillText("Así se vería tu llavero · " + (estado.pal || []).length + ((estado.pal || []).length === 1 ? " color" : " colores"), N / 2, N - 68);
+    x.font = "700 28px Outfit, sans-serif"; x.fillText("3G Impresión 3D · WhatsApp +502 3877-5069", N / 2, N - 28);
+    return c;
+  }
+  $("#ll-descargar").addEventListener("click", function () {
+    bajarImagen();
+  });
+  // ---------- 6) hacer pedido: se abre WhatsApp y el cliente adjunta la imagen ----------
+  function bajarImagen() {
+    var c = imagenFinal(), a = document.createElement("a"); a.download = "mi-llavero-3g.png"; a.href = c.toDataURL("image/png"); document.body.appendChild(a); a.click(); a.remove(); estado.descargada = true;
+  }
+  $("#ll-pedir").addEventListener("click", function () {
+    var nombre = $("#ll-nombre").value.trim(), av = $("#ll-aviso-p"); av.textContent = "";
+    if (!nombre) { av.textContent = "Escribe tu nombre para hacer el pedido."; $("#ll-nombre").focus(); return; }
+    var k = Math.max(1, Math.min(4, (estado.pal || []).length || estado.k)), pu = PR[k - 1][tramo(estado.cant)], total = pu * estado.cant;
+    var m = "Hola, soy " + nombre + ". Quiero hacer este pedido (lo armé en Crea tu llavero):\nColores: " + k + "\nCantidad: " + estado.cant + " (Q" + pu + " c/u = Q" + total + ")\nAhorita te adjunto la imagen de mi logo.";
+    $("#ll-adjunta").hidden = false;
+    setTimeout(function () { location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m); }, 300);
+  });
+
+  // three.js se carga solo cuando el cliente sube su logotipo
+  function conTres(fn) { if (window.THREE) return fn(); $("#ll-carga").hidden = false; var s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"; s.onload = fn; s.onerror = function () { $("#ll-aviso").textContent = "No pudimos cargar la vista 3D. Revisa tu conexión."; }; document.head.appendChild(s); }
+})();
+</script>
+<!-- cotizador de archivos (copiado de la página actual) -->
+<script>
+(function () {
+  // ============ Estimador de peso y tiempo (calibrado con impresiones reales en Bambu Lab A1 / P1S) ============
+  var EST = (function () {
+    // Valores por defecto de Bambu Studio "0.20mm Standard": 2 paredes, relleno 15%, 5 capas arriba y 3 abajo, PLA Bambu (1.26 g/cm³)
+    var DEF = { capa: 0.2, paredes: 2, linea: 0.43, relleno: 0.15, top: 5, bot: 3, rho: 1.26 };
+    // Calibración con tus 4 piezas: min por capa, min por gramo, min por cambio de color, gramos de purga por cambio
+    var CAL = { minCapa: 0.34, minGramo: 2.0, minCambio: 1.5, gPurga: 0.5 };
+    // piezas: [{ t: Float32Array|Array (9 números por triángulo), ext: número de extrusor/color }]
+    function cortar(piezas, h) {
+      var zmin = 1e18, zmax = -1e18, i, p, k;
+      piezas.forEach(function (pz) { for (k = 2; k < pz.t.length; k += 3) { var z = pz.t[k]; if (z < zmin) zmin = z; if (z > zmax) zmax = z; } });
+      var n = Math.max(1, Math.round((zmax - zmin) / h)), A = new Float64Array(n), P = new Float64Array(n), C = new Array(n);
+      for (i = 0; i < n; i++) C[i] = {};
+      piezas.forEach(function (pz) {
+        var t = pz.t;
+        for (k = 0; k < t.length; k += 9) {
+          var z0 = t[k + 2], z1 = t[k + 5], z2 = t[k + 8], lo = Math.min(z0, z1, z2), hi = Math.max(z0, z1, z2);
+          var i0 = Math.max(0, Math.ceil((lo - zmin) / h - 0.5)), i1 = Math.min(n - 1, Math.floor((hi - zmin) / h - 0.5));
+          if (i1 < i0) continue;
+          var ux = t[k + 3] - t[k], uy = t[k + 4] - t[k + 1], uz = z1 - z0, vx = t[k + 6] - t[k], vy = t[k + 7] - t[k + 1], vz = z2 - z0;
+          var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz;
+          for (i = i0; i <= i1; i++) {
+            var z = zmin + (i + 0.5) * h, pts = [], e;
+            for (e = 0; e < 3; e++) { var a = k + e * 3, b = k + ((e + 1) % 3) * 3; if ((t[a + 2] - z) * (t[b + 2] - z) < 0) { var s = (z - t[a + 2]) / (t[b + 2] - t[a + 2]); pts.push(t[a] + s * (t[b] - t[a]), t[a + 1] + s * (t[b + 1] - t[a + 1])); } }
+            if (pts.length !== 4) continue;
+            var px = pts[0], py = pts[1], qx = pts[2], qy = pts[3];
+            if ((qx - px) * -ny + (qy - py) * nx < 0) { var tx = px, ty = py; px = qx; py = qy; qx = tx; qy = ty; }
+            A[i] += (px * qy - qx * py) / 2; P[i] += Math.sqrt((qx - px) * (qx - px) + (qy - py) * (qy - py)); C[i][pz.ext] = 1;
+          }
+        }
+      });
+      return { n: n, A: A, P: P, C: C, h: h, alto: zmax - zmin, zmin: zmin };
+    }
+    function peso(c, o) {
+      var n = c.n, a = new Float64Array(n), i, j, vol = 0, pared = o.paredes * o.linea;
+      for (i = 0; i < n; i++) a[i] = Math.abs(c.A[i]);
+      for (i = 0; i < n; i++) {
+        var sTop = 0, sBot = 0;
+        for (j = 1; j <= o.top; j++) sTop = Math.max(sTop, a[i] - (i + j < n ? a[i + j] : 0));
+        for (j = 1; j <= o.bot; j++) sBot = Math.max(sBot, a[i] - (i - j >= 0 ? a[i - j] : 0));
+        var pw = Math.min(a[i], c.P[i] * pared), resto = a[i] - pw, sol = Math.min(resto, sTop + sBot), rel = Math.max(0, resto - sol) * o.relleno;
+        vol += (pw + sol + rel) * c.h;
+      }
+      return (vol / 1000) * o.rho;     // gramos
+    }
+    function cambios(c) {   // cuántas veces cambia de color en la impresión
+      var prev = null, total = 0, i;
+      for (i = 0; i < c.n; i++) { var ks = Object.keys(c.C[i]); if (!ks.length) continue; if (ks.length > 1) total += ks.length - (prev !== null && c.C[i][prev] ? 1 : 0); else if (prev !== null && ks[0] != prev) total += 1; prev = ks[ks.length - 1]; }
+      return total;
+    }
+    function mezcla(cfg) { var o = {}, k; for (k in DEF) o[k] = DEF[k]; for (k in (cfg || {})) if (cfg[k]) o[k] = cfg[k]; return o; }
+    function medidas(piezas) { var mn = [1e18, 1e18, 1e18], mx = [-1e18, -1e18, -1e18]; piezas.forEach(function (pz) { for (var q = 0; q < pz.t.length; q += 3) for (var e = 0; e < 3; e++) { var v = pz.t[q + e]; if (v < mn[e]) mn[e] = v; if (v > mx[e]) mx[e] = v; } }); return [mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2]]; }
+    function calcular(c, piezas, cfg, dim) {   // c = capas ya cortadas (se reutilizan al cambiar el relleno)
+      var o = mezcla(cfg), gModelo = peso(c, o), ch = cambios(c), gPurga = ch * CAL.gPurga, g = gModelo + gPurga;
+      return { g: g, gModelo: gModelo, gPurga: gPurga, min: CAL.minCapa * c.n + CAL.minGramo * g + CAL.minCambio * ch, capas: c.n, cambios: ch, dim: dim, colores: Object.keys(piezas.reduce(function (r, pz) { r[pz.ext] = 1; return r; }, {})).length };
+    }
+    function estimar(piezas, cfg) { var o = mezcla(cfg); return calcular(cortar(piezas, o.capa), piezas, cfg, medidas(piezas)); }
+    return { estimar: estimar, cortar: cortar, calcular: calcular, medidas: medidas, mezcla: mezcla, DEF: DEF, CAL: CAL };
+  })();
+
+  // ============ Cotizador de archivos: lectura de STL / OBJ / 3MF y precio aproximado ============
+  var TARIFA_HORA = 5, TARIFA_GRAMO = 1, MAX_MB = 150;
+  var RESIST = { normal: { relleno: 0.15, paredes: 2 }, fuerte: { relleno: 0.4, paredes: 3 }, maciza: { relleno: 1, paredes: 4 } };
+  var $ = function (s) { return document.querySelector(s); };
+  var Q = function (n) { return "Q" + n; };
+  var est = { piezas: null, capas: null, dim: null, cfgArchivo: null, exacto: null, nombre: "", resist: "normal", cant: 1 };
+
+  function attrs(s) { var o = {}; s.replace(/([\w:]+)="([^"]*)"/g, function (_, k, v) { o[k] = v; return ""; }); return o; }
+  var I12 = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0];
+  var tmat = function (s) { return s ? s.trim().split(/\s+/).map(Number) : I12; };
+  function mul(a, b) {
+    var A = [[a[0], a[1], a[2], 0], [a[3], a[4], a[5], 0], [a[6], a[7], a[8], 0], [a[9], a[10], a[11], 1]], B = [[b[0], b[1], b[2], 0], [b[3], b[4], b[5], 0], [b[6], b[7], b[8], 0], [b[9], b[10], b[11], 1]], R = [], i, j, k, s;
+    for (i = 0; i < 4; i++) { R.push([]); for (j = 0; j < 4; j++) { s = 0; for (k = 0; k < 4; k++) s += A[i][k] * B[k][j]; R[i].push(s); } }
+    return [R[0][0], R[0][1], R[0][2], R[1][0], R[1][1], R[1][2], R[2][0], R[2][1], R[2][2], R[3][0], R[3][1], R[3][2]];
+  }
+
+  // --- STL / OBJ (una sola pieza) ---
+  function leerSTL(buf) {
+    var n = buf.byteLength >= 84 ? new DataView(buf).getUint32(80, true) : 0, t;
+    if (n > 0 && buf.byteLength === 84 + 50 * n) {
+      var dv = new DataView(buf), o = 84; t = new Float32Array(n * 9);
+      for (var i = 0; i < n; i++, o += 50) for (var q = 0; q < 9; q++) t[i * 9 + q] = dv.getFloat32(o + 12 + q * 4, true);
+      return [{ t: t, ext: 1 }];
+    }
+    var txt = new TextDecoder().decode(buf), re = /vertex\s+([-+0-9.eE]+)\s+([-+0-9.eE]+)\s+([-+0-9.eE]+)/g, r, v = [];
+    while ((r = re.exec(txt))) v.push(+r[1], +r[2], +r[3]);
+    return [{ t: Float32Array.from(v), ext: 1 }];
+  }
+  function leerOBJ(buf) {
+    var lines = new TextDecoder().decode(buf).split(/\r?\n/), V = [], out = [];
+    lines.forEach(function (l) {
+      var c0 = l.charCodeAt(0), c1 = l.charCodeAt(1);
+      if (c0 === 118 && c1 === 32) { var p = l.trim().split(/\s+/); V.push([+p[1], +p[2], +p[3]]); }
+      else if (c0 === 102 && c1 === 32) {
+        var ids = l.trim().split(/\s+/).slice(1).map(function (s) { var k = parseInt(s, 10); return k < 0 ? V.length + k : k - 1; });
+        for (var i = 1; i < ids.length - 1; i++) { var a = V[ids[0]], b = V[ids[i]], c = V[ids[i + 1]]; if (a && b && c) out.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]); }
+      }
+    });
+    return [{ t: Float32Array.from(out), ext: 1 }];
+  }
+
+  // --- 3MF (con transformaciones, piezas por color y datos del laminado de Bambu Studio) ---
+  function inflar(bytes) { return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer(); }
+  async function abrirZip(buf) {
+    if (typeof DecompressionStream === "undefined") throw new Error("nosoporta");
+    var dv = new DataView(buf), u8 = new Uint8Array(buf), e = -1, i, dec = new TextDecoder(), files = {};
+    for (i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+    if (e < 0) throw new Error("zip");
+    var n = dv.getUint16(e + 10, true), o = dv.getUint32(e + 16, true);
+    for (i = 0; i < n; i++) {
+      var met = dv.getUint16(o + 10, true), cs = dv.getUint32(o + 20, true), nl = dv.getUint16(o + 28, true), xl = dv.getUint16(o + 30, true), cl = dv.getUint16(o + 32, true), lo = dv.getUint32(o + 42, true);
+      var nombre = dec.decode(u8.subarray(o + 46, o + 46 + nl)).replace(/\\/g, "/"); o += 46 + nl + xl + cl;
+      if (/\.(model|config)$/i.test(nombre)) { var ds = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), datos = u8.subarray(ds, ds + cs); files[nombre.replace(/^\//, "")] = dec.decode(met === 0 ? datos : await inflar(datos)); }
+    }
+    return files;
+  }
+  function objetos(txt) {
+    var objs = {}, re = /<object\b([^>]*)>([\s\S]*?)<\/object>/g, m;
+    while ((m = re.exec(txt))) {
+      var a = attrs(m[1]), cuerpo = m[2], ob = { V: null, T: null, comps: [] }, me = /<mesh>([\s\S]*?)<\/mesh>/.exec(cuerpo), q;
+      if (me) {
+        var V = [], T = [], vr = /<vertex\b([^>]*)\/?>/g, tr = /<triangle\b([^>]*)\/?>/g;
+        while ((q = vr.exec(me[1]))) { var t = attrs(q[1]); V.push(+t.x, +t.y, +t.z); }
+        while ((q = tr.exec(me[1]))) { var u = attrs(q[1]); T.push(+u.v1, +u.v2, +u.v3); }
+        ob.V = V; ob.T = T;
+      }
+      var cr = /<component\b([^>]*)\/?>/g; while ((q = cr.exec(cuerpo))) { var c = attrs(q[1]); ob.comps.push({ id: c.objectid, path: c["p:path"] || null, tr: c.transform || null }); }
+      objs[a.id] = ob;
+    }
+    return objs;
+  }
+  async function leer3MF(buf) {
+    var F = await abrirZip(buf), nombrePrincipal = F["3D/3dmodel.model"] ? "3D/3dmodel.model" : Object.keys(F).filter(function (k) { return /\.model$/i.test(k); })[0];
+    if (!nombrePrincipal) throw new Error("zip");
+    var principal = F[nombrePrincipal], um = /<model\b[^>]*\bunit="(\w+)"/.exec(principal), esc = { micron: 0.001, millimeter: 1, centimeter: 10, inch: 25.4, foot: 304.8, meter: 1000 }[um ? um[1] : "millimeter"] || 1;
+    var objsP = objetos(principal), externos = {}, ext = {}, piezas = [];
+    var cargar = function (p) { var k = p.replace(/^\//, ""); return externos[k] || (externos[k] = F[k] ? objetos(F[k]) : {}); };
+    if (F["Metadata/model_settings.config"]) Array.from(F["Metadata/model_settings.config"].matchAll(/<object id="(\d+)">([\s\S]*?)<\/object>/g)).forEach(function (o) {
+      Array.from(o[2].matchAll(/<part id="(\d+)"[^>]*>([\s\S]*?)<\/part>/g)).forEach(function (p) { var e = /key="extruder" value="(\d+)"/.exec(p[2]); ext[o[1] + ":" + p[1]] = e ? +e[1] : 1; }); });
+    function poner(ob, tr, tabla, idObj, idPieza) {
+      if (ob.V) {
+        var V = ob.V, T = ob.T, W = new Float32Array(T.length * 3), i, k = 0;
+        for (i = 0; i < T.length; i++) { var j = T[i] * 3, x = V[j] * esc, y = V[j + 1] * esc, z = V[j + 2] * esc;
+          W[k++] = x * tr[0] + y * tr[3] + z * tr[6] + tr[9] * esc; W[k++] = x * tr[1] + y * tr[4] + z * tr[7] + tr[10] * esc; W[k++] = x * tr[2] + y * tr[5] + z * tr[8] + tr[11] * esc; }
+        piezas.push({ t: W, ext: ext[idObj + ":" + idPieza] || 1 });
+      }
+      ob.comps.forEach(function (c) { var t2 = mul(tmat(c.tr), tr), tab = c.path ? cargar(c.path) : tabla, o2 = tab[c.id]; if (o2) poner(o2, t2, tab, idObj || c.id, idObj ? c.id : idPieza); });
+    }
+    Array.from(principal.matchAll(/<item\b([^>]*)\/?>/g)).map(function (m) { return attrs(m[1]); }).forEach(function (it) {
+      var ob = objsP[it.objectid]; if (!ob) return; var tr = tmat(it.transform);
+      if (ob.V) poner(ob, tr, objsP, it.objectid, 1);
+      else ob.comps.forEach(function (c) { var tab = c.path ? cargar(c.path) : objsP, o2 = tab[c.id]; if (o2) poner(o2, mul(tmat(c.tr), tr), tab, it.objectid, c.id); });
+    });
+    // datos que trae el archivo si ya fue laminado en Bambu Studio / ajustes del proyecto
+    var cfg = null, exacto = null;
+    if (F["Metadata/project_settings.config"]) { try { var j = JSON.parse(F["Metadata/project_settings.config"]), pri = function (v) { return Array.isArray(v) ? v[0] : v; }, num = function (v) { var n = parseFloat(pri(v)); return isFinite(n) ? n : 0; };
+      cfg = { capa: num(j.layer_height), paredes: num(j.wall_loops), relleno: num(j.sparse_infill_density) / 100, top: num(j.top_shell_layers), bot: num(j.bottom_shell_layers), rho: num(j.filament_density), linea: num(j.line_width) }; if (!cfg.capa && !cfg.paredes && !cfg.relleno) cfg = null; } catch (x) { cfg = null; } }
+    if (F["Metadata/slice_info.config"]) { var w = /key="weight" value="([\d.]+)"/.exec(F["Metadata/slice_info.config"]), p = /key="prediction" value="(\d+)"/.exec(F["Metadata/slice_info.config"]); if (w && p) exacto = { g: +w[1], min: +p[1] / 60 }; }
+    return { piezas: piezas, cfg: cfg, exacto: exacto };
+  }
+
+  // --- interfaz ---
+  var horas = function (m) { var t = Math.max(1, Math.round(m)), hh = Math.floor(t / 60), mm = t % 60; return hh ? hh + " h" + (mm ? " " + mm + " min" : "") : mm + " min"; };
+  var redondea = function (n) { return Math.max(1, Math.round(n)); };
+  function resistencia() { return est.cfgArchivo && est.cfgArchivo.relleno ? null : RESIST[est.resist]; }
+  function recalcular() {
+    if (!est.capas) return;
+    var cfg = est.cfgArchivo ? Object.assign({}, est.cfgArchivo) : Object.assign({}, resistencia());
+    var r = EST.calcular(est.capas, est.piezas, cfg, est.dim), g = r.g, min = r.min, lo, hi, exacto = !!est.exacto;
+    if (exacto) { g = est.exacto.g; min = est.exacto.min; }
+    var base = TARIFA_HORA * (min / 60) + TARIFA_GRAMO * g;
+    if (exacto) { lo = hi = redondea(base); } else { lo = redondea(base * 0.9); hi = redondea(base * 1.2); if (hi <= lo) hi = lo + 1; }
+    var cant = est.cant;
+    $("#cot-dim").textContent = est.dim.map(function (n) { return n.toFixed(n < 10 ? 1 : 0); }).join(" × ") + " mm";
+    $("#cot-peso").textContent = (exacto ? "" : "~") + (g < 10 ? g.toFixed(1) : Math.round(g)) + " g";
+    $("#cot-tiempo").textContent = (exacto ? "" : "~") + horas(min);
+    $("#cot-unit").textContent = exacto ? Q(lo) : Q(lo) + " – " + Q(hi);
+    $("#cot-total").textContent = exacto ? Q(lo * cant) : Q(lo * cant) + " – " + Q(hi * cant);
+    $("#cot-cant").value = cant;
+    var origen = exacto ? "Datos exactos: tu archivo ya viene laminado en Bambu Studio." : "Estimación calibrada con impresiones reales en Bambu Lab A1 y P1S" + (r.colores > 1 ? " (" + r.colores + " colores: incluye la torre de purga)" : "") + (est.cfgArchivo ? ". Usamos los ajustes de tu archivo." : ".");
+    $("#cot-origen").textContent = origen;
+    $("#cot-resist").hidden = !!est.cfgArchivo || exacto;
+    [].slice.call(document.querySelectorAll("#cot-resist .chip")).forEach(function (b) { b.classList.toggle("on", b.dataset.r === est.resist); });
+    var mayor = Math.max(est.dim[0], est.dim[1], est.dim[2]);
+    $("#cot-aviso").textContent = (mayor < 3 || mayor > 400) ? "Las medidas se ven raras (" + $("#cot-dim").textContent + "). Revisa que tu archivo esté en milímetros." : "";
+    var texto = est.nombre + " · " + $("#cot-dim").textContent + " · " + $("#cot-peso").textContent + " · " + $("#cot-tiempo").textContent;
+    window.__cotArchivo = (exacto ? Q(lo) + " c/u" : Q(lo) + " a " + Q(hi) + " c/u aprox.") + " (" + texto + (est.cfgArchivo || exacto ? "" : " · resistencia " + est.resist) + ")" + (cant > 1 ? " · " + cant + " piezas: " + (exacto ? Q(lo * cant) : Q(lo * cant) + " a " + Q(hi * cant)) : "");
+  }
+  async function procesar(file) {
+    var err = $("#cot-err"); err.textContent = ""; $("#cot-res").hidden = true; est.capas = null; window.__cotArchivo = "";
+    if (!file) return;
+    if (file.size > MAX_MB * 1048576) { err.textContent = "El archivo es muy pesado (más de " + MAX_MB + " MB). Escríbenos y lo vemos."; return; }
+    est.nombre = file.name; $("#cot-nombre").textContent = file.name; $("#cot-cargando").hidden = false;
+    await new Promise(function (r) { setTimeout(r, 30); });
+    try {
+      var buf = await file.arrayBuffer(), ex = (file.name.split(".").pop() || "").toLowerCase(), piezas, cfg = null, exacto = null;
+      if (ex === "stl") piezas = leerSTL(buf); else if (ex === "obj") piezas = leerOBJ(buf);
+      else if (ex === "3mf") { var r = await leer3MF(buf); piezas = r.piezas; cfg = r.cfg; exacto = r.exacto; } else throw new Error("tipo");
+      piezas = piezas.filter(function (p) { return p.t.length >= 9; });
+      if (!piezas.length) throw new Error("vacio");
+      est.piezas = piezas; est.cfgArchivo = cfg; est.exacto = exacto; est.dim = EST.medidas(piezas); est.cant = 1;
+      est.capas = EST.cortar(piezas, (cfg && cfg.capa) || EST.DEF.capa);
+      if (!(est.capas.n > 0) || !isFinite(est.dim[0])) throw new Error("vacio");
+      $("#cot-res").hidden = false; recalcular();
+    } catch (e) {
+      if (window.console) console.error(e);
+      err.textContent = e.message === "nosoporta" ? "Tu navegador no puede leer archivos 3MF. Sube un STL u OBJ, o escríbenos." : e.message === "tipo" ? "Sube un archivo STL, OBJ o 3MF." : "No pudimos leer ese archivo. Revisa que sea un modelo 3D válido (STL, OBJ o 3MF) o escríbenos.";
+    }
+    $("#cot-cargando").hidden = true;
+  }
+  $("#cot-f").addEventListener("change", function () { procesar(this.files[0]); });
+  var mas = function (d) { est.cant = Math.max(1, Math.min(9999, est.cant + d)); recalcular(); };
+  $("#cot-menos").addEventListener("click", function () { mas(-1); }); $("#cot-mas").addEventListener("click", function () { mas(1); });
+  $("#cot-cant").addEventListener("input", function () { est.cant = Math.max(1, Math.min(9999, Math.round(+this.value) || 1)); recalcular(); });
+  $("#cot-cant").addEventListener("blur", function () { this.value = est.cant; });
+  [].slice.call(document.querySelectorAll("#cot-resist .chip")).forEach(function (b) { b.addEventListener("click", function () { est.resist = b.dataset.r; recalcular(); }); });
+
+})();
+</script>
+</body>
+</html>
