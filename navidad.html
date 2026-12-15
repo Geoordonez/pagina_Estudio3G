@@ -393,5 +393,17 @@
 
   pintarChips(); pintarTodo();
 </script>
+<!-- Contador de visitas (GoatCounter): no usa cookies. Las visitas desde localhost no se cuentan. -->
+<script data-goatcounter="https://estudio3gt.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+  // Cuenta cada vez que alguien toca un botón de WhatsApp (y de qué producto)
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me"]'); if (!a) return;
+    var tit = document.getElementById("f-tit"), ficha = document.getElementById("ficha");
+    var que = (a.id === "f-wa" && tit && ficha && !ficha.hidden) ? tit.textContent : (a.id || a.textContent || "boton").trim();
+    var slug = que.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "whatsapp-" + slug, title: "WhatsApp: " + que, event: true });
+  }, true);
+</script>
 </body>
 </html>
