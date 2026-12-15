@@ -49,7 +49,8 @@
   @keyframes rebota { 50% { transform: translateY(8px); } }
 
   .pista { position: relative; }
-  #pista1 { height: 520vh; } #pista2 { height: 520vh; }
+  #pista1 { height: auto; padding-top: 58px; }
+  #pista1 .escenario { position: relative; height: calc(86svh - 58px); min-height: 480px; } #pista2 { height: 520vh; }
   .escenario { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
   .textos { position: relative; height: 168px; }
   .cap { position: absolute; left: 22px; right: 22px; top: 70px; text-align: center; opacity: 0; transform: translateY(18px); transition: opacity .4s ease, transform .4s ease; pointer-events: none; }
@@ -66,6 +67,11 @@
   .puntos i.on { background: var(--dorado); border-color: var(--dorado); transform: scale(1.3); }
   #pista2 .puntos i { border-color: #5a554b; }
   .num-gigante { position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%); font-weight: 900; font-size: min(62vw, 520px); line-height: 1; color: var(--dorado); opacity: .1; pointer-events: none; letter-spacing: -.05em; }
+  .ir-cat { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 6; display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-weight: 800; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: #161616; padding: 15px 26px; border-radius: 999px; box-shadow: 0 10px 26px rgba(0,0,0,.18); transition: background .4s, color .4s, transform .3s; white-space: nowrap; }
+  .ir-cat span { display: inline-block; animation: rebota 1.7s ease-in-out infinite; }
+  .ir-cat.fin { background: var(--dorado); color: #161616; }
+  .ir-cat:hover { transform: translateX(-50%) translateY(-2px); }
+  .velo { position: absolute; inset: 0; background: #FFFFFF; opacity: 0; pointer-events: none; z-index: 5; }
   .cta-esc { position: absolute; left: 50%; bottom: max(26px, 5svh); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity .35s, transform .35s; white-space: nowrap; }
   .cta-esc.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 
@@ -180,6 +186,123 @@
 
   @media (max-width: 640px) { .opciones { grid-template-columns: 1fr; } .textos { height: 178px; } }
   @media (prefers-reduced-motion: reduce) { .hero .sello, .hero .baja { animation: none; } .rev { opacity: 1; transform: none; transition: none; } .cap { transition: none; } }
+
+  /* ===== Parte de opciones en claro ===== */
+  .pregunta.claro { color: var(--texto); background: radial-gradient(120% 60% at 50% 0%, #FFFDF8 0%, #F6F2EA 55%, #EEE4CF 100%); }
+  .pregunta.claro .eti { color: #A97F1E; }
+  .pregunta.claro h2 { margin-bottom: 10px; }
+  .pregunta .bajada { margin: 0 0 22px; color: var(--suave); font-size: 1.05rem; max-width: 46ch; }
+  .claro .foco-c { color: var(--texto); background: #fff; border: 1px solid #E4DACA; padding: 0; min-height: 0; gap: 0; box-shadow: 0 22px 44px -24px rgba(70,50,10,.35); transition: border-color .25s, box-shadow .25s, opacity .7s, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .claro .foco-c:first-child { background: #fff; }
+  .claro .foco-c:hover { transform: translateY(-3px); }
+  .claro .foco-c .foto { display: block; aspect-ratio: 16 / 10; background-size: cover; background-position: center; border-bottom: 1px solid #EDE5D6; transition: transform .6s ease; }
+  .claro .foco-c:hover .foto { transform: scale(1.03); }
+  .claro .foco-c .txt { display: grid; gap: 6px; padding: 16px 20px 20px; position: relative; background: #fff; }
+  .claro .foco-c b { margin-top: 0; }
+  .claro .foco-c .num { z-index: 2; top: 10px; right: 14px; font-size: 3rem; color: #fff; opacity: 1; text-shadow: 0 3px 14px rgba(0,0,0,.45); }
+  .claro .foco-c small { color: var(--suave); }
+  .claro .foco-c em { color: #A97F1E; }
+  .claro .foco-c:hover, .claro .foco-c[aria-expanded="true"] { border-color: #D4A62E; }
+  .claro .foco-c[aria-expanded="true"] { box-shadow: 0 0 0 3px rgba(232,185,49,.4), 0 22px 44px -24px rgba(70,50,10,.35); }
+  .claro .foco-c[aria-expanded="true"] .txt { background: #FFFBF0; }
+  .claro .opc { color: var(--texto); background: #fff; border-color: #E4DACA; }
+  .claro .opc:hover { border-color: #D4A62E; } .claro .opc[aria-pressed="true"] { background: #FFFBF0; }
+  .claro .opc small, .claro .panel p, .claro .nota, .claro .cot-nombre, .claro .ll-subir small, .claro .ll-sin small, .claro .ll-t, .claro .ll-precio small, .claro .cot-res small, .claro .ll-vista { color: var(--suave); }
+  .claro .panel, .claro .ll-caja, .claro .ll-subir, .claro .ll-vista, .claro .ll-pasos { background: #fff; border-color: #E4DACA; color: var(--texto); }
+  .claro .ll-subir { border-color: #D3C6AC; } .claro .ll-pasos { color: var(--suave); }
+  .claro .ll-vista b, .claro .ll-pasos b { color: var(--texto); }
+  .claro .panel input, .claro .panel textarea, .claro .ll-in, .claro .chip, .claro .cot-paso button, .claro .ll-precio div, .claro .cot-datos > div, .claro .cot-precio > div { background: #FAF6EE; color: var(--texto); border-color: #E4DACA; }
+  .claro .chip.on { background: var(--dorado); color: #161616; border-color: #C9971F; }
+  .claro .ll-precio strong, .claro .cot-precio strong { color: #A97F1E; }
+  .claro .ll-sin { color: var(--texto); border-color: #D3C6AC; } .claro .ll-sin i { color: #A97F1E; border-color: #D4A62E; }
+  .claro .btn.ll-gris { color: var(--texto); border-color: #D3C6AC; }
+  .claro .ll-paleta i { box-shadow: 0 0 0 1px #D3C6AC; }
+  .claro .ll-aviso, .claro .cot-err, .claro .cot-aviso { color: #B23A2A; }
+  .claro .ll-visor { border-color: #E4DACA; }
+  footer.claro { background: #EEE4CF; border-top-color: #E0D4BB; color: var(--suave); }
+  footer.claro b, footer.claro a { color: var(--texto); }
+
+  /* ===== Catálogo limpio ===== */
+  html { scroll-behavior: smooth; }
+  .tienda { background: #fff; padding: 34px 0 56px; scroll-margin-top: 50px; }
+  .t-cab { text-align: center; padding: 0 18px; }
+  .t-eti { margin: 0; color: #A97F1E; font-weight: 800; letter-spacing: .2em; font-size: .72rem; }
+  .t-cab h2 { margin: 10px 0 18px; font-size: clamp(2.2rem, 7vw, 3.6rem); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+  .t-tabs { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; border-bottom: 1px solid #ECE6DA; padding-bottom: 14px; max-width: 760px; margin: 0 auto; }
+  .t-tabs a { text-decoration: none; font-weight: 700; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #3b372f; }
+  .t-tabs a:hover { color: #A97F1E; }
+  .t-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1100px; margin: 26px auto 0; padding: 0 18px; }
+  .t-cat { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; background: #F5F2EC; border-radius: 6px; overflow: hidden; text-decoration: none; color: #161616; }
+  .t-cat img { width: 90%; height: 74%; margin-bottom: 9%; object-fit: contain; mix-blend-mode: multiply; transition: transform .5s ease; }
+  .t-cat:hover img { transform: scale(1.05); }
+  .t-cat span { position: absolute; left: 16px; bottom: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: .9rem; }
+  .t-sec { max-width: 1100px; margin: 0 auto; padding: 60px 18px 0; scroll-margin-top: 64px; }
+  .t-sec h3 { margin: 0 0 22px; text-align: center; font-size: .9rem; font-weight: 800; text-transform: uppercase; letter-spacing: .22em; }
+  .t-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 14px; }
+  .t-prod { display: grid; gap: 4px; text-decoration: none; color: #161616; cursor: pointer; }
+  .t-img { display: grid; place-items: center; aspect-ratio: 1; background: #F5F2EC; border-radius: 6px; overflow: hidden; margin-bottom: 8px; }
+  .t-img img { width: 88%; height: 88%; object-fit: contain; mix-blend-mode: multiply; transition: transform .45s ease; }
+  .t-prod:hover .t-img img { transform: scale(1.06); }
+  .t-prod b { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; line-height: 1.25; }
+  .t-prod small { font-size: .85rem; color: #6B6558; }
+  .t-ban { width: 100%; margin-top: 30px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; text-align: left; font: inherit; color: #161616; background: #F5F2EC; border: 1px solid #ECE6DA; border-radius: 6px; padding: 22px 22px; cursor: pointer; transition: border-color .25s; }
+  .t-ban:hover, .t-ban[aria-expanded="true"] { border-color: #D4A62E; }
+  .t-ban img { height: 110px; width: 130px; object-fit: contain; mix-blend-mode: multiply; }
+  .t-ban-txt { display: grid; gap: 4px; }
+  .t-ban small { color: #A97F1E; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; font-size: .7rem; }
+  .t-ban b { font-size: clamp(1.2rem, 3.6vw, 1.6rem); line-height: 1.1; }
+  .t-ban em { font-style: normal; font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; }
+  .t-mas { display: inline-block; margin-top: 26px; font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: #161616; text-underline-offset: 4px; }
+  .tienda .sub-llav, .tienda .sub-imp { margin-top: 18px; }
+  #c-llav .t-grid { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { #c-llav .t-grid, .t-grid { grid-template-columns: repeat(2, 1fr); gap: 22px 12px; } }
+  @media (max-width: 640px) { .t-tabs { gap: 14px; } .t-tabs a { font-size: .68rem; letter-spacing: .1em; } .t-cats { grid-template-columns: repeat(3, 1fr); gap: 8px; } .t-cat { aspect-ratio: 3 / 4; place-items: start center; padding-top: 9%; } .t-cat img { height: 66%; width: 96%; margin-bottom: 0; } .t-cat span { left: 6px; right: 6px; bottom: 10px; text-align: center; font-size: .6rem; letter-spacing: .05em; line-height: 1.2; } .t-ban img { height: 84px; width: 96px; } }
+
+  /* ===== Ficha de producto ===== */
+  .t-prod { background: none; border: 0; padding: 0; font: inherit; text-align: left; }
+  .t-prod .t-mas-f { font-size: .72rem; color: #A97F1E; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .ficha { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; }
+  .ficha[hidden] { display: none; }
+  .f-fondo { position: absolute; inset: 0; background: rgba(20,18,14,.55); animation: fIn .25s ease; }
+  .f-caja { position: relative; width: min(980px, 94vw); max-height: 90vh; overflow: auto; background: #fff; border-radius: 10px; display: grid; grid-template-columns: 1.15fr 1fr; animation: fSube .35s cubic-bezier(.2,.8,.2,1); }
+  .f-x { position: absolute; top: 10px; right: 12px; z-index: 3; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; font-size: 1.7rem; line-height: 1; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.12); color: #161616; }
+  .f-gal { position: relative; background: #F5F2EC; min-width: 0; }
+  .f-tira { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; height: 100%; }
+  .f-tira::-webkit-scrollbar { display: none; }
+  .f-tira { min-height: 520px; }
+  .f-tira figure { flex: 0 0 100%; width: 100%; min-width: 0; margin: 0; scroll-snap-align: center; display: grid; place-items: center; overflow: hidden; }
+  .f-tira img { width: 100%; height: 100%; object-fit: cover; }
+  .f-tira .limpia img { width: 86%; height: 86%; object-fit: contain; mix-blend-mode: multiply; }
+  .f-puntos { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 7px; }
+  .f-puntos button { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 0; background: rgba(0,0,0,.22); cursor: pointer; }
+  .f-puntos button.on { background: #161616; width: 22px; border-radius: 4px; }
+  .f-info { padding: 34px 30px 30px; display: grid; align-content: start; gap: 10px; }
+  .f-eti { margin: 0; color: #A97F1E; font-weight: 800; letter-spacing: .18em; font-size: .7rem; text-transform: uppercase; }
+  .f-info h3 { margin: 0; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.1; letter-spacing: -.01em; }
+  .f-precio { margin: 0; font-weight: 700; font-size: 1.05rem; }
+  .f-desc { margin: 4px 0 0; color: #4d483e; line-height: 1.55; }
+  .f-lista { margin: 4px 0 8px; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .f-lista li { position: relative; padding-left: 22px; font-size: .95rem; color: #2b2822; }
+  .f-lista li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 9px; height: 9px; border-radius: 50%; background: #D4A62E; }
+  .f-btn, .f-btn2 { display: block; text-align: center; text-decoration: none; font: inherit; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: .85rem; padding: 16px; border-radius: 6px; cursor: pointer; }
+  .f-btn2[hidden] { display: none; }
+  .f-flecha { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); box-shadow: 0 2px 10px rgba(0,0,0,.12); font-size: 1.4rem; cursor: pointer; color: #161616; }
+  .f-flecha.izq { left: 12px; } .f-flecha.der { right: 12px; }
+  .f-flecha[hidden] { display: none; }
+  @media (hover: none) { .f-flecha { display: none; } }
+  .f-btn { background: #161616; color: #fff; border: 0; }
+  .f-btn:hover { background: #000; }
+  .f-btn2 { background: #fff; color: #161616; border: 1.5px solid #161616; }
+  @keyframes fIn { from { opacity: 0 } }
+  @keyframes fSube { from { opacity: 0; transform: translateY(24px) } }
+  @media (max-width: 760px) {
+    .ficha { place-items: end center; }
+    .f-caja { width: 100%; max-height: 92vh; grid-template-columns: 1fr; border-radius: 16px 16px 0 0; }
+    .f-info { padding: 22px 20px 26px; }
+    .f-tira { min-height: 0; aspect-ratio: 1; height: auto; }
+    @keyframes fSube { from { transform: translateY(100%) } }
+  }
+  body.f-abierta { overflow: hidden; }
 </style>
 </head>
 <body>
@@ -189,63 +312,43 @@
   <a class="wa" id="wa-top" href="#">WhatsApp</a>
 </header>
 
-<section class="hero">
-  <div class="hero-in" id="heroIn">
-    <span class="sello"><img class="logo-oro" alt=""></span>
-    <h1>Lo que imaginas,<br><em>impreso en 3D</em></h1>
-    <p>Llaveros con tu logo y piezas a tu medida, hechos en Guatemala.</p>
-    <span class="baja">DESLIZA ↓</span>
-  </div>
-</section>
 
 <!-- 1. CREA TU LLAVERO -->
 <section class="pista" id="pista1">
   <div class="escenario">
-    <div class="num-gigante" id="g1">01</div>
+    <div class="num-gigante" id="g1">3D</div>
     <div class="textos">
-      <div class="cap"><small>01 · CREA TU LLAVERO</small><h2>Empieza con tu logo</h2><p>Lo subes y lo convertimos en llavero.</p></div>
-      <div class="cap"><small>01 · CREA TU LLAVERO</small><h2>Lo imprimimos capa por capa</h2><p>Impresión 3D, hecho a tu medida.</p></div>
-      <div class="cap"><small>01 · CREA TU LLAVERO</small><h2>En los colores de tu marca</h2><p>De 1 a 4 colores por llavero.</p></div>
-      <div class="cap"><small>01 · CREA TU LLAVERO</small><h2>Empacado y en camino</h2><p>Envíos a toda Guate. Desde Q6 cada uno.</p></div>
+      <div class="cap"><small>IMPRESIÓN 3D · 3G</small><h2>Empieza con tu idea</h2><p>Un logo, un dibujo, una foto o tu archivo.</p></div>
+      <div class="cap"><small>IMPRESIÓN 3D · 3G</small><h2>La imprimimos capa por capa</h2><p>Hecho en Guatemala, a tu medida.</p></div>
+      <div class="cap"><small>IMPRESIÓN 3D · 3G</small><h2>En los colores que quieras</h2><p>Una pieza o cientos, del color de tu marca.</p></div>
+      <div class="cap"><small>IMPRESIÓN 3D · 3G</small><h2>Lo que imaginas, impreso en 3D</h2><p>Llaveros, figuras y piezas a tu medida, hechos en Guatemala.</p></div>
     </div>
     <canvas class="c3d" id="c1" aria-hidden="true"></canvas>
     <div class="puntos" id="pt1"><i></i><i></i><i></i><i></i></div>
-    <a class="btn oro cta-esc" id="cta1" href="#pregunta">Crear mi llavero →</a>
+    <div class="velo" id="velo1"></div>
+    <a class="ir-cat" id="ir-cat" href="#pregunta">Ver catálogo <span>↓</span></a>
   </div>
 </section>
 
-<!-- 2. IMPRIME TU ARCHIVO O TU IDEA -->
-<section class="pista oscuro" id="pista2">
-  <div class="escenario">
-    <div class="num-gigante" id="g2">02</div>
-    <div class="textos">
-      <div class="cap"><small>02 · IMPRIME TU ARCHIVO O TU IDEA</small><h2>¿Ya tienes el archivo?</h2><p>STL, OBJ o 3MF. Lo revisamos y lo preparamos capa por capa.</p></div>
-      <div class="cap"><small>02 · IMPRIME TU ARCHIVO O TU IDEA</small><h2>¿O solo tienes una idea?</h2><p>Una foto, un dibujo o una descripción. Nosotros la diseñamos.</p></div>
-      <div class="cap"><small>02 · IMPRIME TU ARCHIVO O TU IDEA</small><h2>Y la hacemos realidad</h2><p>Impresa en 3D, en el color que quieras.</p></div>
-      <div class="cap"><small>02 · IMPRIME TU ARCHIVO O TU IDEA</small><h2>Archivo o idea: <span style="color:var(--dorado)">la imprimimos</span></h2><p>Cuéntanos qué tienes y te decimos cómo hacerlo.</p></div>
-    </div>
-    <canvas class="c3d" id="c2" aria-hidden="true"></canvas>
-    <div class="puntos" id="pt2"><i></i><i></i><i></i><i></i></div>
-    <a class="btn oro cta-esc" id="cta2" href="#pregunta">Continuar ↓</a>
+<section class="tienda claro" id="pregunta">
+  <div class="t-cab">
+    <p class="t-eti">ESTUDIO 3G · IMPRESIÓN 3D</p>
+    <h2>Catálogo</h2>
+    <nav class="t-tabs"><a href="#c-llav">Llaveros</a><a href="#c-cat">Productos</a><a href="#c-imp">Imprime tu pieza</a></nav>
   </div>
-</section>
+  <div class="t-cats">
+    <a class="t-cat" href="#c-llav"><img src="img/cat/ll-portada.webp" alt=""><span>Llaveros</span></a>
+    <a class="t-cat" href="#c-cat"><img src="img/cat/p-perritos.webp" alt=""><span>Productos</span></a>
+    <a class="t-cat" href="#c-imp"><img src="img/cat/p-piezas.webp" alt=""><span>Imprime tu pieza</span></a>
+  </div>
 
-<section class="pregunta oscuro" id="pregunta">
-  <div class="cont">
-    <div class="eti rev">ESTUDIO 3G</div>
-    <h2 class="rev d1">¿Qué quieres hacer?</h2>
-    <div class="focos">
-      <button type="button" class="foco-c rev d2" id="foco-llav" aria-expanded="false">
-        <span class="num">01</span>
-        <span class="llav-mini" aria-hidden="true"><i class="aro-m"></i><span class="placa-m"><img class="logo-oro" alt=""></span></span>
-        <b>Crea tu llavero</b><small>Sube tu logotipo, míralo en 3D y pídelo. Desde Q6.</small><em>Empezar ↓</em>
-      </button>
-      <button type="button" class="foco-c rev d3" id="foco-imp" aria-expanded="false">
-        <span class="num">02</span>
-        <span class="ico-imp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#E8B931" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 14h6M9 17h4"/></svg></span>
-        <b>Imprime tu archivo o tu idea</b><small>Tengas el diseño o solo la idea, lo imprimimos.</small><em>Empezar ↓</em>
-      </button>
-    </div>
+  <div class="t-sec" id="c-llav">
+    <h3>Llaveros</h3>
+    <div class="t-grid" data-ids="nombres logo personal tres"></div>
+    <button type="button" class="t-ban" id="foco-llav" aria-expanded="false">
+      <span class="t-ban-txt"><small>Personalizado</small><b>Crea tu llavero con tu logo</b><em>Súbelo y míralo en 3D</em></span>
+      <img src="img/cat/ll-negocio2.webp" alt="">
+    </button>
     <div class="sub-llav" id="sub-llav">
       <div class="ll" id="ll">
         <div class="ll-paso">
@@ -276,6 +379,20 @@
         <canvas id="ll-trabajo" width="420" height="420" style="position:fixed;left:-9999px;top:0"></canvas>
       </div>
     </div>
+  </div>
+
+  <div class="t-sec" id="c-cat">
+    <h3>Productos</h3>
+    <div class="t-grid" data-ids="eventos articulados medallas letrero placa archivo navidad"></div>
+    
+  </div>
+
+  <div class="t-sec" id="c-imp">
+    <h3>Imprime tu pieza</h3>
+    <button type="button" class="t-ban" id="foco-imp" aria-expanded="false">
+      <span class="t-ban-txt"><small>A tu medida</small><b>¿Tienes el archivo o solo la idea?</b><em>Nosotros la imprimimos</em></span>
+      <img src="img/cat/p-piezas.webp" alt="">
+    </button>
     <div class="sub-imp" id="sub-imp">
     <p class="pregunta-sub">¿Ya tienes el archivo o solo una idea?</p>
     <div class="opciones">
@@ -316,12 +433,30 @@
   </div>
 </section>
 
-<footer class="oscuro">
+<div class="ficha" id="ficha" hidden>
+  <div class="f-fondo" data-cerrar></div>
+  <div class="f-caja" role="dialog" aria-modal="true" aria-labelledby="f-tit">
+    <button type="button" class="f-x" data-cerrar aria-label="Cerrar">×</button>
+    <div class="f-gal"><button type="button" class="f-flecha izq" id="f-izq" aria-label="Foto anterior">‹</button><button type="button" class="f-flecha der" id="f-der" aria-label="Foto siguiente">›</button><div class="f-tira" id="f-tira"></div><div class="f-puntos" id="f-puntos"></div></div>
+    <div class="f-info">
+      <p class="f-eti" id="f-eti"></p>
+      <h3 id="f-tit"></h3>
+      <p class="f-precio" id="f-precio"></p>
+      <p class="f-desc" id="f-desc"></p>
+      <ul class="f-lista" id="f-lista"></ul>
+      <a class="f-btn" id="f-wa" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      <button type="button" class="f-btn2" id="f-extra" hidden></button>
+    </div>
+  </div>
+</div>
+
+<footer class="claro">
   <b>Estudio 3G · Impresión 3D en Guatemala</b>
   <div class="links"><a id="wa-pie" href="#">WhatsApp 3877-5069</a><a href="https://www.instagram.com/estudio3g_gt/">Instagram @estudio3g_gt</a></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
 (function () {
   var WA = "50238775069";
@@ -452,8 +587,18 @@
     var punta = new T.Mesh(new T.ConeGeometry(0.075, 0.2, 24), dor); punta.rotation.x = Math.PI; punta.position.y = -0.17; boq.add(punta);
     var gota = new T.Mesh(new T.SphereGeometry(0.035, 16, 16), new T.MeshBasicMaterial({ color: 0xffd86b, transparent: true })); mats.push(gota.material); gota.position.y = -0.29; boq.add(gota);
     gant.add(boq); g.add(gant); sombras(g);
-    return { g: g, gant: gant, boq: boq, brazo: brazo, op: function (a) { mats.forEach(function (m) { m.opacity = a; }); g.visible = a > 0.01; },
+    var o = { g: g, gota: gota, gant: gant, boq: boq, brazo: brazo, op: function (a) { mats.forEach(function (m) { m.opacity = a; }); g.visible = a > 0.01; },
       mover: function (alto, x, z) { gant.position.y = alto + 0.36; boq.position.set(x, 0, z); brazo.position.set(x, 0.12, (z - 1.0) / 2); brazo.scale.z = Math.max(0.01, Math.abs(z + 1.0)); } };
+    o.mejorar = function (armar, matNombre, geo) {
+      if (!geo("imp_base")) return;
+      var fm = function (n) { var x = matNombre(n, oscuro, true); mats.push(x); return x; };
+      g.children.forEach(function (c) { if (c !== gant) c.visible = false; });
+      gant.children.forEach(function (c) { if (c !== boq && c !== brazo) c.visible = false; });
+      boq.children.forEach(function (c) { if (c !== gota) c.visible = false; });
+      g.add(armar("imp_base", fm)); gant.add(armar("imp_gant", fm)); boq.add(armar("imp_boq", fm));
+      var gb = geo("imp_brazo"); if (gb) brazo.geometry = gb;
+    };
+    return o;
   }
 
   // Logo 3G como textura (dorado y negro), cuando termine de cargar
@@ -466,227 +611,131 @@
   }
   document.addEventListener("logos", cargarLogos); cargarLogos();
 
-  /* ---------- Escena 1: llavero en 3D ---------- */
+  /* ---------- Escena 1: una impresión 3D real (el logo 3G de pie) ---------- */
   try { var A = nuevo($("c1"), false); } catch (e) { location.replace("prototipo-inicio.html"); return; }
-  var rr = function (w, h, r) { var s = new T.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
-  var formaK = rr(1.6, 2.0, 0.34); var hueco = new T.Path(); hueco.absarc(0, 0.68, 0.15, 0, Math.PI * 2, true); formaK.holes.push(hueco);
-  var geoK = new T.ExtrudeGeometry(formaK, { depth: 0.2, bevelEnabled: true, bevelThickness: 0.045, bevelSize: 0.045, bevelSegments: 6, curveSegments: 48 }); geoK.translate(0, 0, -0.1);
-  var corteY = new T.Plane(new T.Vector3(0, -1, 0), -5), corteOro = new T.Plane(new T.Vector3(1, 0, 0), 100), corteNeg = new T.Plane(new T.Vector3(-1, 0, 0), -100);
-  var matOro = M(ORO3D, 0.92, 0.24, { clippingPlanes: [corteY, corteOro], clipShadows: true, bumpMap: rayasCon(1, 14), bumpScale: 0.012 });
-  var matNeg = M(NEGRO, 0.15, 0.42, { clippingPlanes: [corteY, corteNeg], clipShadows: true, bumpMap: rayasCon(1, 14), bumpScale: 0.012 });
-  var llav = new T.Group(); llav.position.y = -0.28; A.s.add(llav);
-  var kOro = new T.Mesh(geoK, matOro), kNeg = new T.Mesh(geoK, matNeg); llav.add(kOro); llav.add(kNeg);
-  var logos = [];
-  function logoPlano(cual, cortes, z, girado) {
-    var m = new T.MeshStandardMaterial({ transparent: true, alphaTest: 0.35, metalness: 0.4, roughness: 0.35, clippingPlanes: cortes, polygonOffset: true, polygonOffsetFactor: -2 });
-    var p = new T.Mesh(new T.PlaneGeometry(1.08, 1.08), m); p.position.set(0, -0.2, z); if (girado) p.rotation.y = Math.PI; p.cual = cual; logos.push(p); llav.add(p); return p;
-  }
-  logoPlano("neg", [corteY, corteOro], 0.147, false); logoPlano("neg", [corteY, corteOro], -0.147, true);
-  logoPlano("oro", [corteY, corteNeg], 0.148, false); logoPlano("oro", [corteY, corteNeg], -0.148, true);
-  var aro = new T.Mesh(new T.TorusGeometry(0.34, 0.045, 24, 72), M(0xdcdde2, 0.95, 0.18)); aro.rotation.y = Math.PI / 2; aro.position.set(0, 1.0, 0); llav.add(aro);
-  sombras(llav);
-  // contorno que se dibuja y logo flotando (paso 1)
-  var ptsK = formaK.getPoints(80).map(function (v) { return new T.Vector3(v.x * 1.03, v.y * 1.03 - 0.28, 0.16); }); ptsK.push(ptsK[0].clone());
-  var contorno = tuboDibujo(ptsK, 0.016, 0xE8B931); A.s.add(contorno);
-  var logoFlota = new T.Mesh(new T.PlaneGeometry(1.5, 1.5), new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); logoFlota.position.set(0, -0.2, 0.35); A.s.add(logoFlota);
-  var capaLuz = new T.Mesh(new T.BoxGeometry(1.85, 0.014, 0.5), new T.MeshBasicMaterial({ color: 0xffd86b, transparent: true, opacity: 0.9 })); A.s.add(capaLuz);
+  var corteY = new T.Plane(new T.Vector3(0, -1, 0), -5);
+  var BASE_TOP = -1.15, LOGO_TOP = 0.36, CAMA = -1.309;
+  var pieza = new T.Group(); A.s.add(pieza);
+  var matBase = M(NEGRO, 0.15, 0.42, { clippingPlanes: [corteY], clipShadows: true, bumpMap: rayasCon(1, 7), bumpScale: 0.01 });
+  var matLogo = M(ORO3D, 0.92, 0.22, { clippingPlanes: [corteY], clipShadows: true, bumpMap: rayasCon(1, 7), bumpScale: 0.008 });
+  var baseP = new T.Mesh(new T.BoxGeometry(2.25, 0.16, 0.72), matBase); baseP.position.y = -1.23; pieza.add(baseP);
+  // respaldo por si no cargan los modelos: el logo como lámina
+  var logoP = new T.Mesh(new T.PlaneGeometry(2.19, 2.19), new T.MeshStandardMaterial({ transparent: true, alphaTest: 0.35, metalness: 0.6, roughness: 0.3, clippingPlanes: [corteY], side: T.DoubleSide }));
+  logoP.position.set(0.03, -0.437, 0); pieza.add(logoP);
+  sombras(pieza);
+  var logoFlota = new T.Mesh(new T.PlaneGeometry(1.7, 1.7), new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); logoFlota.position.set(0, -0.3, 0.6); A.s.add(logoFlota);
+  var capaLuz = new T.Mesh(new T.BoxGeometry(2.35, 0.012, 0.8), new T.MeshBasicMaterial({ color: 0xffd86b, transparent: true, opacity: 0.75 })); A.s.add(capaLuz);
   var imp1 = impresora(false); A.s.add(imp1.g);
-  var chispas1 = brillo(70, 1.6); A.s.add(chispas1);
-  // caja de envío
-  var caja = new T.Group(); var carton = M(0xC9A36A, 0.0, 0.85);
-  var cajaC = new T.Mesh(new T.BoxGeometry(0.95, 0.62, 0.74), carton); caja.add(cajaC);
-  var cinta = new T.Mesh(new T.BoxGeometry(0.2, 0.625, 0.745), M(ORO3D, 0.85, 0.3)); caja.add(cinta);
-  var etiqueta = new T.Mesh(new T.PlaneGeometry(0.34, 0.34), new T.MeshStandardMaterial({ color: 0x0E0E0E, roughness: .5 })); etiqueta.position.set(0.3, 0.02, 0.372); caja.add(etiqueta);
-  var etiLogo = new T.Mesh(new T.PlaneGeometry(0.28, 0.28), new T.MeshBasicMaterial({ transparent: true })); etiLogo.position.set(0.3, 0.02, 0.374); caja.add(etiLogo);
-  var bisagra = new T.Group(); bisagra.position.set(0, 0.31, -0.37); caja.add(bisagra);
-  var tapa = new T.Mesh(new T.BoxGeometry(0.99, 0.05, 0.78), M(0xBF9A60, 0, 0.8)); tapa.position.set(0, 0.025, 0.39); bisagra.add(tapa);
-  var tapaCinta = new T.Mesh(new T.BoxGeometry(0.2, 0.052, 0.785), M(ORO, 0.6, 0.3)); tapaCinta.position.copy(tapa.position); bisagra.add(tapaCinta);
-  sombras(caja); A.s.add(caja);
-  // camión
-  var camion = new T.Group(), oscuroM = M(0x1b1b1b, 0.5, 0.4), oroM = M(ORO3D, 0.85, 0.28);
-  var chasis = new T.Mesh(new T.BoxGeometry(3.0, 0.2, 1.25), oscuroM); chasis.position.set(0, -1.06, 0); camion.add(chasis);
-  [[0, -0.88, 0.6, 3.0, 0.18, 0.06], [0, -0.88, -0.6, 3.0, 0.18, 0.06], [-1.48, -0.88, 0, 0.06, 0.18, 1.25]].forEach(function (q) { var b = new T.Mesh(new T.BoxGeometry(q[3], q[4], q[5]), oscuroM); b.position.set(q[0], q[1], q[2]); camion.add(b); });
-  var cabina = new T.Mesh(new T.BoxGeometry(0.95, 0.95, 1.2), oroM); cabina.position.set(1.95, -0.5, 0); camion.add(cabina);
-  var vidrio = new T.Mesh(new T.BoxGeometry(0.4, 0.36, 1.21), M(0x222a30, 0.9, 0.08)); vidrio.position.set(2.2, -0.32, 0); camion.add(vidrio);
-  var luzF = new T.Mesh(new T.BoxGeometry(0.03, 0.1, 0.18), new T.MeshBasicMaterial({ color: 0xfff3c4 })); luzF.position.set(2.43, -0.82, 0.42); camion.add(luzF); var luzF2 = luzF.clone(); luzF2.position.z = -0.42; camion.add(luzF2);
-  var ruedas = [];
-  [[-0.9, 0.62], [-0.9, -0.62], [1.85, 0.62], [1.85, -0.62]].forEach(function (q) {
-    var r = new T.Group(); r.position.set(q[0], -1.3, q[1]);
-    var llanta = new T.Mesh(new T.CylinderGeometry(0.32, 0.32, 0.24, 40), M(0x111111, 0.1, 0.8)); llanta.rotation.x = Math.PI / 2; r.add(llanta);
-    var rin = new T.Mesh(new T.CylinderGeometry(0.15, 0.15, 0.25, 6), oroM); rin.rotation.x = Math.PI / 2; r.add(rin);
-    ruedas.push(r); camion.add(r);
-  });
-  sombras(camion); A.s.add(camion);
+  var chispas1 = brillo(80, 1.7); A.s.add(chispas1);
   avisarLogo.push(function () {
-    logos.forEach(function (p) { p.material.map = p.cual === "oro" ? texOro : texNeg; p.material.needsUpdate = true; });
-    logoFlota.material.map = texOro; logoFlota.material.needsUpdate = true; etiLogo.material.map = texOro; etiLogo.material.needsUpdate = true;
+    logoP.material.map = texOro; logoP.material.needsUpdate = true;
+    logoFlota.material.map = texOro; logoFlota.material.needsUpdate = true;
   });
   if (texOro) avisarLogo[avisarLogo.length - 1]();
+  var colNeg = new T.Color(0x2a2a2a), colOro = new T.Color(0xffd86b);
 
+  var finT = null;
   function escena1(p, t) {
     gigante($("g1"), p);
-    // 1) tu logo: flota y se dibuja el contorno
-    var dib = ease(seg(p, 0.02, 0.16));
-    contorno.progreso(dib); contorno.material.opacity = 1 - seg(p, 0.5, 0.56);
-    logoFlota.material.opacity = seg(p, 0.0, 0.05) * (1 - seg(p, 0.16, 0.22));
-    logoFlota.position.y = -0.2 + Math.sin(t * 1.6) * 0.04; logoFlota.rotation.y = Math.sin(t * 0.9) * 0.25 * (1 - seg(p, 0.12, 0.2));
-    logoFlota.scale.setScalar(0.85 + 0.15 * ease(seg(p, 0, 0.08)));
-    // 2) impresión capa por capa
-    var b = ease(seg(p, 0.18, 0.52)), alto = lerp(-1.36, 0.82, b);
-    corteY.constant = b >= 1 ? 50 : alto;
-    imp1.op(seg(p, 0.14, 0.2) * (1 - seg(p, 0.53, 0.58)));
-    imp1.g.position.y = -2.2 * seg(p, 0.53, 0.6);
-    var mov = b > 0 && b < 1 ? 1 : 0.15;
-    imp1.mover(alto, Math.sin(t * 7 + p * 90) * 0.72 * mov, Math.cos(t * 5.3 + p * 60) * 0.06);
-    capaLuz.position.y = alto; capaLuz.visible = b > 0 && b < 1;
-    // 3) colores: el negro barre sobre el dorado
-    var c = ease(seg(p, 0.56, 0.66)), sx = c <= 0 ? -100 : c >= 1 ? 100 : lerp(-0.95, 0.95, c);
-    corteOro.constant = -sx; corteNeg.constant = sx;
-    // giro para lucir el 3D + argolla + destellos
-    var giro = ease(seg(p, 0.64, 0.77));
-    aro.visible = p > 0.66; aro.scale.setScalar(back(seg(p, 0.66, 0.7)) || 0.001);
-    chispas1.material.opacity = Math.sin(seg(p, 0.6, 0.78) * Math.PI) * 0.95; chispas1.rotation.y = t * 0.3; chispas1.position.y = -0.2;
-    // 4) a la caja y al camión
-    var enCaja = ease(seg(p, 0.77, 0.83)), tapaC = ease(seg(p, 0.83, 0.86)), camIn = ease(seg(p, 0.86, 0.9)), salto = ease(seg(p, 0.9, 0.935)), camOut = ease(seg(p, 0.935, 0.995));
-    var cajaX = 1.7, cajaY = -1.31;
-    var flota = p < 0.77 ? Math.sin(t * 1.3) * 0.03 * seg(p, 0.6, 0.66) : 0;
-    llav.position.set(lerp(0, cajaX, enCaja), lerp(-0.28 + flota, cajaY + 0.05, enCaja) + Math.sin(enCaja * Math.PI) * 0.9, lerp(0, 0.05, enCaja));
-    llav.scale.setScalar(lerp(1, 0.18, enCaja));
-    llav.rotation.set(Math.sin(enCaja * Math.PI) * 0.6, giro * Math.PI * 2 + enCaja * 1.2, 0);
-    llav.visible = enCaja < 0.995;
-    var camX = lerp(-11, 0, camIn) + camOut * 13;
-    camion.position.x = camX; camion.visible = p > 0.85;
-    ruedas.forEach(function (r) { r.rotation.z = -camX / 0.32; });
-    caja.visible = p > 0.74; caja.scale.setScalar(back(seg(p, 0.74, 0.78)) || 0.001);
-    var bx = salto < 1 ? lerp(cajaX, camX - 0.45, salto) : camX - 0.45, by = lerp(cajaY, -0.65, salto) + Math.sin(salto * Math.PI) * 0.9;
-    caja.position.set(bx, by, 0.05); caja.rotation.z = Math.sin(salto * Math.PI) * 0.35;
-    bisagra.rotation.x = -(1 - tapaC) * 2.1;
-    // cámara de cine
-    A.radio = p < 0.56 ? lerp(1.55, 2.25, seg(p, 0.12, 0.22)) : p < 0.74 ? lerp(2.25, 1.75, seg(p, 0.56, 0.64)) : lerp(1.75, 3.6, seg(p, 0.74, 0.86));
-    A.mira.set(lerp(0, 0.6, seg(p, 0.74, 0.86)), lerp(-0.2, p < 0.56 ? 0.3 : -0.2, seg(p, 0.14, 0.22)) - 0.5 * seg(p, 0.74, 0.86) + 0.5 * seg(p, 0.5, 0.58) * 0, 0);
-    A.yaw = lerp(-0.42, 0.42, p) + Math.sin(t * 0.25) * 0.03; A.alt = 0.12 + 0.14 * seg(p, 0.16, 0.3) - 0.1 * seg(p, 0.5, 0.6) + 0.06 * seg(p, 0.74, 0.86);
+    // 1) la idea: el logo flota
+    logoFlota.material.opacity = seg(p, 0.0, 0.04) * (1 - seg(p, 0.12, 0.18));
+    logoFlota.position.y = -0.3 + Math.sin(t * 1.6) * 0.05 - seg(p, 0.1, 0.18) * 0.6;
+    logoFlota.rotation.y = Math.sin(t * 0.9) * 0.3 * (1 - seg(p, 0.1, 0.18));
+    logoFlota.scale.setScalar(0.85 + 0.15 * ease(seg(p, 0, 0.06)) - 0.3 * seg(p, 0.1, 0.18));
+    // 2) se imprime: primero la base en negro, luego el 3G en dorado
+    var b1 = seg(p, 0.16, 0.25), b2 = ease(seg(p, 0.26, 0.6));
+    var alto = b2 > 0 ? lerp(BASE_TOP, LOGO_TOP, b2) : lerp(CAMA, BASE_TOP, b1);
+    var listo = b2 >= 1;
+    corteY.constant = listo ? 50 : (p < 0.16 ? CAMA - 0.01 : alto);
+    imp1.op(seg(p, 0.11, 0.17) * (1 - seg(p, 0.61, 0.66)));
+    imp1.g.position.y = -2.4 * seg(p, 0.61, 0.68);
+    var mov = !listo && p > 0.16 ? 1 : 0.15, ancho = b2 > 0 ? 0.95 : 1.05;
+    imp1.mover(alto, Math.sin(t * 7 + p * 90) * ancho * mov, Math.cos(t * 5.3 + p * 60) * (b2 > 0 ? 0.12 : 0.3) * mov);
+    if (imp1.gota) imp1.gota.material.color.copy(b2 > 0 ? colOro : colNeg);
+    capaLuz.position.y = alto; capaLuz.visible = p > 0.16 && !listo;
+    capaLuz.scale.set(b2 > 0 ? 0.85 : 1, 1, b2 > 0 ? 0.45 : 1);
+    // 3) terminada: gira para lucirse y brilla
+    var giro = ease(seg(p, 0.64, 0.8));
+    if (p >= 0.8 && finT === null) finT = t;
+    pieza.rotation.y = giro * Math.PI * 2 + (finT === null ? 0 : (t - finT) * 0.35);
+    $("ir-cat").classList.toggle("fin", p >= 0.79);
+    pieza.position.y = 0.12 * ease(seg(p, 0.64, 0.72));
+    chispas1.material.opacity = Math.sin(seg(p, 0.62, 0.84) * Math.PI) * 0.95; chispas1.rotation.y = t * 0.3; chispas1.position.y = -0.4;
+    // 4) zoom al dorado: entra a la pieza y la pantalla queda en crema
+    var zoom = ease(seg(p, 0.8, 0.97));
+    $("velo1").style.opacity = seg(p, 0.9, 0.985);
+    $("pista1").querySelector(".textos").style.opacity = 1 - seg(p, 0.86, 0.92);
+    var rBase = p < 0.6 ? lerp(1.75, 2.45, seg(p, 0.1, 0.2)) : lerp(2.45, 1.85, seg(p, 0.6, 0.7));
+    A.radio = zoom > 0 ? lerp(1.85, 0.04, Math.pow(zoom, 0.8)) : rBase;
+    var miraY = p < 0.6 ? lerp(-0.45, 0.25, seg(p, 0.1, 0.2)) : lerp(0.25, -0.3, seg(p, 0.6, 0.7));
+    A.mira.set(lerp(0, -0.22, zoom), lerp(miraY, -0.18, zoom), lerp(0, 0.16, zoom));
+    A.yaw = lerp(lerp(-0.42, 0.42, Math.min(p, 0.8) / 0.8) + Math.sin(t * 0.25) * 0.03, 0, zoom);
+    A.alt = lerp(0.12 + 0.16 * seg(p, 0.14, 0.3) - 0.1 * seg(p, 0.55, 0.66), 0, zoom);
     A.pintar();
-    var cta1 = $("cta1"); cta1.classList.toggle("on", p > 0.94 && E1.el.getBoundingClientRect().bottom > window.innerHeight * 0.92);
-    marcar(E1, p < 0.17 ? 0 : p < 0.55 ? 1 : p < 0.76 ? 2 : 3);
+    marcar(E1, p < 0.15 ? 0 : p < 0.27 ? 1 : p < 0.63 ? 2 : 3);
   }
 
-  /* ---------- Escena 2: archivo o idea en 3D ---------- */
-  var B = nuevo($("c2"), true);
-  var perfil = [[0.001, -1.2], [0.56, -1.2], [0.64, -1.1], [0.74, -0.8], [0.82, -0.38], [0.8, 0.05], [0.66, 0.48], [0.45, 0.82], [0.37, 1.02], [0.4, 1.14], [0.46, 1.2], [0.4, 1.22], [0.33, 1.12], [0.31, 0.98]];
-  var radioEn = function (y) { for (var i = 1; i < 9; i++) { var a = perfil[i - 1], b2 = perfil[i]; if (y >= a[1] && y <= b2[1]) return lerp(a[0], b2[0], (y - a[1]) / Math.max(1e-6, b2[1] - a[1])); } return 0.4; };
-  var vasoY = -0.12;
-  var geoV = new T.LatheGeometry(perfil.map(function (q) { return new T.Vector2(q[0], q[1]); }), 160);
-  var corteV = new T.Plane(new T.Vector3(0, -1, 0), -5);
-  var vaso = new T.Mesh(geoV, M(ORO3D, 0.92, 0.24, { side: T.DoubleSide, clippingPlanes: [corteV], clipShadows: true, bumpMap: rayasCon(1, 60), bumpScale: 0.01 }));
-  vaso.position.y = vasoY; sombras(vaso); B.s.add(vaso);
-  var corteW = new T.Plane(new T.Vector3(0, -1, 0), -5);
-  var alambre = new T.Mesh(new T.LatheGeometry(perfil.slice(0, 11).map(function (q) { return new T.Vector2(q[0], q[1]); }), 28), new T.MeshBasicMaterial({ color: ORO, wireframe: true, transparent: true, opacity: 0.5, clippingPlanes: [corteW] }));
-  alambre.position.y = vasoY; B.s.add(alambre);
-  var rebanadas = new T.Group(); rebanadas.position.y = vasoY; B.s.add(rebanadas);
-  for (var yy = -1.15; yy < 1.18; yy += 0.07) {
-    var rc = radioEn(yy) + 0.01, pts = []; for (var k = 0; k <= 72; k++) { var an = k / 72 * Math.PI * 2; pts.push(new T.Vector3(Math.cos(an) * rc, 0, Math.sin(an) * rc)); }
-    var ln = new T.Line(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: 0xffd86b, transparent: true })); ln.position.y = yy; ln.base = yy; rebanadas.add(ln);
-  }
-  // archivo STL
-  var hoja = (function () {
-    var c = document.createElement("canvas"); c.width = 440; c.height = 560; var x = c.getContext("2d");
-    x.fillStyle = "#F4EFE6"; x.fillRect(0, 0, 440, 560);
-    x.fillStyle = "#d9cfbc"; x.beginPath(); x.moveTo(330, 0); x.lineTo(440, 110); x.lineTo(330, 110); x.closePath(); x.fill();
-    x.fillStyle = "#0E0E0E"; x.beginPath(); x.moveTo(330, 0); x.lineTo(440, 110); x.lineTo(440, 0); x.closePath(); x.fill();
-    x.strokeStyle = "#B8902F"; x.lineWidth = 12; x.lineJoin = "round"; var cx = 220, cy = 220, s = 80;
-    x.beginPath(); x.moveTo(cx, cy - s); x.lineTo(cx + s, cy - s / 2); x.lineTo(cx + s, cy + s / 2); x.lineTo(cx, cy + s); x.lineTo(cx - s, cy + s / 2); x.lineTo(cx - s, cy - s / 2); x.closePath(); x.moveTo(cx - s, cy - s / 2); x.lineTo(cx, cy); x.lineTo(cx + s, cy - s / 2); x.moveTo(cx, cy); x.lineTo(cx, cy + s); x.stroke();
-    x.fillStyle = "#E8B931"; x.beginPath(); x.moveTo(110, 390); x.arcTo(330, 390, 330, 490, 26); x.arcTo(330, 490, 110, 490, 26); x.arcTo(110, 490, 110, 390, 26); x.arcTo(110, 390, 330, 390, 26); x.fill();
-    x.fillStyle = "#0E0E0E"; x.font = "800 70px Outfit, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("STL", 220, 442);
-    var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 8; return t;
-  })();
-  var archivo3 = new T.Group();
-  var hojaC = new T.Mesh(new T.BoxGeometry(1.1, 1.4, 0.05), M(0xF4EFE6, 0, 0.55)); archivo3.add(hojaC);
-  var hojaF = new T.Mesh(new T.PlaneGeometry(1.1, 1.4), new T.MeshStandardMaterial({ map: hoja, roughness: 0.5 })); hojaF.position.z = 0.026; archivo3.add(hojaF);
-  sombras(archivo3); B.s.add(archivo3);
-  // foco (idea)
-  var foco3 = new T.Group();
-  var vidrioF = new T.Mesh(new T.SphereGeometry(0.5, 48, 48), new T.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.28, roughness: 0.05, metalness: 0.1, emissive: 0xffc94d, emissiveIntensity: 0 })); foco3.add(vidrioF);
-  var filamento = new T.Mesh(new T.TorusKnotGeometry(0.11, 0.014, 96, 8, 2, 5), new T.MeshBasicMaterial({ color: 0x5a4a20 })); foco3.add(filamento);
-  var cuello = new T.Mesh(new T.CylinderGeometry(0.22, 0.26, 0.22, 32), M(0xd5d6da, 0.95, 0.2)); cuello.position.y = -0.52; foco3.add(cuello);
-  for (var r3 = 0; r3 < 3; r3++) { var rosca = new T.Mesh(new T.TorusGeometry(0.235, 0.028, 12, 40), M(0xc8c9ce, 0.95, 0.25)); rosca.rotation.x = Math.PI / 2; rosca.position.y = -0.66 - r3 * 0.075; foco3.add(rosca); }
-  var puntaF = new T.Mesh(new T.ConeGeometry(0.12, 0.12, 24), M(0x1a1a1a, 0.4, 0.5)); puntaF.rotation.x = Math.PI; puntaF.position.y = -0.9; foco3.add(puntaF);
-  var luzFoco = new T.PointLight(0xffc24d, 0, 7, 2); foco3.add(luzFoco);
-  var halo = (function () { var c = document.createElement("canvas"); c.width = c.height = 128; var x = c.getContext("2d"), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, "rgba(255,214,110,.9)"); g.addColorStop(.35, "rgba(232,185,49,.35)"); g.addColorStop(1, "rgba(232,185,49,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0 })); })();
-  halo.scale.set(2.6, 2.6, 1); foco3.add(halo);
-  sombras(foco3); vidrioF.castShadow = false; B.s.add(foco3);
-  // boceto: el lápiz dibuja la silueta del vaso
-  var sil = []; for (var i2 = 0; i2 < 11; i2++) sil.push(new T.Vector3(perfil[i2][0], perfil[i2][1] + vasoY, 0.95));
-  for (var i3 = 10; i3 >= 0; i3--) sil.push(new T.Vector3(-perfil[i3][0], perfil[i3][1] + vasoY, 0.95));
-  var boceto = tuboDibujo(sil, 0.014, 0xF4EFE6); B.s.add(boceto);
-  var lapiz = new T.Group();
-  var palo = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.9, 6), M(ORO, 0.3, 0.4)); palo.position.y = 0.55; lapiz.add(palo);
-  var madera = new T.Mesh(new T.ConeGeometry(0.06, 0.16, 6), M(0xe9cf9c, 0, 0.7)); madera.rotation.x = Math.PI; madera.position.y = 0.02; lapiz.add(madera);
-  var grafito = new T.Mesh(new T.ConeGeometry(0.022, 0.06, 8), M(0x222222, 0.3, 0.5)); grafito.rotation.x = Math.PI; grafito.position.y = -0.07; lapiz.add(grafito);
-  var goma = new T.Mesh(new T.CylinderGeometry(0.062, 0.062, 0.12, 12), M(0x111111, 0.6, 0.35)); goma.position.y = 1.03; lapiz.add(goma);
-  lapiz.rotation.z = 0.55; lapiz.rotation.x = 0.35; sombras(lapiz); B.s.add(lapiz);
-  var imp2 = impresora(true); B.s.add(imp2.g);
-  var capaAro = new T.Mesh(new T.TorusGeometry(1, 0.012, 8, 96), new T.MeshBasicMaterial({ color: 0xffd86b, transparent: true, opacity: 0.95 })); capaAro.rotation.x = Math.PI / 2; B.s.add(capaAro);
-  var chispas2 = brillo(90, 1.5); B.s.add(chispas2);
+  /* ---------- Modelos hechos en Blender: reemplazan las piezas simples cuando terminan de cargar ---------- */
+  function mejorar3d(gltf) {
+    var GLB = {};
+    gltf.scene.traverse(function (o) { if (o.isMesh) GLB[o.name] = o; });
+    var partes = function (pref) { return Object.keys(GLB).filter(function (k) { return k.indexOf(pref + "__") === 0; }).map(function (k) { return GLB[k]; }); };
+    var geo = function (pref) { var p = partes(pref)[0]; return p ? p.geometry : null; };
+    function matNombre(n, oscuro, transp) {
+      var x;
+      if (n === "pintura") x = new T.MeshPhysicalMaterial({ color: 0xC4870F, metalness: 0.85, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.15 });
+      else if (n === "luz") x = new T.MeshBasicMaterial({ color: 0xfff3c4 });
+      else {
+        var t = {
+          marco: [oscuro ? 0x2c2a26 : 0x1d1d1d, 0.7, 0.32], negro: [0x121212, 0.3, 0.45], goma: [0x0d0d0d, 0, 0.85], cama: [0x262626, 0.35, 0.55],
+          placa_imp: [0x34302a, 0.6, 0.3], oro: [ORO3D, 0.85, 0.28], aluminio: [0xc9cbd0, 0.95, 0.25], acero: [0xb5b8bd, 1, 0.2], laton: [0xc9a043, 1, 0.3],
+          ranura: [0x070707, 0.2, 0.6], pantalla: [0x0b0d10, 0.2, 0.15], carton: [0xB0814A, 0, 0.88], carton2: [0xA67845, 0, 0.85],
+          vidrio_osc: [0x1c2228, 0.9, 0.06], llanta: [0x141414, 0, 0.82], alambre: [0x8a8a8a, 0.9, 0.3], grafito: [0x222222, 0.3, 0.5],
+          madera: [0xe9cf9c, 0, 0.7], vidrio_int: [0xffffff, 0, 0.1]
+        }[n] || [0x777777, 0.3, 0.5];
+        x = M(t[0], t[1], t[2]);
+        if (n === "pantalla") { x.emissive = new T.Color(0x3a2a08); }
+        if (n === "vidrio_int") { x.transparent = true; x.opacity = 0.35; }
+      }
+      if (transp) x.transparent = true;
+      return x;
+    }
+    function armar(pref, fm) {
+      var g = new T.Group();
+      partes(pref).forEach(function (m) { g.add(new T.Mesh(m.geometry, fm(m.material.name))); });
+      return sombras(g);
+    }
+    var ocultar = function (lista) { lista.forEach(function (o) { o.visible = false; }); };
+    // rayas de impresión: coordenadas UV planas a partir de la posición
+    function uvPlano(g, rep) {
+      if (!g || g.attributes.uv) return g;
+      var p = g.attributes.position, uv = new Float32Array(p.count * 2);
+      for (var i = 0; i < p.count; i++) { uv[i * 2] = p.getX(i) * 0.5 + 0.5; uv[i * 2 + 1] = p.getY(i) * (rep || 7) / 7; }
+      g.setAttribute("uv", new T.BufferAttribute(uv, 2)); return g;
+    }
 
-  function escena2(p, t) {
-    gigante($("g2"), p);
-    // archivo: cae girando, se hace a un lado y vuela a la impresora
-    var cae = back(seg(p, 0.0, 0.08)), lado = ease(seg(p, 0.09, 0.18)), vuela = ease(seg(p, 0.5, 0.56));
-    var ax = lerp(0, -2.15, lado), ay = lerp(4.5, 0.15, cae), az = lerp(0.6, 0, lado), as = lerp(1, 0.78, lado);
-    archivo3.position.set(lerp(ax, 0, vuela), lerp(ay, 2.1, vuela) + Math.sin(t * 1.4) * 0.04 * lado, lerp(az, -0.2, vuela));
-    archivo3.scale.setScalar(lerp(as, 0.05, vuela));
-    archivo3.rotation.set(0.12 * lado, (1 - cae) * Math.PI * 3 + lado * 0.55 + vuela * 4, (1 - cae) * 0.4);
-    archivo3.visible = p < 0.56;
-    // el modelo 3D aparece en malla y se corta en capas
-    var dm = ease(seg(p, 0.1, 0.2));
-    corteW.constant = lerp(-1.3, 1.3, dm) - vasoY; alambre.visible = dm > 0 && p < 0.37; alambre.material.opacity = 0.5 * (1 - seg(p, 0.29, 0.36));
-    alambre.rotation.y = t * 0.2;
-    var corte = seg(p, 0.2, 0.29), abre = Math.sin(seg(p, 0.27, 0.37) * Math.PI) * 0.5;
-    rebanadas.children.forEach(function (l, i) { var n = rebanadas.children.length, vis = (n - i) / n <= corte + 0.001; l.visible = vis && p < 0.38; l.position.y = l.base * (1 + abre * 0.35); l.material.opacity = 1 - seg(p, 0.33, 0.37); });
-    // idea: el foco aparece, se enciende y un lápiz dibuja
-    var pop = back(seg(p, 0.3, 0.36)), enc = seg(p, 0.36, 0.42), vuelaF = ease(seg(p, 0.5, 0.56)), parpadeo = 0.85 + 0.15 * Math.sin(t * 9) * Math.sin(t * 3.1);
-    foco3.position.set(lerp(2.15, 0, vuelaF), lerp(0.35, 2.1, vuelaF) + Math.sin(t * 1.7) * 0.05, lerp(0, -0.2, vuelaF));
-    foco3.scale.setScalar(Math.max(0.001, lerp(pop * 0.8, 0.05, vuelaF))); foco3.visible = p > 0.3 && p < 0.56;
-    foco3.rotation.y = t * 0.4; foco3.rotation.z = Math.sin(t * 1.1) * 0.08;
-    vidrioF.material.emissiveIntensity = enc * 1.6 * parpadeo; vidrioF.material.opacity = 0.28 + enc * 0.45;
-    filamento.material.color.setRGB(lerp(0.35, 1, enc), lerp(0.29, 0.86, enc), lerp(0.13, 0.45, enc));
-    luzFoco.intensity = enc * 3 * parpadeo; halo.material.opacity = enc * 0.9 * parpadeo;
-    var trazo = ease(seg(p, 0.38, 0.49));
-    boceto.progreso(trazo); boceto.material.opacity = 1 - seg(p, 0.5, 0.56) * 0.8; boceto.visible = trazo > 0 && p < 0.62;
-    var punto = boceto.curva.getPointAt(Math.min(0.999, trazo)); lapiz.position.copy(punto); lapiz.visible = trazo > 0 && trazo < 1;
-    // impresión: la boquilla da vueltas siguiendo la forma
-    imp2.op(seg(p, 0.5, 0.55) * (1 - seg(p, 0.86, 0.9))); imp2.g.position.y = -2.2 * seg(p, 0.86, 0.92);
-    var im = ease(seg(p, 0.56, 0.86)), h = lerp(-1.36, 1.14, im);
-    corteV.constant = im >= 1 ? 50 : (im <= 0 ? -5 : h);
-    var rN = radioEn(h - vasoY) + 0.03, ang = t * 5 + p * 220;
-    imp2.mover(h, im > 0 && im < 1 ? Math.cos(ang) * rN : 0, im > 0 && im < 1 ? Math.sin(ang) * rN : 0);
-    capaAro.visible = im > 0 && im < 1; capaAro.position.y = h; capaAro.scale.setScalar(rN);
-    // final: la pieza gira, sube y brilla
-    var fin = ease(seg(p, 0.88, 0.96));
-    vaso.position.y = vasoY + fin * 0.2; vaso.rotation.y = fin * Math.PI * 1.5 + (p > 0.9 ? t * 0.35 : 0);
-    chispas2.material.opacity = fin * 0.95; chispas2.rotation.y = -t * 0.25; chispas2.position.y = 0.1;
-    // cámara
-    B.radio = p < 0.5 ? lerp(1.7, 2.75, seg(p, 0.08, 0.18)) : p < 0.88 ? lerp(2.75, 2.2, seg(p, 0.5, 0.58)) : lerp(2.2, 1.65, seg(p, 0.88, 0.97));
-    B.mira.set(0, lerp(0.15, 0.3, seg(p, 0.5, 0.58)) - 0.15 * seg(p, 0.88, 0.97), 0);
-    B.yaw = lerp(0.38, -0.38, p) + Math.sin(t * 0.22) * 0.03; B.alt = 0.1 + 0.18 * seg(p, 0.5, 0.6) - 0.12 * seg(p, 0.86, 0.95);
-    B.pintar();
-    var cta2 = $("cta2"); cta2.classList.toggle("on", p > 0.93 && E2.el.getBoundingClientRect().bottom > window.innerHeight * 0.92);
-    marcar(E2, p < 0.29 ? 0 : p < 0.5 ? 1 : p < 0.88 ? 2 : 3);
+    // la pieza impresa: base negra + logo 3G de pie en dorado
+    var gBase = geo("pieza_base"), gLogo = geo("pieza_logo");
+    if (gBase) { baseP.geometry = uvPlano(gBase, 25); baseP.position.y = 0; }
+    if (gLogo) { logoP.visible = false; var lg = new T.Mesh(uvPlano(gLogo, 33), matLogo); lg.castShadow = lg.receiveShadow = true; pieza.add(lg); }
+    // impresoras
+    [imp1].forEach(function (im) { im.mejorar(armar, matNombre, geo); });
+
   }
+  if (T.GLTFLoader) new T.GLTFLoader().load("img/3d/modelos.glb", function (g) { try { mejorar3d(g); } catch (e) { console.warn("modelos 3D:", e); } if (window.__arranca) setTimeout(window.__arranca, 150); }, undefined, function () {});
 
   var E1 = { el: $("pista1"), f: escena1, o: 0, a: 0, k: -1, caps: [].slice.call(document.querySelectorAll("#pista1 .cap")), pts: [].slice.call($("pt1").children) };
-  var E2 = { el: $("pista2"), f: escena2, o: 0, a: 0, k: -1, caps: [].slice.call(document.querySelectorAll("#pista2 .cap")), pts: [].slice.call($("pt2").children) };
-  var escenas = [E1, E2];
-  var heroIn = $("heroIn"), barra = $("barra"), top = $("top");
+  var escenas = [E1];
+  var barra = $("barra"), top = $("top");
+  var inicio = null, DURA = 6200, FIN = 0.8;
+  // arranca cuando cargan los modelos de Blender (o a los 2.5 s, lo que pase primero)
+  window.__arranca = function () { if (inicio === null) inicio = performance.now(); };
+  setTimeout(window.__arranca, 2500);
   var suave = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   function leer() {
     var vh = window.innerHeight;
-    escenas.forEach(function (s) { var r = s.el.getBoundingClientRect(); s.o = clamp(-r.top / (r.height - vh), 0, 1); });
-    var t = clamp(window.scrollY / vh, 0, 1);
-    heroIn.style.transform = "translateY(" + (t * 120) + "px) scale(" + (1 - t * .18) + ")";
-    heroIn.style.opacity = 1 - t * 1.2;
-    var r2 = E2.el.getBoundingClientRect(), n = clamp((vh - r2.top) / (vh * 0.8), 0, 1);
+    var n = 0;
     var mix = function (a, b) { return Math.round(lerp(a, b, n)); };
     document.body.style.background = "rgb(" + mix(246, 14) + "," + mix(242, 14) + "," + mix(234, 14) + ")";
     top.classList.toggle("osc", n > 0.5);
@@ -697,6 +746,7 @@
   function bucle(ms) {
     requestAnimationFrame(bucle);
     var t = ms / 1000, vh = window.innerHeight;
+    if (inicio !== null) E1.o = suave ? Math.min(1, (ms - inicio) / DURA) * FIN : FIN;
     escenas.forEach(function (s) {
       s.a = suave ? s.a + (s.o - s.a) * 0.12 : s.o;
       if (Math.abs(s.o - s.a) < 0.0004) s.a = s.o;
@@ -723,6 +773,85 @@
   // Las dos opciones se abren abajo, en la misma página (solo una a la vez)
   var focoImp = $("foco-imp"), subImp = $("sub-imp"), focoLlav = $("foco-llav"), subLlav = $("sub-llav");
   var ir = function (el) { setTimeout(function () { el.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "start" }); }, 60); };
+  // ===== Catálogo: productos y ficha =====
+  var C = "img/cat/", G = "img/cat/g/";
+  var PROD = {
+    nombres: { n: "Llaveros con nombre", eti: "Llaveros", p: "Q20 c/u · Q15 desde 10", img: "ll-nombres",
+      fotos: [C+"ll-nombres"],
+      d: "El nombre que quieras, en la letra y los colores que elijas. Perfectos para regalos, mochilas, recuerdos de fiesta o para marcar tus cosas.",
+      l: ["Q20 cada uno · Q15 c/u desde 10 unidades", "Nombres para lápices: Q10 · Q8 c/u desde 15", "Escoge entre más de 14 colores", "Nos mandas los nombres por WhatsApp y listo"] },
+    logo: { n: "Llaveros con logotipo", eti: "Llaveros", p: "Desde Q6", img: "ll-logo",
+      fotos: [C+"ll-logo", C+"ll-negocio2", C+"ll-marca", C+"ll-cp", C+"ll-negocio"],
+      d: "Tu logotipo tal como es, convertido en llavero. Para negocios, marcas, empresas y eventos: mismo logo, mismos colores, todas las piezas iguales.",
+      l: ["Desde Q6 por unidad", "Mejor precio por mayoreo", "Sube tu logo y míralo en 3D antes de pedir"],
+      extra: ["Crear mi llavero con mi logo", function () { cerrarFicha(); mostrar("llav"); ir($("sub-llav")); }] },
+    personal: { n: "Llaveros personalizados", eti: "Llaveros", p: "Cotizar", img: "ll-frases",
+      fotos: [C+"ll-frases"],
+      d: "Lo diseñamos contigo desde cero: frases, formas, colores y detalles como tú lo quieras. Nos cuentas tu idea y te mandamos una propuesta.",
+      l: ["Frases, formas, dibujos o lo que imagines", "Tú decides colores y tamaño", "Te enviamos el diseño antes de imprimir"] },
+    tres: { n: "Llaveros 3D", eti: "Llaveros", p: "Cotizar", img: "ll-3d-rosa",
+      fotos: [C+"ll-3d-rosa", C+"ll-3d-naranja"],
+      d: "Figuras con volumen de verdad, no solo planas. Algunas son articuladas y se mueven.",
+      l: ["Figuras en 3D completas", "Varios colores disponibles", "Ideales para regalar o coleccionar"] },
+    eventos: { n: "Llaveros para eventos", eti: "Productos", p: "Cotizar", img: "p-perritos",
+      fotos: [C+"p-perritos", C+"p-halloween"],
+      d: "Recuerdos para bodas, bautizos, cumpleaños, empresas y fiestas temáticas. Hacemos desde pocas hasta cientos de unidades, todas iguales.",
+      l: ["Diseño según el tema de tu evento", "Precio especial por cantidad", "Cuéntanos la fecha de tu evento para planificar"] },
+    articulados: { n: "Articulados", eti: "Productos", p: "Cotizar", img: "p-cocodrilo",
+      fotos: [C+"p-cocodrilo", C+"p-articulados"],
+      d: "Figuras que se mueven: cocodrilos, dinosaurios y más, impresas en una sola pieza, sin armar.",
+      l: ["Se mueven de verdad", "En el color que quieras", "Un regalo que a todos les encanta"] },
+    medallas: { n: "Medallas y trofeos", eti: "Productos", p: "Cotizar", img: "p-medallas",
+      fotos: [C+"p-medallas"],
+      d: "Medallas y trofeos para carreras, torneos y eventos, con tu diseño y tus colores.",
+      l: ["Con el logo o diseño de tu evento", "Para pocos o muchos participantes"] },
+    letrero: { n: "Letrero con nombre", eti: "Productos", p: "Cotizar", img: "p-letrero",
+      fotos: [C+"p-letrero"],
+      d: "Tu nombre o la palabra que quieras, en la letra que elijas. Para decorar cuartos, fiestas, mesas de regalos y negocios.",
+      l: ["Escoge letra, color y tamaño", "Para regalo o decoración"] },
+    placa: { n: "Placa con tu nombre", eti: "Productos", p: "Cotizar", img: "p-placa",
+      fotos: [C+"p-placa"],
+      d: "Placas con nombre o mensaje en relieve y a colores. Para escritorios, puertas, regalos y sorpresas.",
+      l: ["Texto en relieve", "Combinación de colores a tu gusto"] },
+    archivo: { n: "Imprime tu archivo", eti: "Productos", p: "Cotizar", img: "p-piezas",
+      fotos: [C+"p-piezas"],
+      d: "¿Ya tienes tu archivo? Lo imprimimos: piezas, repuestos, soportes, engranajes y lo que necesites.",
+      l: ["Archivos STL, OBJ o 3MF", "Te damos un precio aproximado al momento"],
+      extra: ["Subir mi archivo", function () { cerrarFicha(); mostrar("imp"); var b = document.querySelector('.opc[data-p="archivo"]'); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); ir($("p-archivo")); }] },
+    navidad: { n: "Adornos navideños", eti: "Productos", p: "Cotizar", img: "p-adornos",
+      fotos: [C+"p-adornos", C+"p-arbolitos"],
+      d: "Adornos para tu árbol, tu mesa o para regalar en Navidad. Algunos son articulados y se mueven.",
+      l: ["Estrellas, esferas, arbolitos y más", "Para regalar o vender en temporada"],
+      extra: ["Ver catálogo de Navidad", function () { location.href = "navidad.html"; }] }
+  };
+  var src = function (x) { return x + ".webp"; };
+  [].slice.call(document.querySelectorAll(".t-grid[data-ids]")).forEach(function (g) {
+    g.innerHTML = g.dataset.ids.split(" ").map(function (id) { var p = PROD[id];
+      return '<button type="button" class="t-prod" data-id="' + id + '"><span class="t-img"><img loading="lazy" src="' + C + p.img + '.webp" alt="' + p.n + '"></span><b>' + p.n + '</b><small>' + p.p + '</small><span class="t-mas-f">Ver más</span></button>'; }).join("");
+  });
+  var ficha = $("ficha"), tira = $("f-tira"), puntos = $("f-puntos"), extraFn = null, ultimo = null;
+  function abrirFicha(id) {
+    var p = PROD[id]; if (!p) return; ultimo = document.activeElement;
+    $("f-eti").textContent = p.eti; $("f-tit").textContent = p.n; $("f-precio").textContent = p.p; $("f-desc").textContent = p.d;
+    $("f-lista").innerHTML = p.l.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+    tira.innerHTML = p.fotos.map(function (x, i) { return '<figure class="' + (x.indexOf(G) === 0 ? "" : "limpia") + '"><img src="' + src(x) + '" alt="' + p.n + " foto " + (i + 1) + '"' + (i ? ' loading="lazy"' : "") + "></figure>"; }).join("");
+    puntos.innerHTML = p.fotos.length > 1 ? p.fotos.map(function (x, i) { return '<button type="button" aria-label="Foto ' + (i + 1) + '"' + (i ? "" : ' class="on"') + "></button>"; }).join("") : "";
+    tira.scrollLeft = 0; $("f-izq").hidden = $("f-der").hidden = p.fotos.length < 2;
+    $("f-wa").href = "https://wa.me/50238775069?text=" + encodeURIComponent("Hola 3G, me interesa: " + p.n + ". ¿Me das más información?");
+    var ex = $("f-extra"); if (p.extra) { ex.hidden = false; ex.textContent = p.extra[0]; extraFn = p.extra[1]; } else { ex.hidden = true; extraFn = null; }
+    ficha.hidden = false; document.body.classList.add("f-abierta"); ficha.querySelector(".f-x").focus({ preventScroll: true });
+  }
+  function cerrarFicha() { ficha.hidden = true; document.body.classList.remove("f-abierta"); if (ultimo && ultimo.focus) ultimo.focus({ preventScroll: true }); }
+  document.addEventListener("click", function (e) { var t = e.target.closest(".t-prod"); if (t) abrirFicha(t.dataset.id); });
+  ficha.addEventListener("click", function (e) { if (e.target.closest("[data-cerrar]")) cerrarFicha(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !ficha.hidden) cerrarFicha(); });
+  $("f-extra").addEventListener("click", function () { if (extraFn) extraFn(); });
+  puntos.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; var i = [].indexOf.call(puntos.children, b); irFoto(i); });
+  function irFoto(i) { var n = tira.children.length; i = (i + n) % n; tira.scrollLeft = i * tira.clientWidth; }
+  function fotoActual() { return Math.round(tira.scrollLeft / Math.max(1, tira.clientWidth)); }
+  $("f-izq").addEventListener("click", function () { irFoto(fotoActual() - 1); });
+  $("f-der").addEventListener("click", function () { irFoto(fotoActual() + 1); });
+  tira.addEventListener("scroll", function () { var i = Math.round(tira.scrollLeft / Math.max(1, tira.clientWidth)); [].forEach.call(puntos.children, function (b, k) { b.classList.toggle("on", k === i); }); });
   function mostrar(cual) {
     subLlav.classList.toggle("on", cual === "llav"); focoLlav.setAttribute("aria-expanded", cual === "llav" ? "true" : "false");
     subImp.classList.toggle("on", cual === "imp"); focoImp.setAttribute("aria-expanded", cual === "imp" ? "true" : "false");
@@ -730,7 +859,7 @@
   focoLlav.addEventListener("click", function () { var abre = !subLlav.classList.contains("on"); mostrar(abre ? "llav" : ""); if (abre) ir(subLlav); });
   focoImp.addEventListener("click", function () { var abre = !subImp.classList.contains("on"); mostrar(abre ? "imp" : ""); if (abre) ir(subImp); });
   // el botón de la escena del llavero abre la opción aquí abajo
-  $("cta1").addEventListener("click", function (e) { e.preventDefault(); mostrar("llav"); ir(subLlav); });
+  if ($("cta1")) $("cta1").addEventListener("click", function (e) { e.preventDefault(); mostrar("llav"); ir(subLlav); });
   // "¿Aún no tienes tu logotipo?" (desde Crea tu llavero) abre "Tengo una idea"
   window.abrirIdea = function () {
     mostrar("imp");
