@@ -303,6 +303,16 @@
     @keyframes fSube { from { transform: translateY(100%) } }
   }
   body.f-abierta { overflow: hidden; }
+/* cantidad libre */
+  .cant-libre { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+  .cant-libre input[type=range] { flex: 1; min-width: 0; height: 8px; border-radius: 99px; -webkit-appearance: none; appearance: none; accent-color: #FFC21A; background: linear-gradient(90deg, #FFC21A var(--lleno, 10%), rgba(127,127,127,.28) var(--lleno, 10%)); outline: none; cursor: pointer; }
+  .cant-libre input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #FFC21A; border: 3px solid #161616; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .cant-libre input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #FFC21A; border: 3px solid #161616; }
+  .cant-num { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: .9rem; opacity: .9; }
+  .cant-num input { width: 76px; font: 800 1.1rem "Outfit", sans-serif; text-align: center; padding: 8px 6px; border-radius: 12px; border: 1.5px solid #FFC21A; background: transparent; color: inherit; }
+  /* aviso de vista previa: rojo y más grande */
+  .ll-vista, .vista-previa, .claro .ll-vista { color: #E5322D !important; border-left-color: #E5322D !important; font-size: 1.1rem !important; font-weight: 600; }
+  .ll-vista b, .vista-previa b, .claro .ll-vista b { color: #E5322D !important; font-size: 1.22rem; display: block; margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -366,6 +376,8 @@
           <div class="ll-col">
             <div class="ll-caja"><p class="ll-t">¿Cuántos colores?</p><div class="ll-chips" id="ll-ncol"></div><div class="ll-paleta" id="ll-paleta"></div><p class="nota" id="ll-nota-col"></p></div>
             <div class="ll-caja"><p class="ll-t">¿Cuántos quieres?</p><div class="ll-chips" id="ll-ncant"></div>
+              <div class="cant-libre"><input type="range" id="ll-rango" min="1" max="500" step="1" value="50" aria-label="Elige la cantidad">
+                <label class="cant-num"><input type="number" id="ll-num" min="1" max="500" step="1" value="50" inputmode="numeric" aria-label="Cantidad"><span>llaveros</span></label></div>
               <div class="ll-precio"><div><small>Cada uno</small><strong id="ll-pu">—</strong></div><div><small>Total</small><strong id="ll-pt">—</strong></div></div>
               <p class="nota">Precio de llaveros de 1 a 4 colores. Con más de 500, escríbenos.</p></div>
             <div class="ll-caja"><p class="ll-t">Tu nombre</p><input class="ll-in" id="ll-nombre" type="text" placeholder="¿Cómo te llamas?" autocomplete="given-name"></div>
@@ -1056,9 +1068,22 @@
       if (off) b.title = "Tu imagen tiene " + estado.maxK + (estado.maxK === 1 ? " color" : " colores"); else b.addEventListener("click", function () { estado.k = k; rehacer(); });
       ncol.appendChild(b); });
     var nc = $("#ll-ncant"); nc.innerHTML = "";
-    [10, 25, 50, 100, 250].forEach(function (n) { var b = document.createElement("button"); b.type = "button"; b.className = "chip" + (n === estado.cant ? " on" : ""); b.textContent = n; b.addEventListener("click", function () { estado.cant = n; pintarControles(); pintarPrecio(); }); nc.appendChild(b); });
+    [10, 25, 50, 100, 250].forEach(function (n) { var b = document.createElement("button"); b.type = "button"; b.className = "chip" + (n === estado.cant ? " on" : ""); b.textContent = n; b.addEventListener("click", function () { ponerCant(n); }); nc.appendChild(b); });
+    sincronizarCant();
     pintarPrecio();
   }
+  function ponerCant(n, desdeCampo) {
+    n = Math.round(Number(n)); if (!isFinite(n) || n < 1) n = 1; if (n > 500) n = 500;
+    estado.cant = n; sincronizarCant(desdeCampo); pintarPrecio();
+  }
+  function sincronizarCant(desdeCampo) {
+    var r = $("#ll-rango"), m = $("#ll-num"); if (r) r.value = estado.cant; if (m && (!desdeCampo || Number(m.value) !== estado.cant)) m.value = estado.cant;
+    if (r) r.style.setProperty("--lleno", ((estado.cant - 1) / 499 * 100) + "%");
+    [].forEach.call($("#ll-ncant").children, function (b) { b.classList.toggle("on", Number(b.textContent) === estado.cant); });
+  }
+  $("#ll-rango").addEventListener("input", function () { ponerCant(this.value); });
+  $("#ll-num").addEventListener("input", function () { if (this.value !== "") ponerCant(this.value, true); });
+  $("#ll-num").addEventListener("blur", function () { ponerCant(this.value || 1); });
   function pintarPrecio() {
     var k = Math.max(1, Math.min(4, (estado.pal || []).length || estado.k)), pu = PR[k - 1][tramo(estado.cant)];
     $("#ll-pu").textContent = "Q" + pu; $("#ll-pt").textContent = "Q" + pu * estado.cant;

@@ -1062,14 +1062,33 @@
 <!-- Contador de visitas (GoatCounter): no usa cookies. Las visitas desde localhost no se cuentan. -->
 <script data-goatcounter="https://estudio3g.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
-  // Cuenta cada vez que alguien toca un botón de WhatsApp (y de qué producto)
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="wa.me"]'); if (!a) return;
-    var tit = document.getElementById("f-tit"), ficha = document.getElementById("ficha");
-    var que = (a.id === "f-wa" && tit && ficha && !ficha.hidden) ? tit.textContent : (a.id || a.textContent || "boton").trim();
-    var slug = que.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "whatsapp-" + slug, title: "WhatsApp: " + que, event: true });
-  }, true);
+  // Cuenta cada toque en cualquier botón o enlace de WhatsApp (y cuál fue)
+  (function () {
+    var NOMBRES = { "wa-top": "Botón de arriba", "wa-pie": "Pie de página", "ll-pedir": "Crea tu llavero (pedido)",
+      "enviar-archivo": "Imprime tu archivo", "enviar-idea": "Tengo una idea", "enviar": "Pedido de Navidad", "ll-adjunta": "Crea tu llavero (pedido)" };
+    var ultimo = 0;
+    function esWa(el) {
+      if (!el || el === document.body) return false;
+      var href = el.getAttribute && (el.getAttribute("href") || "");
+      return /wa\.me|whatsapp/i.test(href) || /(^|\s)(wa|btn-wa)(\s|$)/.test(el.className || "") || /whats ?app/i.test(el.textContent || "");
+    }
+    function contar(que) {
+      var ahora = Date.now(); if (ahora - ultimo < 800) return; ultimo = ahora;
+      var slug = que.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "boton";
+      var v = { path: "whatsapp-" + slug, title: "WhatsApp: " + que, event: true };
+      if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count(v); return; }
+      // el contador aún no cargó: se manda directo
+      var u = "https://estudio3g.goatcounter.com/count?p=" + encodeURIComponent(v.path) + "&t=" + encodeURIComponent(v.title) + "&e=true&rnd=" + Math.random().toString(36).slice(2, 7);
+      if (!(navigator.sendBeacon && navigator.sendBeacon(u))) (new Image()).src = u;
+    }
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest && e.target.closest("a, button, [role=button]"); if (!esWa(el)) return;
+      var tit = document.getElementById("f-tit"), ficha = document.getElementById("ficha");
+      var que = (el.id === "f-wa" && tit && ficha && !ficha.hidden) ? tit.textContent : (NOMBRES[el.id] || (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40) || "Botón");
+      if (/navidad/.test(location.pathname) && el.id === "wa-pie") que = "Navidad: pie de página";
+      contar(que.trim());
+    }, true);
+  })();
 </script>
 </body>
 </html>
