@@ -395,7 +395,7 @@
 
   <div class="t-sec" id="c-cat">
     <h3>Productos</h3>
-    <div class="t-grid" data-ids="eventos articulados medallas letrero placa archivo navidad"></div>
+    <div class="t-grid" data-ids="eventos medallas archivo navidad"></div>
     
   </div>
 
@@ -788,8 +788,8 @@
   // ===== Catálogo: productos y ficha =====
   var C = "img/cat/", G = "img/cat/g/";
   var PROD = {
-    nombres: { n: "Llaveros con nombre", eti: "Llaveros", p: "Q20 c/u · Q15 desde 10", img: "ll-nombres",
-      fotos: [C+"ll-nombres", C+"ll-nombres2", C+"ll-nombres3"],
+    nombres: { n: "Llaveros con nombre", eti: "Llaveros", p: "Q20 c/u · Q15 desde 10", img: "ll-nombres-colores",
+      fotos: [C+"ll-nombres-colores", C+"ll-nombres"],
       d: "El nombre que quieras, en la letra y los colores que elijas. Perfectos para regalos, mochilas, recuerdos de fiesta o para marcar tus cosas.",
       l: ["Q20 cada uno · Q15 c/u desde 10 unidades", "Nombres para lápices: Q10 · Q8 c/u desde 15", "Escoge entre más de 14 colores", "Nos mandas los nombres por WhatsApp y listo"] },
     logo: { n: "Llaveros con logotipo", eti: "Llaveros", p: "Desde Q6", img: "ll-logo",
@@ -802,29 +802,17 @@
       d: "Lo diseñamos contigo desde cero: frases, formas, colores y detalles como tú lo quieras. Nos cuentas tu idea y te mandamos una propuesta.",
       l: ["Frases, formas, dibujos o lo que imagines", "Tú decides colores y tamaño", "Te enviamos el diseño antes de imprimir"] },
     tres: { n: "Llaveros 3D", eti: "Llaveros", p: "Cotizar", img: "ll-3d-rosa",
-      fotos: [C+"ll-3d-rosa", C+"ll-3d-naranja"],
+      fotos: [C+"ll-3d-rosa", C+"ll-3d-perritos", C+"ll-3d-naranja"],
       d: "Figuras con volumen de verdad, no solo planas. Algunas son articuladas y se mueven.",
       l: ["Figuras en 3D completas", "Varios colores disponibles", "Ideales para regalar o coleccionar"] },
-    eventos: { n: "Llaveros para eventos", eti: "Productos", p: "Cotizar", img: "p-perritos",
-      fotos: [C+"p-perritos", C+"p-cartas", C+"p-billetes", C+"p-halloween"],
-      d: "Recuerdos para bodas, bautizos, cumpleaños, empresas y fiestas temáticas. Hacemos desde pocas hasta cientos de unidades, todas iguales.",
+    eventos: { n: "Artículos para eventos", eti: "Productos", p: "Cotizar", img: "p-perritos",
+      fotos: [C+"p-perritos", C+"p-cartas", C+"p-billetes", C+"p-cocodrilo", C+"p-articulados", C+"p-halloween"],
+      d: "Recuerdos y detalles para bodas, bautizos, cumpleaños, empresas y fiestas temáticas: llaveros, figuras articuladas que se mueven y más. Hacemos desde pocas hasta cientos de unidades, todas iguales.",
       l: ["Diseño según el tema de tu evento", "Precio especial por cantidad", "Cuéntanos la fecha de tu evento para planificar"] },
-    articulados: { n: "Articulados", eti: "Productos", p: "Cotizar", img: "p-cocodrilo",
-      fotos: [C+"p-cocodrilo", C+"p-articulados"],
-      d: "Figuras que se mueven: cocodrilos, dinosaurios y más, impresas en una sola pieza, sin armar.",
-      l: ["Se mueven de verdad", "En el color que quieras", "Un regalo que a todos les encanta"] },
     medallas: { n: "Medallas y trofeos", eti: "Productos", p: "Cotizar", img: "p-medallas",
       fotos: [C+"p-medallas"],
       d: "Medallas y trofeos para carreras, torneos y eventos, con tu diseño y tus colores.",
       l: ["Con el logo o diseño de tu evento", "Para pocos o muchos participantes"] },
-    letrero: { n: "Letrero con nombre", eti: "Productos", p: "Cotizar", img: "p-letrero",
-      fotos: [C+"p-letrero"],
-      d: "Tu nombre o la palabra que quieras, en la letra que elijas. Para decorar cuartos, fiestas, mesas de regalos y negocios.",
-      l: ["Escoge letra, color y tamaño", "Para regalo o decoración"] },
-    placa: { n: "Placa con tu nombre", eti: "Productos", p: "Cotizar", img: "p-placa",
-      fotos: [C+"p-placa"],
-      d: "Placas con nombre o mensaje en relieve y a colores. Para escritorios, puertas, regalos y sorpresas.",
-      l: ["Texto en relieve", "Combinación de colores a tu gusto"] },
     archivo: { n: "Imprime tu archivo", eti: "Productos", p: "Cotizar", img: "p-piezas",
       fotos: [C+"p-piezas", C+"p-pieza"],
       d: "¿Ya tienes tu archivo? Lo imprimimos: piezas, repuestos, soportes, engranajes y lo que necesites.",
@@ -851,7 +839,7 @@
     tira.scrollLeft = 0; $("f-izq").hidden = $("f-der").hidden = p.fotos.length < 2;
     $("f-wa").href = "https://wa.me/50238775069?text=" + encodeURIComponent("Hola 3G, me interesa: " + p.n + ". ¿Me das más información?");
     var ex = $("f-extra"); if (p.extra) { ex.hidden = false; ex.textContent = p.extra[0]; extraFn = p.extra[1]; } else { ex.hidden = true; extraFn = null; }
-    ficha.hidden = false; document.body.classList.add("f-abierta"); ficha.querySelector(".f-x").focus({ preventScroll: true });
+    ficha.hidden = false; document.body.classList.add("f-abierta"); tira.scrollLeft = 0; requestAnimationFrame(function () { tira.scrollLeft = 0; }); ficha.querySelector(".f-x").focus({ preventScroll: true });
   }
   function cerrarFicha() { ficha.hidden = true; document.body.classList.remove("f-abierta"); if (ultimo && ultimo.focus) ultimo.focus({ preventScroll: true }); }
   document.addEventListener("click", function (e) { var t = e.target.closest(".t-prod"); if (t) abrirFicha(t.dataset.id); });
