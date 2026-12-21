@@ -213,10 +213,10 @@
       <div class="caja">
         <h3>¿Cuántos quieres?</h3>
         <div class="chips" id="ncant"></div>
-              <div class="cant-libre"><input type="range" id="rango" min="1" max="500" step="1" value="50" aria-label="Elige la cantidad">
-                <label class="cant-num"><input type="number" id="num" min="1" max="500" step="1" value="50" inputmode="numeric" aria-label="Cantidad"><span>llaveros</span></label></div>
+              <div class="cant-libre"><input type="range" id="rango" min="12" max="300" step="1" value="50" aria-label="Elige la cantidad">
+                <label class="cant-num"><input type="number" id="num" min="12" max="2000" step="1" value="50" inputmode="numeric" aria-label="Cantidad"><span>llaveros</span></label></div>
         <div class="precio"><div><small>Cada uno</small><strong id="pu">—</strong></div><div><small>Total</small><strong id="pt">—</strong></div></div>
-        <p class="nota">Precio de llaveros de 1 a 4 colores. Con más de 500, escríbenos.</p>
+        <p class="nota">Mismo precio de 1 a 4 colores. <b>12 a 24:</b> Q10 · <b>25 a 49:</b> Q9 · <b>50 a 99:</b> Q8 · <b>100 a 250:</b> Q7 c/u · <b>Más de 250:</b> te cotizamos. Pedido mínimo 12.</p>
       </div>
       <div class="caja campo">
         <h3>Tu nombre</h3>
@@ -237,8 +237,9 @@
 <script>
 (function () {
   var WA = "50238775069";
-  var PR = [[13, 11, 8, 6], [15, 13, 9, 7], [20, 15, 10, 8], [22, 17, 12, 10]];
-  var tramo = function (n) { return n <= 14 ? 0 : n <= 49 ? 1 : n < 100 ? 2 : 3; };
+  var PR = [[10, 9, 8, 7], [10, 9, 8, 7], [10, 9, 8, 7], [10, 9, 8, 7]];   // tarifa fija: mismo precio de 1 a 4 colores
+  var MIN_LL = 12, MAX_LL = 250;   // pedido mínimo 12; más de 250 se cotiza
+  var tramo = function (n) { return n < 25 ? 0 : n < 50 ? 1 : n < 100 ? 2 : 3; };
   var $ = function (s) { return document.querySelector(s); };
   var S = 420;                       // tamaño de trabajo (px)
   var estado = { img: null, k: 2, cant: 50, modelo: null };
@@ -409,25 +410,25 @@
       if (off) b.title = "Tu imagen tiene " + estado.maxK + (estado.maxK === 1 ? " color" : " colores"); else b.addEventListener("click", function () { estado.k = k; rehacer(); });
       ncol.appendChild(b); });
     var nc = $("#ncant"); nc.innerHTML = "";
-    [10, 25, 50, 100, 250].forEach(function (n) { var b = document.createElement("button"); b.type = "button"; b.className = "chip" + (n === estado.cant ? " on" : ""); b.textContent = n; b.addEventListener("click", function () { ponerCant(n); }); nc.appendChild(b); });
+    [12, 25, 50, 100, 250].forEach(function (n) { var b = document.createElement("button"); b.type = "button"; b.className = "chip" + (n === estado.cant ? " on" : ""); b.textContent = n; b.addEventListener("click", function () { ponerCant(n); }); nc.appendChild(b); });
     sincronizarCant();
     pintarPrecio();
   }
   function ponerCant(n, desdeCampo) {
-    n = Math.round(Number(n)); if (!isFinite(n) || n < 1) n = 1; if (n > 500) n = 500;
+    n = Math.round(Number(n)); if (!isFinite(n) || n < MIN_LL) n = MIN_LL; if (n > 2000) n = 2000;
     estado.cant = n; sincronizarCant(desdeCampo); pintarPrecio();
   }
   function sincronizarCant(desdeCampo) {
     var r = $("#rango"), m = $("#num"); if (r) r.value = estado.cant; if (m && (!desdeCampo || Number(m.value) !== estado.cant)) m.value = estado.cant;
-    if (r) r.style.setProperty("--lleno", ((estado.cant - 1) / 499 * 100) + "%");
+    if (r) r.style.setProperty("--lleno", ((Math.min(estado.cant, 300) - MIN_LL) / (300 - MIN_LL) * 100) + "%");
     [].forEach.call($("#ncant").children, function (b) { b.classList.toggle("on", Number(b.textContent) === estado.cant); });
   }
   $("#rango").addEventListener("input", function () { ponerCant(this.value); });
-  $("#num").addEventListener("input", function () { if (this.value !== "") ponerCant(this.value, true); });
-  $("#num").addEventListener("blur", function () { ponerCant(this.value || 1); });
+  $("#num").addEventListener("input", function () { if (this.value !== "" && Number(this.value) >= MIN_LL) ponerCant(this.value, true); });
+  $("#num").addEventListener("blur", function () { ponerCant(this.value || MIN_LL); });
   function pintarPrecio() {
     var k = Math.max(1, Math.min(4, (estado.pal || []).length || estado.k)), pu = PR[k - 1][tramo(estado.cant)];
-    $("#pu").textContent = "Q" + pu; $("#pt").textContent = "Q" + pu * estado.cant;
+    var cotiza = estado.cant > MAX_LL; $("#pu").textContent = cotiza ? "Cotiza" : "Q" + pu; $("#pt").textContent = cotiza ? "Te cotizamos" : "Q" + pu * estado.cant;
     var pal = $("#paleta"); pal.innerHTML = ""; (estado.pal || []).forEach(function (c) { var i = document.createElement("i"); i.style.background = "rgb(" + c.join(",") + ")"; pal.appendChild(i); });
     var t = estado.foto ? "Detectamos una foto: se imprime como placa redondeada. Para mejor resultado, usa un logo con fondo liso. " : "";
     t += "Tu llavero se imprime en " + k + (k === 1 ? " color" : " colores") + ".";
@@ -482,7 +483,7 @@
     var nombre = $("#nombre").value.trim(), av = $("#aviso-p"); av.textContent = "";
     if (!nombre) { av.textContent = "Escribe tu nombre para hacer el pedido."; $("#nombre").focus(); return; }
     var k = Math.max(1, Math.min(4, (estado.pal || []).length || estado.k)), pu = PR[k - 1][tramo(estado.cant)], total = pu * estado.cant;
-    var m = "Hola, soy " + nombre + ". Quiero hacer este pedido (lo armé en Crea tu llavero):\nColores: " + k + "\nCantidad: " + estado.cant + " (Q" + pu + " c/u = Q" + total + ")\nAhorita te adjunto la imagen de mi logo.";
+    var m = "Hola, soy " + nombre + ". Quiero hacer este pedido (lo armé en Crea tu llavero):\nColores: " + k + "\nCantidad: " + estado.cant + (estado.cant > MAX_LL ? " (más de 250, quiero cotización)" : " (Q" + pu + " c/u = Q" + total + ")") + "\nAhorita te adjunto la imagen de mi logo.";
     $("#adjunta").hidden = false;
     setTimeout(function () { location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m); }, 300);
   });
