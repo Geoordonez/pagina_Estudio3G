@@ -903,6 +903,9 @@
     ir($("p-idea")); setTimeout(function () { $("idea").focus({ preventScroll: true }); }, 700);
   };
   if (location.hash === "#idea") setTimeout(window.abrirIdea, 300);
+  // Link directo a un producto: ...#producto-gta abre su ficha (sirve para anuncios y mensajes)
+  var hp = /^#producto-(\w+)$/.exec(location.hash);
+  if (hp && PROD[hp[1]]) setTimeout(function () { abrirFicha(hp[1]); }, 300);
   $("ll-sin-logo").addEventListener("click", function () { window.abrirIdea(); });
   $("enviar-archivo").addEventListener("click", function () {
     var c = window.__cotArchivo;
