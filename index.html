@@ -231,11 +231,35 @@
   .t-tabs { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; border-bottom: 1px solid #ECE6DA; padding-bottom: 14px; max-width: 760px; margin: 0 auto; }
   .t-tabs a { text-decoration: none; font-weight: 700; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #3b372f; }
   .t-tabs a:hover { color: #A97F1E; }
-  .t-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1100px; margin: 26px auto 0; padding: 0 18px; }
+  .t-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1100px; margin: 12px auto 0; padding: 0 18px; }
   .t-cat { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; background: #F5F2EC; border-radius: 6px; overflow: hidden; text-decoration: none; color: #161616; }
   .t-cat img { width: 90%; height: 74%; margin-bottom: 9%; object-fit: contain; mix-blend-mode: multiply; transition: transform .5s ease; }
   .t-cat:hover img { transform: scale(1.05); }
   .t-cat span { position: absolute; left: 16px; bottom: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: .9rem; }
+  /* Destacado temporal (soporte GTA VI): franja del ancho de las 3 categorías */
+  .dest-caja { max-width: 1100px; margin: 26px auto 0; padding: 0 18px; }
+  .dest { width: 100%; display: flex; align-items: center; gap: 22px; background: #F5F2EC; border: 2px solid var(--dorado); border-radius: 6px; padding: 12px 26px 12px 12px; font: inherit; color: #161616; text-align: left; cursor: pointer; position: relative; overflow: hidden; box-shadow: 0 8px 24px rgba(232,185,49,.18); }
+  .dest-img { flex: 0 0 auto; width: 176px; height: 140px; display: flex; align-items: center; justify-content: center; }
+  .dest-img img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform .45s ease; }
+  .dest:hover .dest-img img { transform: scale(1.07) rotate(-2deg); }
+  .dest-txt { flex: 1 1 auto; display: grid; gap: 6px; min-width: 0; }
+  .dest-nuevo { justify-self: start; background: var(--dorado); color: #161616; font-weight: 800; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; animation: dest-lat 2.4s ease-in-out infinite; }
+  @keyframes dest-lat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  .dest-txt b { font-size: clamp(1.05rem, 2.4vw, 1.6rem); font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
+  .dest-txt em { font-style: normal; color: #6B6558; font-size: .9rem; }
+  .dest-der { flex: 0 0 auto; display: grid; justify-items: end; gap: 8px; }
+  .dest-precio { font-size: 1.9rem; font-weight: 800; line-height: 1; }
+  .dest-ver { background: #161616; color: #fff; font-weight: 800; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; padding: 9px 16px; border-radius: 999px; }
+  @media (prefers-reduced-motion: reduce) { .dest-nuevo { animation: none; } }
+  @media (max-width: 640px) {
+    .dest { gap: 10px; padding: 8px 12px 8px 6px; }
+    .dest-img { width: 104px; height: 88px; }
+    .dest-txt b { font-size: .95rem; }
+    .dest-txt em { display: none; }
+    .dest-nuevo { font-size: .6rem; padding: 4px 9px; }
+    .dest-precio { font-size: 1.3rem; }
+    .dest-ver { font-size: .66rem; padding: 7px 11px; }
+  }
   .t-sec { max-width: 1100px; margin: 0 auto; padding: 60px 18px 0; scroll-margin-top: 64px; }
   .t-sec h3 { margin: 0 0 22px; text-align: center; font-size: .9rem; font-weight: 800; text-transform: uppercase; letter-spacing: .22em; }
   .t-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 14px; }
@@ -346,6 +370,14 @@
     <h2>Catálogo</h2>
     <nav class="t-tabs"><a href="#c-llav">Llaveros</a><a href="#c-cat">Productos</a><a href="#c-imp">Imprime tu pieza</a></nav>
   </div>
+  <!-- DESTACADO (temporal): soporte GTA VI. Para quitarlo, borrar este bloque y su CSS ".dest" -->
+  <div class="dest-caja">
+    <button type="button" class="dest" data-ficha="gta" aria-label="Nuevo: soporte para control GTA VI, Q180. Ver fotos">
+      <span class="dest-img"><img src="img/cat/p-soporte-gta-mini.webp" alt=""></span>
+      <span class="dest-txt"><span class="dest-nuevo">Nuevo</span><b>Soporte para control GTA VI</b><em>Para control de PS5 · logo en relieve a varios colores</em></span>
+      <span class="dest-der"><span class="dest-precio">Q180</span><span class="dest-ver">Ver <span aria-hidden="true">→</span></span></span>
+    </button>
+  </div>
   <div class="t-cats">
     <a class="t-cat" href="#c-llav"><img src="img/cat/ll-portada.webp" alt=""><span>Llaveros</span></a>
     <a class="t-cat" href="#c-cat"><img src="img/cat/p-perritos.webp" alt=""><span>Productos</span></a>
@@ -395,7 +427,7 @@
 
   <div class="t-sec" id="c-cat">
     <h3>Productos</h3>
-    <div class="t-grid" data-ids="eventos medallas archivo navidad"></div>
+    <div class="t-grid" data-ids="gta eventos medallas archivo navidad"></div>
     
   </div>
 
@@ -818,6 +850,10 @@
       d: "¿Ya tienes tu archivo? Lo imprimimos: piezas, repuestos, soportes, engranajes y lo que necesites.",
       l: ["Archivos STL, OBJ o 3MF", "Te damos un precio aproximado al momento"],
       extra: ["Subir mi archivo", function () { cerrarFicha(); mostrar("imp"); var b = document.querySelector('.opc[data-p="archivo"]'); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); ir($("p-archivo")); }] },
+    gta: { n: "Soporte para control GTA VI", eti: "Productos", p: "Q180", img: "p-soporte-gta",
+      fotos: [C+"p-soporte-gta", C+"p-soporte-gta3", C+"p-soporte-gta4", C+"p-soporte-gta2"],
+      d: "Soporte para control de PS5 con el logo de GTA VI en relieve y a varios colores. Deja tu control a la vista y bien guardado en tu escritorio o junto a la consola.",
+      l: ["Precio: Q180", "Logo en relieve a varios colores", "Para control de PS5 (el control no está incluido)", "Pídelo por WhatsApp"] },
     navidad: { n: "Adornos navideños", eti: "Productos", p: "Cotizar", img: "p-adornos",
       fotos: [C+"p-adornos", C+"p-feliz-navidad", C+"p-arbolitos"],
       d: "Adornos para tu árbol, tu mesa o para regalar en Navidad. Algunos son articulados y se mueven.",
@@ -842,7 +878,7 @@
     ficha.hidden = false; document.body.classList.add("f-abierta"); tira.scrollLeft = 0; requestAnimationFrame(function () { tira.scrollLeft = 0; }); ficha.querySelector(".f-x").focus({ preventScroll: true });
   }
   function cerrarFicha() { ficha.hidden = true; document.body.classList.remove("f-abierta"); if (ultimo && ultimo.focus) ultimo.focus({ preventScroll: true }); }
-  document.addEventListener("click", function (e) { var t = e.target.closest(".t-prod"); if (t) abrirFicha(t.dataset.id); });
+  document.addEventListener("click", function (e) { var t = e.target.closest(".t-prod"); if (t) abrirFicha(t.dataset.id); var d = e.target.closest("[data-ficha]"); if (d) abrirFicha(d.dataset.ficha); });
   ficha.addEventListener("click", function (e) { if (e.target.closest("[data-cerrar]")) cerrarFicha(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !ficha.hidden) cerrarFicha(); });
   $("f-extra").addEventListener("click", function () { if (extraFn) extraFn(); });
