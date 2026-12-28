@@ -427,7 +427,7 @@
 
   <div class="t-sec" id="c-cat">
     <h3>Productos</h3>
-    <div class="t-grid" data-ids="gta eventos medallas archivo navidad"></div>
+    <div class="t-grid" data-ids="estrella gta eventos medallas archivo"></div>
     
   </div>
 
@@ -850,15 +850,14 @@
       d: "¿Ya tienes tu archivo? Lo imprimimos: piezas, repuestos, soportes, engranajes y lo que necesites.",
       l: ["Archivos STL, OBJ o 3MF", "Te damos un precio aproximado al momento"],
       extra: ["Subir mi archivo", function () { cerrarFicha(); mostrar("imp"); var b = document.querySelector('.opc[data-p="archivo"]'); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); ir($("p-archivo")); }] },
+    estrella: { n: "Estrella sensorial", eti: "Productos", p: "Q115", img: "p-estrella",
+      fotos: [C+"p-estrella", C+"p-estrella2", C+"p-estrella3"],
+      d: "Estrella flexible impresa en 3D, hecha de cientos de piezas que se mueven. Dóblala, apriétala y siéntela en tus manos.",
+      l: ["Precio: Q115", "Flexible y articulada, con carita sonriente", "Del tamaño de una mano", "Color celeste, como en las fotos", "Pídela por WhatsApp"] },
     gta: { n: "Soporte para control GTA VI", eti: "Productos", p: "Q125", img: "p-soporte-gta",
       fotos: [C+"p-soporte-gta", C+"p-soporte-gta3", C+"p-soporte-gta4", C+"p-soporte-gta2"],
       d: "Soporte para control de PS5 con el logo de GTA VI en relieve y a varios colores. Deja tu control a la vista y bien guardado en tu escritorio o junto a la consola.",
       l: ["Precio: Q125", "Logo en relieve a varios colores", "Para control de PS5 (el control no está incluido)", "Pídelo por WhatsApp"] },
-    navidad: { n: "Adornos navideños", eti: "Productos", p: "Cotizar", img: "p-adornos",
-      fotos: [C+"p-adornos", C+"p-feliz-navidad", C+"p-arbolitos"],
-      d: "Adornos para tu árbol, tu mesa o para regalar en Navidad. Algunos son articulados y se mueven.",
-      l: ["Estrellas, esferas, arbolitos y más", "Para regalar o vender en temporada"],
-      extra: ["Ver catálogo de Navidad", function () { location.href = "navidad.html"; }] }
   };
   var src = function (x) { return x + ".webp"; };
   [].slice.call(document.querySelectorAll(".t-grid[data-ids]")).forEach(function (g) {
